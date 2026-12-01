@@ -43,45 +43,61 @@ class PathwayLayer(nn.Module):
 class BiologicallyInformedNN(nn.Module):
     """
     Predicts drug response using explicitly modeled biological pathways.
-    Concatenates pathway-level gene features with drug fingerprints.
+    Combines pathway-level gene activations with drug Morgan fingerprints.
     """
-    def __init__(self, gene_dim: int, num_pathways: int, drug_dim: int, mask: torch.Tensor, hidden_dim: int = 128):
+    def __init__(self, gene_dim: int, num_pathways: int, drug_dim: int, mask: torch.Tensor, hidden_dim: int = 256):
         super(BiologicallyInformedNN, self).__init__()
-        
-        # Gene -> Pathway layer
+        self.gene_dim = gene_dim
+        self.num_pathways = num_pathways
+        self.drug_dim = drug_dim
+        self.hidden_dim = hidden_dim
+
+        # Gene -> Pathway layer (sparse biological mask)
         self.pathway_layer = PathwayLayer(gene_dim, num_pathways, mask)
-        
+        self.pathway_norm = nn.Sequential(
+            nn.LayerNorm(num_pathways),
+            nn.SiLU(),
+            nn.Dropout(0.15),
+        )
+        self.gene_proj = nn.Sequential(
+            nn.Linear(num_pathways, hidden_dim // 2),
+            nn.LayerNorm(hidden_dim // 2),
+            nn.SiLU(),
+        )
+
         # Drug representation branch
         self.drug_layer = nn.Sequential(
             nn.Linear(drug_dim, hidden_dim),
-            nn.ReLU(),
-            nn.Dropout(0.2)
+            nn.LayerNorm(hidden_dim),
+            nn.SiLU(),
+            nn.Dropout(0.2),
+            nn.Linear(hidden_dim, hidden_dim // 2),
+            nn.LayerNorm(hidden_dim // 2),
+            nn.SiLU(),
         )
-        
-        # Combine Pathways and Drug representation
-        # Assuming we just use the pathway activations directly (shape: num_pathways)
-        self.fc1 = nn.Linear(num_pathways + hidden_dim, hidden_dim)
-        self.relu = nn.ReLU()
-        self.dropout = nn.Dropout(0.3)
-        self.out = nn.Linear(hidden_dim, 1)
-        
+
+        # Combined interaction head
+        self.head = nn.Sequential(
+            nn.Linear(hidden_dim, hidden_dim),
+            nn.LayerNorm(hidden_dim),
+            nn.SiLU(),
+            nn.Dropout(0.2),
+            nn.Linear(hidden_dim, hidden_dim // 2),
+            nn.SiLU(),
+            nn.Linear(hidden_dim // 2, 1),
+        )
+
+    def forward_pathways(self, x):
+        genes = x[:, :self.pathway_layer.gene_dim]
+        return self.pathway_norm(self.pathway_layer(genes))
+
     def forward(self, x):
-        # x contains both genes and drug features concatenated.
-        # We assume the first self.pathway_layer.gene_dim columns are genes.
         genes = x[:, :self.pathway_layer.gene_dim]
         drug = x[:, self.pathway_layer.gene_dim:]
-        
-        # Pathway activations
-        p = self.pathway_layer(genes)
-        p = torch.relu(p)
-        
-        # Drug embeddings
-        d = self.drug_layer(drug)
-        
-        # Concat
-        combined = torch.cat([p, d], dim=1)
-        
-        out = self.fc1(combined)
-        out = self.relu(out)
-        out = self.dropout(out)
-        return self.out(out)
+
+        p = self.pathway_norm(self.pathway_layer(genes))
+        gp = self.gene_proj(p)
+        dp = self.drug_layer(drug)
+
+        fused = torch.cat([gp, dp], dim=1)
+        return self.head(fused)

@@ -1,0 +1,41 @@
+{
+  "total_cell_lines_expression": 1898,
+  "matched_gdsc2_cell_lines": 944,
+  "num_drugs": 234,
+  "num_genes": 800,
+  "num_pathways": 24,
+  "pathway_edges": 1606,
+  "train_samples": 135700,
+  "val_samples": 28467,
+  "test_samples": 28737,
+  "metrics": {
+    "Ridge Regression": {
+      "MAE": 1.6042,
+      "RMSE": 2.0308,
+      "R2": 0.468,
+      "Pearson": 0.7529,
+      "Spearman": 0.6802
+    },
+    "XGBoost": {
+      "MAE": 1.0807,
+      "RMSE": 1.4119,
+      "R2": 0.7429,
+      "Pearson": 0.8642,
+      "Spearman": 0.8116
+    },
+    "Standard MLP": {
+      "MAE": 1.0472,
+      "RMSE": 1.3595,
+      "R2": 0.7616,
+      "Pearson": 0.8771,
+      "Spearman": 0.8362
+    },
+    "Biologically-Informed NN": {
+      "MAE": 1.0428,
+      "RMSE": 1.3877,
+      "R2": 0.7516,
+      "Pearson": 0.8693,
+      "Spearman": 0.8202
+    }
+  }
+}
