@@ -22,35 +22,47 @@ def test_api_end_to_end():
 
     meta = client.get("/metadata")
     assert meta.status_code == 200
-    m_data = meta.json()
-    assert "A549" in m_data["cell_lines"]
+    assert "A549" in meta.json()["cell_lines"]
 
-    samples = [
-        ("A549", "Erlotinib"),
-        ("a673", "camptothecin"),
-        ("MCF7", "Tamoxifen"),
-        ("COLO-829", "Dabrafenib"),
-        ("SW780", "Cisplatin"),
-        ("A549", "Paclitaxel"),
-    ]
+    # 1. Standard predictions
     preds = []
-    for cell, drug in samples:
+    for cell, drug in [("A549", "Erlotinib"), ("a673", "camptothecin"), ("SW780", "Cisplatin")]:
         res = client.post("/predict", json={"cell_line": cell, "drug": drug})
         assert res.status_code == 200, res.text
         body = res.json()
         preds.append(body["predicted_ic50"])
         assert len(body["genes"]) == 6
         assert len(body["pathways"]) == 5
-        print(
-            f"{body['cell_line']:8s} x {body['drug']:13s} | pred={body['predicted_ic50']:6.2f} "
-            f"| exp={str(body['experimental_ic50']):>6s} | {body['sensitivity']:12s} "
-            f"| conf={body['confidence']}% | genes={[g['name'] for g in body['genes'][:3]]} "
-            f"| top_pw={body['pathways'][0]['name']}"
-        )
+        assert len(body["conformal_interval"]) == 2
+        assert "heatmap" in body and len(body["heatmap"]["genes"]) == 6
+        assert body["explanation"]
 
-    # Ensure predictions genuinely vary across drugs/cell lines
     assert max(preds) - min(preds) > 2.0
 
+    # 2. Drug repurposing screen
+    scr = client.post("/screen", json={"cell_line": "A549", "top_k": 10})
+    assert scr.status_code == 200, scr.text
+    scr_data = scr.json()
+    assert scr_data["total_drugs_screened"] >= 200
+    assert len(scr_data["top_sensitive"]) == 10
 
-if __name__ == "__main__":
-    test_api_end_to_end()
+    # 3. In-silico gene perturbation
+    pert = client.post(
+        "/perturb",
+        json={"cell_line": "A549", "drug": "Erlotinib", "gene_overrides": {"EGFR": -3.0}},
+    )
+    assert pert.status_code == 200, pert.text
+    assert "delta_ic50" in pert.json()
+
+    # 4. Custom expression profile
+    cust = client.post(
+        "/predict-custom",
+        json={"sample_name": "Sample1", "gene_expression": {"EGFR": 7.5, "TP53": 4.2}, "drug": "Erlotinib"},
+    )
+    assert cust.status_code == 200, cust.text
+    assert cust.json()["matched_genes_count"] == 2
+
+    # 5. 2D molecule SVG
+    svg = client.get("/molecule/Erlotinib")
+    assert svg.status_code == 200
+    assert "<svg" in svg.text

@@ -1,9 +1,13 @@
 import json
 import logging
 import os
+import yaml
 import numpy as np
 import pandas as pd
 import torch
+import torch.nn as nn
+import torch.optim as optim
+from scipy.stats import pearsonr, spearmanr
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from torch.utils.data import DataLoader
@@ -20,39 +24,164 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 
-def run_pipeline(num_genes: int = 800, n_bits: int = 512, epochs: int = 25):
+def load_config(config_path: str = "configs/train_config.yaml") -> dict:
+    if os.path.exists(config_path):
+        with open(config_path, "r") as f:
+            return yaml.safe_load(f)
+    return {
+        "data": {
+            "gdsc2_parquet": "data/processed/gdsc2_response.parquet",
+            "gdsc2_excel": "data/raw/GDSC2_fitted_dose_response_27Oct23.xlsx",
+            "rnaseq_csv": "data/raw/rnaseq_merged_rsem_tpm_20260323.csv",
+            "rnaseq_cache": "data/processed/rnaseq_kegg_tpm.parquet",
+            "kegg_cache": "data/processed/kegg_pathways.json",
+            "smiles_cache": "data/processed/drug_smiles_cache.json",
+        },
+        "features": {"num_genes": 800, "morgan_bits": 512, "morgan_radius": 2},
+        "split": {"test_size": 0.15, "val_size": 0.15, "random_state": 42},
+        "model": {"hidden_dim": 256, "num_attention_heads": 4, "dropout": 0.2, "ensemble_size": 3},
+        "training": {
+            "epochs": 25,
+            "batch_size": 512,
+            "learning_rate": 0.0015,
+            "weight_decay": 0.0001,
+            "patience": 6,
+            "ranking_loss_weight": 0.25,
+            "conformal_alpha": 0.10,
+        },
+    }
+
+
+def train_binn_with_ranking(
+    model: nn.Module,
+    train_loader: DataLoader,
+    val_loader: DataLoader,
+    epochs: int = 25,
+    lr: float = 1.5e-3,
+    weight_decay: float = 1e-4,
+    patience: int = 6,
+    ranking_weight: float = 0.25,
+    device: str = "cpu",
+) -> nn.Module:
+    model.to(device)
+    mse_crit = nn.MSELoss()
+    optimizer = optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
+    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode="min", factor=0.5, patience=2)
+
+    best_val_loss = float("inf")
+    patience_counter = 0
+    best_state = None
+
+    for epoch in range(epochs):
+        model.train()
+        train_loss = 0.0
+        for X_b, y_b in train_loader:
+            X_b, y_b = X_b.to(device), y_b.to(device)
+            optimizer.zero_grad()
+            preds = model(X_b)
+            loss = mse_crit(preds, y_b)
+            if ranking_weight > 0 and preds.size(0) > 1:
+                perm = torch.randperm(preds.size(0), device=device)
+                rank_loss = nn.functional.smooth_l1_loss(preds - preds[perm], y_b - y_b[perm])
+                loss = loss + ranking_weight * rank_loss
+            loss.backward()
+            optimizer.step()
+            train_loss += loss.item() * X_b.size(0)
+        train_loss /= len(train_loader.dataset)
+
+        model.eval()
+        val_loss = 0.0
+        with torch.no_grad():
+            for X_b, y_b in val_loader:
+                X_b, y_b = X_b.to(device), y_b.to(device)
+                val_loss += mse_crit(model(X_b), y_b).item() * X_b.size(0)
+        val_loss /= len(val_loader.dataset)
+        scheduler.step(val_loss)
+
+        if epoch % 5 == 0 or epoch == epochs - 1:
+            logger.info(f"Epoch {epoch:2d}/{epochs} - Train Loss: {train_loss:.4f} - Val MSE: {val_loss:.4f}")
+
+        if val_loss < best_val_loss:
+            best_val_loss = val_loss
+            patience_counter = 0
+            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+        else:
+            patience_counter += 1
+            if patience_counter >= patience:
+                logger.info(f"Early stopping at epoch {epoch}")
+                break
+
+    if best_state is not None:
+        model.load_state_dict(best_state)
+    return model
+
+
+def predict_loader(model: nn.Module, loader: DataLoader, device: str = "cpu") -> np.ndarray:
+    model.eval()
+    preds = []
+    with torch.no_grad():
+        for X_b, _ in loader:
+            preds.append(model(X_b.to(device)).cpu().numpy().flatten())
+    return np.concatenate(preds)
+
+
+def compute_per_drug_correlations(drugs: np.ndarray, y_true: np.ndarray, y_pred: np.ndarray) -> dict:
+    df = pd.DataFrame({"drug": drugs, "y_true": y_true, "y_pred": y_pred})
+    pearsons, spearmans = [], []
+    for _, grp in df.groupby("drug"):
+        if len(grp) >= 10 and np.std(grp["y_pred"]) > 0 and np.std(grp["y_true"]) > 0:
+            p, _ = pearsonr(grp["y_true"], grp["y_pred"])
+            s, _ = spearmanr(grp["y_true"], grp["y_pred"])
+            if not np.isnan(p):
+                pearsons.append(p)
+            if not np.isnan(s):
+                spearmans.append(s)
+    return {
+        "mean_per_drug_pearson": round(float(np.mean(pearsons)), 4) if pearsons else 0.0,
+        "mean_per_drug_spearman": round(float(np.mean(spearmans)), 4) if spearmans else 0.0,
+        "num_evaluated_drugs": len(pearsons),
+    }
+
+
+def run_pipeline(config_path: str = "configs/train_config.yaml"):
+    cfg = load_config(config_path)
+    data_cfg = cfg["data"]
+    feat_cfg = cfg["features"]
+    split_cfg = cfg["split"]
+    model_cfg = cfg["model"]
+    train_cfg = cfg["training"]
+
+    num_genes = feat_cfg["num_genes"]
+    n_bits = feat_cfg["morgan_bits"]
+    epochs = train_cfg["epochs"]
+
     # 1. Load Real KEGG Cancer Pathways
-    pathway_map = load_cancer_pathway_mapping("data/processed/kegg_pathways.json")
+    pathway_map = load_cancer_pathway_mapping(data_cfg["kegg_cache"])
     pathway_names = list(pathway_map.keys())
     all_kegg_genes = sorted({g for genes in pathway_map.values() for g in genes})
 
     # 2. Load GDSC2 Drug Response
-    resp_path = (
-        "data/processed/gdsc2_response.parquet"
-        if os.path.exists("data/processed/gdsc2_response.parquet")
-        else "data/raw/GDSC2_fitted_dose_response_27Oct23.xlsx"
-    )
+    resp_path = data_cfg["gdsc2_parquet"] if os.path.exists(data_cfg["gdsc2_parquet"]) else data_cfg["gdsc2_excel"]
     resp_df = load_gdsc_response(resp_path)
 
     # 3. Load Real RNA-seq TPM Expression
     expr_full = load_rnaseq_tpm_expression(
-        "data/raw/rnaseq_merged_rsem_tpm_20260323.csv",
+        data_cfg["rnaseq_csv"],
         allowed_genes=all_kegg_genes,
-        cache_path="data/processed/rnaseq_kegg_tpm.parquet",
+        cache_path=data_cfg["rnaseq_cache"],
     )
 
     # 4. Drug Representation (512-bit Morgan fingerprints)
     unique_drugs = sorted(resp_df["DRUG_NAME"].dropna().unique().tolist())
     drug_features = encode_drug_dataset(
         unique_drugs,
-        radius=2,
+        radius=feat_cfg["morgan_radius"],
         n_bits=n_bits,
-        cache_path="data/processed/drug_smiles_cache.json",
+        cache_path=data_cfg["smiles_cache"],
     )
     valid_drugs = drug_features.dropna(subset=["SMILES"]).copy()
     logger.info(f"Using {len(valid_drugs)}/{len(unique_drugs)} drugs with valid SMILES.")
 
-    # Compute per-drug GDSC2 metadata & IC50 distribution stats
     resp_valid = resp_df[resp_df["DRUG_NAME"].isin(valid_drugs["DRUG_NAME"])].copy()
     smiles_lookup = dict(zip(valid_drugs["DRUG_NAME"], valid_drugs["SMILES"]))
     drug_metadata = {}
@@ -76,25 +205,26 @@ def run_pipeline(num_genes: int = 800, n_bits: int = 512, epochs: int = 25):
             "ic50_max": float(ic50_vals.max()),
         }
 
-    # Deduplicate (SANGER_MODEL_ID, DRUG_NAME) response records
     group_cols = ["SANGER_MODEL_ID", "CELL_LINE_NAME", "DRUG_NAME"] if "SANGER_MODEL_ID" in resp_valid.columns else ["CELL_LINE_NAME", "DRUG_NAME"]
     resp_agg = resp_valid.groupby(group_cols, as_index=False)["LN_IC50"].mean()
 
-    # Match expression cell lines present in GDSC2
     matched_expr = expr_full[expr_full["SANGER_MODEL_ID"].isin(resp_agg["SANGER_MODEL_ID"].unique())].drop_duplicates("SANGER_MODEL_ID").copy()
     candidate_genes = [c for c in matched_expr.columns if c not in ("SANGER_MODEL_ID", "CELL_LINE_NAME")]
 
-    # Select top high-variance KEGG genes across matched cell lines
     variances = matched_expr[candidate_genes].var().sort_values(ascending=False)
     gene_cols = variances.head(num_genes).index.tolist()
     fp_cols = [c for c in valid_drugs.columns if c.startswith("FP_")]
 
     # 5. Leakage-safe cell-line split
     all_sids = matched_expr["SANGER_MODEL_ID"].unique()
-    train_val_sids, test_sids = train_test_split(all_sids, test_size=0.15, random_state=42)
-    train_sids, val_sids = train_test_split(train_val_sids, test_size=0.15 / 0.85, random_state=42)
+    train_val_sids, test_sids = train_test_split(
+        all_sids, test_size=split_cfg["test_size"], random_state=split_cfg["random_state"]
+    )
+    val_rel = split_cfg["val_size"] / (1.0 - split_cfg["test_size"])
+    train_sids, val_sids = train_test_split(
+        train_val_sids, test_size=val_rel, random_state=split_cfg["random_state"]
+    )
 
-    # Fit StandardScaler ONLY on training cell lines
     scaler = StandardScaler()
     train_mask = matched_expr["SANGER_MODEL_ID"].isin(train_sids)
     scaler.fit(matched_expr.loc[train_mask, gene_cols].values)
@@ -114,11 +244,11 @@ def run_pipeline(num_genes: int = 800, n_bits: int = 512, epochs: int = 25):
         Xd = np.stack([drug_fp_map[d] for d in sub["DRUG_NAME"].values])
         X = np.concatenate([Xg, Xd], axis=1)
         y = sub["LN_IC50"].values.astype(np.float32)
-        return X, y
+        return X, y, sub["DRUG_NAME"].values
 
-    X_train, y_train = build_xy(resp_agg[resp_agg["SANGER_MODEL_ID"].isin(train_sids)])
-    X_val, y_val = build_xy(resp_agg[resp_agg["SANGER_MODEL_ID"].isin(val_sids)])
-    X_test, y_test = build_xy(resp_agg[resp_agg["SANGER_MODEL_ID"].isin(test_sids)])
+    X_train, y_train, _ = build_xy(resp_agg[resp_agg["SANGER_MODEL_ID"].isin(train_sids)])
+    X_val, y_val, _ = build_xy(resp_agg[resp_agg["SANGER_MODEL_ID"].isin(val_sids)])
+    X_test, y_test, test_drugs = build_xy(resp_agg[resp_agg["SANGER_MODEL_ID"].isin(test_sids)])
 
     logger.info(f"Train: {X_train.shape}, Val: {X_val.shape}, Test: {X_test.shape}")
 
@@ -142,25 +272,19 @@ def run_pipeline(num_genes: int = 800, n_bits: int = 512, epochs: int = 25):
     val_dataset = DrugResponseDataset(X_val, y_val)
     test_dataset = DrugResponseDataset(X_test, y_test)
 
-    train_loader = DataLoader(train_dataset, batch_size=512, shuffle=True)
+    train_loader = DataLoader(train_dataset, batch_size=train_cfg["batch_size"], shuffle=True)
     val_loader = DataLoader(val_dataset, batch_size=1024)
     test_loader = DataLoader(test_dataset, batch_size=1024)
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     mlp = ExpressionMLP(input_dim=X_train.shape[1], hidden_dim1=256, hidden_dim2=128)
-    mlp = train_mlp(mlp, train_loader, val_loader, epochs=epochs, patience=5, device=device)
-
-    mlp.eval()
-    mlp_preds = []
-    with torch.no_grad():
-        for X_b, _ in test_loader:
-            mlp_preds.append(mlp(X_b.to(device)).cpu().numpy().flatten())
-    mlp_preds = np.concatenate(mlp_preds)
+    mlp = train_mlp(mlp, train_loader, val_loader, epochs=epochs, patience=train_cfg["patience"], device=device)
+    mlp_preds = predict_loader(mlp, test_loader, device=device)
     metrics_summary["Standard MLP"] = {k: round(float(v), 4) for k, v in evaluate_predictions(y_test, mlp_preds).items()}
     print_metrics("Standard MLP", metrics_summary["Standard MLP"])
 
-    # 8. Biologically-Informed NN (Real KEGG Pathway Mask)
-    logger.info("=== Running Biologically-Informed NN ===")
+    # 8. Cross-Attention Biologically-Informed NN Ensemble
+    logger.info("=== Running Cross-Attention BINN Ensemble ===")
     gene_to_idx = {g: i for i, g in enumerate(gene_cols)}
     mask = torch.zeros((len(pathway_names), len(gene_cols)), dtype=torch.float32)
     for p_idx, p_name in enumerate(pathway_names):
@@ -170,28 +294,68 @@ def run_pipeline(num_genes: int = 800, n_bits: int = 512, epochs: int = 25):
 
     logger.info(f"Built KEGG mask {tuple(mask.shape)} with {int(mask.sum().item())} biological edges.")
 
-    binn = BiologicallyInformedNN(
-        gene_dim=len(gene_cols),
-        num_pathways=len(pathway_names),
-        drug_dim=len(fp_cols),
-        mask=mask,
-        hidden_dim=256,
-    )
-    binn = train_mlp(binn, train_loader, val_loader, epochs=epochs, patience=5, device=device)
+    ensemble_size = model_cfg["ensemble_size"]
+    ensemble_models = []
+    val_preds_list = []
+    test_preds_list = []
 
-    binn.eval()
-    binn_preds = []
-    with torch.no_grad():
-        for X_b, _ in test_loader:
-            binn_preds.append(binn(X_b.to(device)).cpu().numpy().flatten())
-    binn_preds = np.concatenate(binn_preds)
-    metrics_summary["Biologically-Informed NN"] = {k: round(float(v), 4) for k, v in evaluate_predictions(y_test, binn_preds).items()}
-    print_metrics("Biologically-Informed NN", metrics_summary["Biologically-Informed NN"])
+    for member_idx in range(ensemble_size):
+        torch.manual_seed(42 + member_idx)
+        np.random.seed(42 + member_idx)
+        logger.info(f"--- Training BINN Ensemble Member {member_idx + 1}/{ensemble_size} ---")
+        member = BiologicallyInformedNN(
+            gene_dim=len(gene_cols),
+            num_pathways=len(pathway_names),
+            drug_dim=len(fp_cols),
+            mask=mask,
+            hidden_dim=model_cfg["hidden_dim"],
+            num_heads=model_cfg["num_attention_heads"],
+            dropout=model_cfg["dropout"],
+        )
+        member = train_binn_with_ranking(
+            member,
+            train_loader,
+            val_loader,
+            epochs=epochs,
+            lr=train_cfg["learning_rate"],
+            weight_decay=train_cfg["weight_decay"],
+            patience=train_cfg["patience"],
+            ranking_weight=train_cfg["ranking_loss_weight"],
+            device=device,
+        )
+        val_preds_list.append(predict_loader(member, val_loader, device=device))
+        test_preds_list.append(predict_loader(member, test_loader, device=device))
+        ensemble_models.append(member.to("cpu"))
+
+    single_test_preds = test_preds_list[0]
+    metrics_summary["Cross-Attn BINN (Single)"] = {
+        k: round(float(v), 4) for k, v in evaluate_predictions(y_test, single_test_preds).items()
+    }
+    print_metrics("Cross-Attn BINN (Single)", metrics_summary["Cross-Attn BINN (Single)"])
+
+    ens_val_preds = np.mean(val_preds_list, axis=0)
+    ens_test_preds = np.mean(test_preds_list, axis=0)
+    metrics_summary["Cross-Attn BINN (Ensemble)"] = {
+        k: round(float(v), 4) for k, v in evaluate_predictions(y_test, ens_test_preds).items()
+    }
+    print_metrics("Cross-Attn BINN (Ensemble)", metrics_summary["Cross-Attn BINN (Ensemble)"])
+
+    per_drug_stats = compute_per_drug_correlations(test_drugs, y_test, ens_test_preds)
+    logger.info(f"Per-drug ranking metrics (unseen cell lines): {per_drug_stats}")
+
+    # Split Conformal Calibration on Validation Residuals
+    val_residuals = np.abs(y_val - ens_val_preds)
+    alpha = train_cfg["conformal_alpha"]
+    conformal_q90 = float(np.quantile(val_residuals, 1.0 - alpha))
+    coverage = float(np.mean(np.abs(y_test - ens_test_preds) <= conformal_q90))
+    logger.info(f"Conformal 90% interval half-width (q90): ±{conformal_q90:.4f} (test coverage: {coverage:.3f})")
 
     # 9. Save Artifacts for Inference API
     os.makedirs("models", exist_ok=True)
-    binn_cpu = binn.to("cpu")
-    torch.save(binn_cpu.state_dict(), "models/binn_weights.pt")
+    torch.save(ensemble_models[0].state_dict(), "models/binn_weights.pt")
+    for idx, m in enumerate(ensemble_models):
+        torch.save(m.state_dict(), f"models/binn_ensemble_{idx}.pt")
+
     torch.save(mask, "models/mask.pt")
     torch.save(pathway_names, "models/pathway_names.pt")
     torch.save(gene_cols, "models/gene_cols.pt")
@@ -199,7 +363,6 @@ def run_pipeline(num_genes: int = 800, n_bits: int = 512, epochs: int = 25):
     torch.save(torch.tensor(scaler.mean_, dtype=torch.float32), "models/scaler_mean.pt")
     torch.save(torch.tensor(scaler.scale_, dtype=torch.float32), "models/scaler_scale.pt")
 
-    # Save ALL 1,898 real cell lines (raw TPM for the selected 800 genes) for inference
     expr_subset = expr_full[["SANGER_MODEL_ID", "CELL_LINE_NAME"] + gene_cols].drop_duplicates(subset=["CELL_LINE_NAME"])
     expr_subset.to_parquet("models/expr_subset.parquet", index=False)
 
@@ -213,6 +376,10 @@ def run_pipeline(num_genes: int = 800, n_bits: int = 512, epochs: int = 25):
         "num_genes": int(len(gene_cols)),
         "num_pathways": int(len(pathway_names)),
         "pathway_edges": int(mask.sum().item()),
+        "ensemble_size": int(ensemble_size),
+        "conformal_q90": round(conformal_q90, 4),
+        "conformal_test_coverage": round(coverage, 4),
+        "per_drug_metrics": per_drug_stats,
         "train_samples": int(len(X_train)),
         "val_samples": int(len(X_val)),
         "test_samples": int(len(X_test)),
@@ -221,7 +388,7 @@ def run_pipeline(num_genes: int = 800, n_bits: int = 512, epochs: int = 25):
     with open("models/model_metrics.json", "w") as f:
         json.dump(dataset_stats, f, indent=2)
 
-    logger.info("Saved all trained weights, scaler, pathway metadata, and evaluation metrics to models/")
+    logger.info("Saved ensemble weights, conformal calibration, and metrics to models/")
 
 
 if __name__ == "__main__":

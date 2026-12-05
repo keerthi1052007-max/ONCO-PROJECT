@@ -1,0 +1,33 @@
+data:
+  gdsc2_parquet: "data/processed/gdsc2_response.parquet"
+  gdsc2_excel: "data/raw/GDSC2_fitted_dose_response_27Oct23.xlsx"
+  rnaseq_csv: "data/raw/rnaseq_merged_rsem_tpm_20260323.csv"
+  rnaseq_cache: "data/processed/rnaseq_kegg_tpm.parquet"
+  kegg_cache: "data/processed/kegg_pathways.json"
+  smiles_cache: "data/processed/drug_smiles_cache.json"
+
+features:
+  num_genes: 800
+  morgan_bits: 512
+  morgan_radius: 2
+
+split:
+  test_size: 0.15
+  val_size: 0.15
+  cold_drug_test_frac: 0.15
+  random_state: 42
+
+model:
+  hidden_dim: 256
+  num_attention_heads: 4
+  dropout: 0.2
+  ensemble_size: 3
+
+training:
+  epochs: 25
+  batch_size: 512
+  learning_rate: 0.0015
+  weight_decay: 0.0001
+  patience: 6
+  ranking_loss_weight: 0.25
+  conformal_alpha: 0.10
