@@ -15,6 +15,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel
 from rdkit import Chem
 from rdkit.Chem.Draw import rdMolDraw2D
+from sklearn.model_selection import train_test_split
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 if ROOT_DIR not in sys.path:
@@ -32,6 +33,7 @@ state = {
     "omics_df": None,
     "cell_lookup": {},
     "cell_alnum_lookup": {},
+    "cell_split_map": {},
     "gene_cols": None,
     "omics_cols": [],
     "gene_to_idx": {},
@@ -46,6 +48,7 @@ state = {
     "drug_names_ordered": [],
     "smiles_cache": {},
     "model_metrics": {},
+    "ablation_results": None,
     "conformal_q90": 1.8,
     "gdsc2_ref": {},
 }
@@ -79,6 +82,11 @@ def load_models():
         if os.path.exists("models/model_metrics.json"):
             with open("models/model_metrics.json", "r") as f:
                 model_metrics = json.load(f)
+
+        ablation_results = None
+        if os.path.exists("models/ablation_results.json"):
+            with open("models/ablation_results.json", "r") as f:
+                ablation_results = json.load(f)
 
         conformal_q90 = float(model_metrics.get("conformal_q90", 1.8))
 
@@ -114,16 +122,29 @@ def load_models():
                 smiles_cache = json.load(f)
 
         gdsc2_ref = {}
+        cell_split_map = {}
         if os.path.exists("data/processed/gdsc2_response.parquet"):
             ref_df = pd.read_parquet(
                 "data/processed/gdsc2_response.parquet",
-                columns=["CELL_LINE_NAME", "DRUG_NAME", "LN_IC50"],
+                columns=["SANGER_MODEL_ID", "CELL_LINE_NAME", "DRUG_NAME", "LN_IC50"],
             ).dropna()
             ref_grouped = ref_df.groupby(["CELL_LINE_NAME", "DRUG_NAME"], as_index=False)["LN_IC50"].mean()
             gdsc2_ref = {
                 (row["CELL_LINE_NAME"], row["DRUG_NAME"]): float(row["LN_IC50"])
                 for _, row in ref_grouped.iterrows()
             }
+            # Reconstruct exact cell-line-disjoint split (random_state=42, 0.15 test, 0.15 val)
+            valid_gdsc_sids = set(ref_df[ref_df["DRUG_NAME"].isin(drug_metadata)]["SANGER_MODEL_ID"].unique())
+            matched_sids = expr_df[expr_df["SANGER_MODEL_ID"].isin(valid_gdsc_sids)]["SANGER_MODEL_ID"].drop_duplicates().values
+            if len(matched_sids) > 10:
+                tr_va, te = train_test_split(matched_sids, test_size=0.15, random_state=42)
+                tr, va = train_test_split(tr_va, test_size=0.15 / 0.85, random_state=42)
+                for s in tr:
+                    cell_split_map[str(s)] = "TRAIN"
+                for s in va:
+                    cell_split_map[str(s)] = "VALIDATION"
+                for s in te:
+                    cell_split_map[str(s)] = "TEST"
 
         cell_lookup = {}
         cell_alnum_lookup = {}
@@ -147,6 +168,7 @@ def load_models():
             "omics_df": omics_df,
             "cell_lookup": cell_lookup,
             "cell_alnum_lookup": cell_alnum_lookup,
+            "cell_split_map": cell_split_map,
             "gene_cols": gene_cols,
             "omics_cols": omics_cols,
             "gene_to_idx": {g: i for i, g in enumerate(gene_cols)},
@@ -161,6 +183,7 @@ def load_models():
             "drug_names_ordered": drug_names_ordered,
             "smiles_cache": smiles_cache,
             "model_metrics": model_metrics,
+            "ablation_results": ablation_results,
             "conformal_q90": conformal_q90,
             "gdsc2_ref": gdsc2_ref,
         })
@@ -223,14 +246,45 @@ def _resolve_cell_features(cell_line: str):
         )
     expr_row = state["expr_df"].iloc[row_idx]
     canonical_cell = str(expr_row["CELL_LINE_NAME"])
+    sanger_id = str(expr_row["SANGER_MODEL_ID"]) if "SANGER_MODEL_ID" in expr_row else ""
+    cell_split = state["cell_split_map"].get(sanger_id, "EXTERNAL")
     raw_genes = expr_row[state["gene_cols"]].values.astype(np.float32)
+    genomic_profile = None
     if state["omics_df"] is not None and state["omics_cols"]:
-        raw_omics = state["omics_df"].iloc[row_idx][state["omics_cols"]].values.astype(np.float32)
+        omics_row = state["omics_df"].iloc[row_idx]
+        raw_omics = omics_row[state["omics_cols"]].values.astype(np.float32)
         raw_all = np.concatenate([raw_genes, raw_omics])
+        genomic_profile = _extract_genomic_profile(omics_row)
     else:
         raw_all = raw_genes
     z_features = (raw_all - state["scaler_mean"]) / state["scaler_scale"]
-    return canonical_cell, z_features
+    return canonical_cell, z_features, genomic_profile, cell_split
+
+
+def _extract_genomic_profile(omics_row) -> dict:
+    mutated_genes = []
+    altered_cnv = []
+    for col in state["omics_cols"]:
+        val = float(omics_row[col])
+        if col.startswith("MUT_LOF_") and val > 0:
+            mutated_genes.append({"gene": col[8:], "type": "LoF", "vaf": round(val, 2)})
+        elif col.startswith("MUT_MIS_") and val > 0:
+            mutated_genes.append({"gene": col[8:], "type": "Missense", "vaf": round(val, 2)})
+        elif col.startswith("CNV_") and abs(val) >= 0.45:
+            status = "Amplification" if val >= 1.0 else "Gain" if val > 0 else "Deletion" if val <= -1.2 else "Loss"
+            altered_cnv.append({"gene": col[4:], "log2_cn": round(val, 2), "status": status})
+
+    mutated_genes.sort(key=lambda x: x["vaf"], reverse=True)
+    altered_cnv.sort(key=lambda x: abs(x["log2_cn"]), reverse=True)
+    return {
+        "has_mutation": bool(float(omics_row.get("HAS_MUTATION_PROFILE", 0.0)) > 0),
+        "has_cnv": bool(float(omics_row.get("HAS_CNV_PROFILE", 0.0)) > 0),
+        "total_mutations": int(float(omics_row.get("MUT_TOTAL_COUNT", 0.0))),
+        "lof_count": int(float(omics_row.get("MUT_LOF_COUNT", 0.0))),
+        "missense_count": int(float(omics_row.get("MUT_MISSENSE_COUNT", 0.0))),
+        "mutated_genes": mutated_genes[:10],
+        "altered_cnv": altered_cnv[:10],
+    }
 
 
 def _resolve_drug(drug_name: str):
@@ -257,10 +311,19 @@ def _classify_sensitivity(pred_ic50: float, drug_meta: Optional[dict]):
         if z_score > 0.45:
             return "Resistant", float(z_score)
         return "Intermediate", float(z_score)
-    return ("Sensitive" if pred_ic50 < 0.0 else "Resistant"), None
+    return "Unclassified (External Drug)", None
 
 
-def _run_full_inference(canonical_cell: str, gene_features: np.ndarray, canonical_drug: str, drug_meta: Optional[dict], smiles: str, drug_features: np.ndarray):
+def _run_full_inference(
+    canonical_cell: str,
+    gene_features: np.ndarray,
+    canonical_drug: str,
+    drug_meta: Optional[dict],
+    smiles: str,
+    drug_features: np.ndarray,
+    genomic_profile: Optional[dict] = None,
+    cell_split: str = "EXTERNAL",
+):
     models = state["models"]
     x_input = np.concatenate([gene_features, drug_features])
     x_tensor = torch.tensor(x_input, dtype=torch.float32).unsqueeze(0)
@@ -294,10 +357,17 @@ def _run_full_inference(canonical_cell: str, gene_features: np.ndarray, canonica
     sensitivity, z_score = _classify_sensitivity(pred_ic50, drug_meta)
 
     # Captum Integrated Gradients on primary model
+    # Baseline: mean training expression (Z=0) for genes, wild-type/diploid (scaled 0.0) for omics
     ig = IntegratedGradients(primary_model)
     baseline = torch.zeros_like(x_tensor)
+    gene_dim = len(state["gene_cols"])
+    omics_dim = len(state["omics_cols"])
+    if omics_dim > 0:
+        wt_omics = (0.0 - state["scaler_mean"][gene_dim:]) / state["scaler_scale"][gene_dim:]
+        baseline[0, gene_dim:gene_dim + omics_dim] = torch.tensor(wt_omics, dtype=torch.float32)
+
     attributions = ig.attribute(inputs=x_tensor, baselines=baseline, n_steps=20)
-    gene_attrs = attributions[0, :len(state["gene_cols"])].detach().numpy()
+    gene_attrs = attributions[0, :gene_dim].detach().numpy()
 
     top_indices = np.argsort(np.abs(gene_attrs))[-6:][::-1]
     max_gene_attr = float(np.max(np.abs(gene_attrs[top_indices]))) if len(top_indices) > 0 else 1.0
@@ -313,6 +383,32 @@ def _run_full_inference(canonical_cell: str, gene_features: np.ndarray, canonica
             "direction": "sensitivity" if attr_val < 0 else "resistance",
             "z_expr": round(float(gene_features[idx]), 2),
         })
+
+    # Top Mutation / CNV drivers from Integrated Gradients
+    genomic_drivers = []
+    if omics_dim > 0:
+        omics_attrs = attributions[0, gene_dim:gene_dim + omics_dim].detach().numpy()
+        om_indices = np.argsort(np.abs(omics_attrs))[-5:][::-1]
+        max_om = float(np.max(np.abs(omics_attrs[om_indices]))) if len(om_indices) > 0 else 1.0
+        if max_om == 0:
+            max_om = 1.0
+        for o_idx in om_indices:
+            col = state["omics_cols"][o_idx]
+            attr_v = float(omics_attrs[o_idx])
+            if col.startswith("MUT_LOF_"):
+                label, kind = col[8:], "Mutation (LoF)"
+            elif col.startswith("MUT_MIS_"):
+                label, kind = col[8:], "Mutation (Missense)"
+            elif col.startswith("CNV_"):
+                label, kind = col[4:], "CNV"
+            else:
+                label, kind = col, "Genomic Summary"
+            genomic_drivers.append({
+                "name": label,
+                "kind": kind,
+                "val": round(float(abs(attr_v) / max_om), 3),
+                "direction": "sensitivity" if attr_v < 0 else "resistance",
+            })
 
     # Combine Integrated Gradients + Cross-Attention weights for KEGG pathways
     mask_np = state["mask"].numpy()
@@ -352,21 +448,38 @@ def _run_full_inference(canonical_cell: str, gene_features: np.ndarray, canonica
 
     experimental_ic50 = state["gdsc2_ref"].get((canonical_cell, canonical_drug))
 
-    # Mechanistic research summary
+    is_external_drug = drug_meta is None
+    conformal_calibrated = not is_external_drug
+    warnings = []
+    if is_external_drug:
+        warnings.append(
+            "External compound not present in the 234 GDSC2 training drugs. "
+            "The model is extrapolating in chemical space; sensitivity classification is uncalibrated, "
+            "the 90% conformal interval is NOT calibrated for unseen drugs, and Model Agreement is not a probability of correctness."
+        )
+
+    # Mechanistic research summary (model-based attributions, not causal validation)
     lead_genes = ", ".join(f"{g['name']} (Z={g['z_expr']:+.1f}, {g['direction']})" for g in top_genes[:3])
     lead_pws = ", ".join(p["name"] for p in top_pathways[:2])
     z_txt = f" (Z={z_score:+.2f} vs GDSC2 drug mean)" if z_score is not None else ""
+    ci_label = "90% conformal interval" if conformal_calibrated else "uncalibrated interval (OOD drug)"
     summary = (
-        f"For {canonical_cell} treated with {canonical_drug} (target: {drug_meta.get('putative_target', 'External') if drug_meta else 'External'}), "
+        f"For {canonical_cell} ({cell_split} cell line) treated with {canonical_drug} "
+        f"(target: {drug_meta.get('putative_target', 'External') if drug_meta else 'External'}), "
         f"the Cross-Attention BINN ensemble predicts LN_IC50 = {pred_ic50:.2f}{z_txt}, classified as {sensitivity} "
-        f"(90% conformal interval [{interval[0]}, {interval[1]}]). "
-        f"Integrated Gradients and pathway attention highlight {lead_pws} driven by {lead_genes}."
+        f"({ci_label} [{interval[0]}, {interval[1]}]). "
+        f"Integrated Gradients and pathway attention provide model-based explanations (not experimentally validated causal mechanisms) "
+        f"highlighting {lead_pws}. Features most strongly attributed by the model to the predicted response include {lead_genes}."
     )
 
     return {
         "cell_line": canonical_cell,
+        "cell_split": cell_split,
         "drug": canonical_drug,
         "smiles": smiles,
+        "is_external_drug": is_external_drug,
+        "conformal_calibrated": conformal_calibrated,
+        "warnings": warnings,
         "predicted_ic50": round(pred_ic50, 2),
         "conformal_interval": interval,
         "sensitivity": sensitivity,
@@ -379,6 +492,8 @@ def _run_full_inference(canonical_cell: str, gene_features: np.ndarray, canonica
         "experimental_ic50": round(experimental_ic50, 2) if experimental_ic50 is not None else None,
         "genes": top_genes,
         "pathways": top_pathways,
+        "genomic_drivers": genomic_drivers,
+        "genomic_profile": genomic_profile,
         "heatmap": {"genes": heatmap_genes, "pathways": heatmap_pathways, "values": heatmap},
         "explanation": summary,
     }
@@ -418,6 +533,7 @@ def get_metadata():
         "genes": state["gene_cols"],
         "pathways": state["pathway_names"],
         "model_metrics": state["model_metrics"],
+        "ablation_results": state["ablation_results"],
     }
 
 
@@ -425,16 +541,18 @@ def get_metadata():
 def predict(request: PredictionRequest):
     if not state["models"]:
         raise HTTPException(status_code=503, detail="Model is still loading or not trained yet.")
-    canonical_cell, gene_features = _resolve_cell_features(request.cell_line)
+    canonical_cell, gene_features, genomic_profile, cell_split = _resolve_cell_features(request.cell_line)
     canonical_drug, drug_meta, smiles, drug_features = _resolve_drug(request.drug)
-    return _run_full_inference(canonical_cell, gene_features, canonical_drug, drug_meta, smiles, drug_features)
+    return _run_full_inference(
+        canonical_cell, gene_features, canonical_drug, drug_meta, smiles, drug_features, genomic_profile, cell_split
+    )
 
 
 @app.post("/perturb")
 def perturb_predict(request: PerturbRequest):
     if not state["models"]:
         raise HTTPException(status_code=503, detail="Model is not loaded.")
-    canonical_cell, base_genes = _resolve_cell_features(request.cell_line)
+    canonical_cell, base_genes, genomic_profile, cell_split = _resolve_cell_features(request.cell_line)
     canonical_drug, drug_meta, smiles, drug_features = _resolve_drug(request.drug)
 
     perturbed_genes = base_genes.copy()
@@ -446,8 +564,12 @@ def perturb_predict(request: PerturbRequest):
             perturbed_genes[idx] = val
             applied[state["gene_cols"][idx]] = val
 
-    base_res = _run_full_inference(canonical_cell, base_genes, canonical_drug, drug_meta, smiles, drug_features)
-    pert_res = _run_full_inference(canonical_cell, perturbed_genes, canonical_drug, drug_meta, smiles, drug_features)
+    base_res = _run_full_inference(
+        canonical_cell, base_genes, canonical_drug, drug_meta, smiles, drug_features, genomic_profile, cell_split
+    )
+    pert_res = _run_full_inference(
+        canonical_cell, perturbed_genes, canonical_drug, drug_meta, smiles, drug_features, genomic_profile, cell_split
+    )
     pert_res["baseline_ic50"] = base_res["predicted_ic50"]
     pert_res["delta_ic50"] = round(pert_res["predicted_ic50"] - base_res["predicted_ic50"], 3)
     pert_res["applied_overrides"] = applied
@@ -459,9 +581,13 @@ def predict_custom(request: CustomPredictRequest):
     if not state["models"]:
         raise HTTPException(status_code=503, detail="Model is not loaded.")
 
-    # Start from training-mean expression (Z = 0) and populate matched genes
-    total_cell_dim = len(state["gene_cols"]) + len(state["omics_cols"])
-    gene_features = np.zeros(total_cell_dim, dtype=np.float32)
+    # Start from training-mean expression (Z=0) for genes and scaled 0.0 (wild-type/diploid) for omics
+    gene_dim = len(state["gene_cols"])
+    omics_dim = len(state["omics_cols"])
+    gene_features = np.zeros(gene_dim + omics_dim, dtype=np.float32)
+    if omics_dim > 0:
+        gene_features[gene_dim:] = (0.0 - state["scaler_mean"][gene_dim:]) / state["scaler_scale"][gene_dim:]
+
     matched = 0
     upper_map = {g.upper(): i for i, g in enumerate(state["gene_cols"])}
     for g_sym, val in request.gene_expression.items():
@@ -474,7 +600,7 @@ def predict_custom(request: CustomPredictRequest):
         raise HTTPException(status_code=400, detail="None of the provided gene symbols matched the 800 KEGG model genes.")
 
     canonical_drug, drug_meta, smiles, drug_features = _resolve_drug(request.drug)
-    res = _run_full_inference(request.sample_name, gene_features, canonical_drug, drug_meta, smiles, drug_features)
+    res = _run_full_inference(request.sample_name, gene_features, canonical_drug, drug_meta, smiles, drug_features, None, "EXTERNAL")
     res["matched_genes_count"] = matched
     return res
 
@@ -483,7 +609,7 @@ def predict_custom(request: CustomPredictRequest):
 def screen_all_drugs(request: ScreenRequest):
     if not state["models"]:
         raise HTTPException(status_code=503, detail="Model is not loaded.")
-    canonical_cell, gene_features = _resolve_cell_features(request.cell_line)
+    canonical_cell, gene_features, _, _ = _resolve_cell_features(request.cell_line)
     drug_names = state["drug_names_ordered"]
     fp_mat = state["drug_fp_matrix"]
     n_drugs = len(drug_names)

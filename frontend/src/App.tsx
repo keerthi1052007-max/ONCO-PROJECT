@@ -42,6 +42,7 @@ interface MetadataResponse {
     matched_gdsc2_cell_lines?: number;
     num_drugs?: number;
     num_genes?: number;
+    num_omics_features?: number;
     num_pathways?: number;
     pathway_edges?: number;
     ensemble_size?: number;
@@ -57,6 +58,35 @@ interface MetadataResponse {
     test_samples?: number;
     metrics?: Record<string, ModelMetricRow>;
   };
+  ablation_results?: {
+    modalities?: Record<
+      string,
+      Record<
+        string,
+        ModelMetricRow & {
+          mean_per_drug_pearson?: number;
+          mean_per_drug_spearman?: number;
+        }
+      >
+    >;
+  } | null;
+}
+
+interface GenomicDriver {
+  name: string;
+  kind: string;
+  val: number;
+  direction: 'sensitivity' | 'resistance';
+}
+
+interface GenomicProfile {
+  has_mutation: boolean;
+  has_cnv: boolean;
+  total_mutations: number;
+  lof_count: number;
+  missense_count: number;
+  mutated_genes: { gene: string; type: string; vaf: number }[];
+  altered_cnv: { gene: string; log2_cn: number; status: string }[];
 }
 
 interface GeneAttr {
@@ -74,11 +104,15 @@ interface PathwayAttr {
 
 interface PredictionResult {
   cell_line: string;
+  cell_split?: 'TRAIN' | 'VALIDATION' | 'TEST' | 'EXTERNAL';
   drug: string;
   smiles?: string;
+  is_external_drug?: boolean;
+  conformal_calibrated?: boolean;
+  warnings?: string[];
   predicted_ic50: number;
   conformal_interval?: [number, number];
-  sensitivity: 'Sensitive' | 'Intermediate' | 'Resistant';
+  sensitivity: 'Sensitive' | 'Intermediate' | 'Resistant' | 'Unclassified (External Drug)';
   z_score: number | null;
   confidence: number;
   putative_target: string;
@@ -88,6 +122,8 @@ interface PredictionResult {
   experimental_ic50: number | null;
   genes: GeneAttr[];
   pathways: PathwayAttr[];
+  genomic_drivers?: GenomicDriver[];
+  genomic_profile?: GenomicProfile | null;
   heatmap?: {
     genes: string[];
     pathways: string[];
@@ -342,7 +378,15 @@ function App() {
   const sensitivityBadgeClass = (label: string) => {
     if (label === 'Sensitive') return 'bg-[#1a3326] text-[#86efac] border border-[#2f5e44]';
     if (label === 'Intermediate') return 'bg-[#2c2a1b] text-[#fde047] border border-[#544f27]';
-    return 'bg-[#331c1c] text-[#fca5a5] border border-[#5e2f2f]';
+    if (label === 'Resistant') return 'bg-[#331c1c] text-[#fca5a5] border border-[#5e2f2f]';
+    return 'bg-[#1e293b] text-[#cbd5e1] border border-[#475569]';
+  };
+
+  const splitBadgeInfo = (split?: string) => {
+    if (split === 'TEST') return { text: 'TEST — Held-out test cell line', cls: 'bg-[#172b24] border-[#2e5c4a] text-[#86efac]' };
+    if (split === 'VALIDATION') return { text: 'VALIDATION — Validation cell line', cls: 'bg-[#2b2617] border-[#5c4e2e] text-[#fde68a]' };
+    if (split === 'TRAIN') return { text: 'TRAIN — Training cell line', cls: 'bg-[#1e242b] border-[#3c4856] text-[#cbd5e1]' };
+    return { text: 'EXTERNAL — Not in evaluation split', cls: 'bg-[#1e2028] border-[#3d4252] text-[#94a3b8]' };
   };
 
   const stats = metadata?.model_metrics;
@@ -620,10 +664,24 @@ function App() {
                     <div className="bg-[#161c18]/95 border border-[#27322a] rounded-2xl p-6 shadow-2xl space-y-5">
                       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#27322a] pb-4">
                         <div>
-                          <p className="text-sm text-white font-medium">
-                            {result.cell_line} × {result.drug}
-                          </p>
-                          <p className="text-xs text-[#869f90]">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p className="text-sm text-white font-medium">
+                              {result.cell_line} × {result.drug}
+                            </p>
+                            {result.cell_split && (
+                              <span
+                                className={`text-[10px] px-2 py-0.5 rounded border ${splitBadgeInfo(result.cell_split).cls}`}
+                                title={
+                                  result.cell_split === 'TRAIN'
+                                    ? 'This cell line was seen during model training; accuracy here does not demonstrate generalization.'
+                                    : undefined
+                                }
+                              >
+                                {splitBadgeInfo(result.cell_split).text}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-[#869f90] mt-0.5">
                             Target: {result.putative_target} · {result.drug_pathway}
                             {result.matched_genes_count ? ` · ${result.matched_genes_count} genes matched` : ''}
                           </p>
@@ -637,14 +695,37 @@ function App() {
                         </span>
                       </div>
 
+                      {result.warnings && result.warnings.length > 0 && (
+                        <div className="flex items-start gap-2.5 text-xs text-[#fde68a] bg-[#292212] border border-[#5c4b22] rounded-xl px-4 py-3">
+                          <AlertTriangle size={16} className="shrink-0 mt-0.5 text-[#facc15]" />
+                          <div className="space-y-1">
+                            {result.warnings.map((w, idx) => (
+                              <p key={idx}>{w}</p>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
                       <div className="grid md:grid-cols-12 gap-6 items-center">
                         <div className="md:col-span-7 space-y-3">
                           <p className="text-xs text-[#869f90] font-medium">Predicted LN_IC50</p>
                           <div className="flex items-baseline gap-3 flex-wrap">
                             <p className="text-4xl text-white font-serif">{result.predicted_ic50}</p>
                             {result.conformal_interval && (
-                              <span className="text-xs text-[#cbe2cd] bg-[#0b100e] border border-[#27322a] px-2.5 py-1 rounded-md">
-                                90% CI: [{result.conformal_interval[0]}, {result.conformal_interval[1]}]
+                              <span
+                                className={`text-xs border px-2.5 py-1 rounded-md ${
+                                  result.conformal_calibrated === false
+                                    ? 'text-[#fde68a] bg-[#292212] border-[#5c4b22]'
+                                    : 'text-[#cbe2cd] bg-[#0b100e] border-[#27322a]'
+                                }`}
+                                title={
+                                  result.conformal_calibrated === false
+                                    ? 'Conformal interval was calibrated on in-distribution GDSC2 drugs and is NOT calibrated for unseen external compounds.'
+                                    : 'Split conformal 90% prediction interval calibrated on held-out GDSC2 validation cell lines.'
+                                }
+                              >
+                                {result.conformal_calibrated === false ? 'Uncalibrated Interval (OOD)' : '90% CI'}: [
+                                {result.conformal_interval[0]}, {result.conformal_interval[1]}]
                               </span>
                             )}
                             {result.delta_ic50 !== undefined && (
@@ -674,8 +755,11 @@ function App() {
                           </div>
 
                           <div className="pt-2">
-                            <div className="flex justify-between text-[11px] text-[#869f90] mb-1">
-                              <span>Ensemble + MC-Dropout Confidence</span>
+                            <div
+                              className="flex justify-between text-[11px] text-[#869f90] mb-1"
+                              title="Uncalibrated measure of ensemble and MC-Dropout agreement; not a probability of prediction correctness."
+                            >
+                              <span>Model Agreement (uncalibrated)</span>
                               <span className="text-white">{result.confidence}%</span>
                             </div>
                             <div className="w-full bg-[#0b100e] h-2 rounded-full overflow-hidden">
@@ -684,6 +768,9 @@ function App() {
                                 style={{ width: `${result.confidence}%` }}
                               />
                             </div>
+                            <p className="text-[10px] text-[#64748b] mt-1">
+                              Uncalibrated measure of model agreement across ensemble/dropout passes, not probability of correctness.
+                            </p>
                           </div>
                         </div>
 
@@ -700,7 +787,9 @@ function App() {
 
                       {result.explanation && (
                         <div className="bg-[#0b100e]/80 border border-[#27322a] rounded-xl p-4 text-xs text-[#cbd5e1] leading-relaxed">
-                          <strong className="text-[#cbe2cd] block mb-1">Mechanistic Interpretation</strong>
+                          <strong className="text-[#cbe2cd] block mb-1">
+                            Model-Based Attribution Summary (Not Causal Validation)
+                          </strong>
                           {result.explanation}
                         </div>
                       )}
@@ -760,6 +849,80 @@ function App() {
                           </div>
                         </div>
                       </div>
+
+                      {/* Genomic Profile & Top Mutation/CNV Drivers */}
+                      {(result.genomic_profile || (result.genomic_drivers && result.genomic_drivers.length > 0)) && (
+                        <div className="border-t border-[#27322a] pt-4 grid md:grid-cols-2 gap-6">
+                          {result.genomic_profile && (
+                            <div>
+                              <p className="text-xs text-[#869f90] mb-2.5 font-medium">
+                                Cell-Line Genomic Profile (Mutations & CNV)
+                              </p>
+                              <div className="text-[11px] text-[#94a3b8] mb-2.5 flex flex-wrap gap-2">
+                                <span className="bg-[#0b100e] border border-[#27322a] px-2 py-0.5 rounded">
+                                  Drivers: <strong className="text-white">{result.genomic_profile.total_mutations}</strong>{' '}
+                                  ({result.genomic_profile.lof_count} LoF · {result.genomic_profile.missense_count} Mis)
+                                </span>
+                                <span className="bg-[#0b100e] border border-[#27322a] px-2 py-0.5 rounded">
+                                  CNV Profile: <strong className="text-white">{result.genomic_profile.has_cnv ? 'Available' : 'Missing'}</strong>
+                                </span>
+                              </div>
+                              <div className="flex flex-wrap gap-1.5">
+                                {result.genomic_profile.mutated_genes.slice(0, 6).map((m, idx) => (
+                                  <span
+                                    key={`mut-${idx}`}
+                                    className="text-[10px] bg-[#1f1916] border border-[#4a3529] text-[#fed7aa] px-2 py-0.5 rounded"
+                                    title={`VAF ${m.vaf}`}
+                                  >
+                                    {m.gene} · {m.type} ({m.vaf})
+                                  </span>
+                                ))}
+                                {result.genomic_profile.altered_cnv.slice(0, 6).map((c, idx) => (
+                                  <span
+                                    key={`cnv-${idx}`}
+                                    className={`text-[10px] px-2 py-0.5 rounded border ${
+                                      c.log2_cn > 0
+                                        ? 'bg-[#17252b] border-[#294c5c] text-[#bae6fd]'
+                                        : 'bg-[#261729] border-[#4c295c] text-[#e9d5ff]'
+                                    }`}
+                                    title={`log2(CN/2) = ${c.log2_cn}`}
+                                  >
+                                    {c.gene} · {c.status} ({c.log2_cn > 0 ? `+${c.log2_cn}` : c.log2_cn})
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {result.genomic_drivers && result.genomic_drivers.length > 0 && (
+                            <div>
+                              <p className="text-xs text-[#869f90] mb-2.5 font-medium">
+                                Top Contributing Genomic Features (IG)
+                              </p>
+                              <div className="space-y-2">
+                                {result.genomic_drivers.map((gd, idx) => (
+                                  <div key={idx} className="flex items-center gap-2.5">
+                                    <span className="text-[11px] text-[#e2e8f0] w-28 truncate" title={`${gd.name} · ${gd.kind}`}>
+                                      {gd.name} <span className="text-[#64748b]">({gd.kind.replace('Mutation ', '')})</span>
+                                    </span>
+                                    <div className="flex-1 h-1.5 bg-[#0b100e] rounded-full overflow-hidden">
+                                      <div
+                                        className={`h-full rounded-full ${
+                                          gd.direction === 'sensitivity' ? 'bg-[#86efac]' : 'bg-[#fca5a5]'
+                                        }`}
+                                        style={{ width: `${Math.max(gd.val * 100, 4)}%` }}
+                                      />
+                                    </div>
+                                    <span className="text-[11px] text-[#869f90] w-9 text-right">
+                                      {gd.val.toFixed(2)}
+                                    </span>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
 
                       {/* Gene x Pathway Heatmap */}
                       {result.heatmap && result.heatmap.genes.length > 0 && (
@@ -1100,6 +1263,43 @@ function App() {
                   </p>
                 )}
               </div>
+
+              {metadata?.ablation_results?.modalities && (
+                <div className="bg-[#161c18] border border-[#27322a] rounded-2xl p-6 overflow-x-auto">
+                  <h3 className="text-white font-medium mb-1">Controlled 4-Modality Ablation Study</h3>
+                  <p className="text-xs text-[#869f90] mb-4">
+                    Single-seed (42) comparison on identical cell-line-disjoint splits.
+                  </p>
+                  <table className="w-full text-xs text-left">
+                    <thead>
+                      <tr className="border-b border-[#27322a] text-[#869f90] uppercase">
+                        <th className="py-2.5 pr-3">Modality</th>
+                        <th className="py-2.5 px-3">Model</th>
+                        <th className="py-2.5 px-3">MAE ↓</th>
+                        <th className="py-2.5 px-3">RMSE ↓</th>
+                        <th className="py-2.5 px-3">R² ↑</th>
+                        <th className="py-2.5 px-3">Pearson ↑</th>
+                        <th className="py-2.5 pl-3">Per-Drug r ↑</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#27322a]/50">
+                      {Object.entries(metadata.ablation_results.modalities).flatMap(([modName, models]) =>
+                        Object.entries(models).map(([mName, m]) => (
+                          <tr key={`${modName}-${mName}`} className="text-[#cbd5e1]">
+                            <td className="py-2 pr-3 font-medium text-white">{modName}</td>
+                            <td className="py-2 px-3">{mName}</td>
+                            <td className="py-2 px-3">{m.MAE.toFixed(4)}</td>
+                            <td className="py-2 px-3">{m.RMSE.toFixed(4)}</td>
+                            <td className="py-2 px-3">{m.R2.toFixed(4)}</td>
+                            <td className="py-2 px-3">{m.Pearson.toFixed(4)}</td>
+                            <td className="py-2 pl-3">{m.mean_per_drug_pearson?.toFixed(4) ?? '—'}</td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              )}
 
               <div className="bg-[#161c18] border border-[#27322a] rounded-2xl p-6 text-xs text-[#94a3b8] leading-relaxed">
                 <strong className="text-white block mb-1">Research Disclaimer</strong>

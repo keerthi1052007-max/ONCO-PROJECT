@@ -39,6 +39,25 @@ def test_api_end_to_end():
 
     assert max(preds) - min(preds) > 2.0
 
+    # 1b. Scientific presentation & split-label checks
+    a549 = client.post("/predict", json={"cell_line": "A549", "drug": "Erlotinib"}).json()
+    assert a549["cell_split"] == "TRAIN"
+    assert a549["predicted_ic50"] == 2.12
+    assert a549["conformal_calibrated"] is True
+    assert a549["is_external_drug"] is False
+
+    mcf7 = client.post("/predict", json={"cell_line": "MCF7", "drug": "Tamoxifen"}).json()
+    assert mcf7["cell_split"] == "TEST"
+    assert mcf7["predicted_ic50"] == 4.14
+
+    vem = client.post("/predict", json={"cell_line": "A375", "drug": "Vemurafenib"}).json()
+    assert vem["cell_split"] == "TRAIN"
+    assert vem["sensitivity"] == "Unclassified (External Drug)"
+    assert vem["is_external_drug"] is True
+    assert vem["conformal_calibrated"] is False
+    assert len(vem["warnings"]) >= 1
+    assert "not experimentally validated causal mechanisms" in vem["explanation"]
+
     # 2. Drug repurposing screen
     scr = client.post("/screen", json={"cell_line": "A549", "top_k": 10})
     assert scr.status_code == 200, scr.text

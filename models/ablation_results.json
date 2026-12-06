@@ -1,0 +1,145 @@
+{
+  "protocol": {
+    "split_seed": 42,
+    "model_seed": 42,
+    "train_cell_lines": 660,
+    "val_cell_lines": 142,
+    "test_cell_lines": 142,
+    "num_genes": 800,
+    "num_drugs": 234,
+    "epochs": 20,
+    "patience": 5,
+    "note": "Single-seed (42) controlled ablation; existing models/ checkpoints untouched."
+  },
+  "modalities": {
+    "1_rnaseq_only": {
+      "Ridge": {
+        "MAE": 1.5458,
+        "RMSE": 1.9672,
+        "R2": 0.5008,
+        "Pearson": 0.7592,
+        "Spearman": 0.6856,
+        "mean_per_drug_pearson": 0.2416,
+        "mean_per_drug_spearman": 0.2063,
+        "num_evaluated_drugs": 234
+      },
+      "MLP": {
+        "MAE": 1.0123,
+        "RMSE": 1.3229,
+        "R2": 0.7743,
+        "Pearson": 0.8804,
+        "Spearman": 0.8359,
+        "mean_per_drug_pearson": 0.5174,
+        "mean_per_drug_spearman": 0.487,
+        "num_evaluated_drugs": 234
+      },
+      "BINN": {
+        "MAE": 1.0547,
+        "RMSE": 1.4094,
+        "R2": 0.7438,
+        "Pearson": 0.8643,
+        "Spearman": 0.8129,
+        "mean_per_drug_pearson": 0.4139,
+        "mean_per_drug_spearman": 0.3967,
+        "num_evaluated_drugs": 234
+      }
+    },
+    "2_rnaseq_mutations": {
+      "Ridge": {
+        "MAE": 1.2681,
+        "RMSE": 1.6422,
+        "R2": 0.6521,
+        "Pearson": 0.8195,
+        "Spearman": 0.7548,
+        "mean_per_drug_pearson": 0.3273,
+        "mean_per_drug_spearman": 0.3122,
+        "num_evaluated_drugs": 234
+      },
+      "MLP": {
+        "MAE": 1.1153,
+        "RMSE": 1.4355,
+        "R2": 0.7342,
+        "Pearson": 0.8667,
+        "Spearman": 0.8166,
+        "mean_per_drug_pearson": 0.4421,
+        "mean_per_drug_spearman": 0.4151,
+        "num_evaluated_drugs": 234
+      },
+      "BINN": {
+        "MAE": 1.0565,
+        "RMSE": 1.4132,
+        "R2": 0.7424,
+        "Pearson": 0.8641,
+        "Spearman": 0.8111,
+        "mean_per_drug_pearson": 0.4115,
+        "mean_per_drug_spearman": 0.3826,
+        "num_evaluated_drugs": 234
+      }
+    },
+    "3_rnaseq_cnv": {
+      "Ridge": {
+        "MAE": 1.2807,
+        "RMSE": 1.65,
+        "R2": 0.6488,
+        "Pearson": 0.8192,
+        "Spearman": 0.7576,
+        "mean_per_drug_pearson": 0.3381,
+        "mean_per_drug_spearman": 0.309,
+        "num_evaluated_drugs": 234
+      },
+      "MLP": {
+        "MAE": 1.0618,
+        "RMSE": 1.3767,
+        "R2": 0.7555,
+        "Pearson": 0.8727,
+        "Spearman": 0.8255,
+        "mean_per_drug_pearson": 0.4903,
+        "mean_per_drug_spearman": 0.4664,
+        "num_evaluated_drugs": 234
+      },
+      "BINN": {
+        "MAE": 1.0319,
+        "RMSE": 1.3751,
+        "R2": 0.7561,
+        "Pearson": 0.8726,
+        "Spearman": 0.8222,
+        "mean_per_drug_pearson": 0.4536,
+        "mean_per_drug_spearman": 0.4433,
+        "num_evaluated_drugs": 234
+      }
+    },
+    "4_rnaseq_mutations_cnv": {
+      "Ridge": {
+        "MAE": 1.2099,
+        "RMSE": 1.5725,
+        "R2": 0.681,
+        "Pearson": 0.8327,
+        "Spearman": 0.7708,
+        "mean_per_drug_pearson": 0.3443,
+        "mean_per_drug_spearman": 0.32,
+        "num_evaluated_drugs": 234
+      },
+      "MLP": {
+        "MAE": 1.1081,
+        "RMSE": 1.4205,
+        "R2": 0.7397,
+        "Pearson": 0.8695,
+        "Spearman": 0.8209,
+        "mean_per_drug_pearson": 0.4712,
+        "mean_per_drug_spearman": 0.4504,
+        "num_evaluated_drugs": 234
+      },
+      "BINN": {
+        "MAE": 1.0499,
+        "RMSE": 1.4007,
+        "R2": 0.7469,
+        "Pearson": 0.8664,
+        "Spearman": 0.8149,
+        "mean_per_drug_pearson": 0.4177,
+        "mean_per_drug_spearman": 0.3937,
+        "num_evaluated_drugs": 234
+      }
+    }
+  },
+  "elapsed_seconds": 4289.3
+}
