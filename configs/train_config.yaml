@@ -3,11 +3,17 @@ data:
   gdsc2_excel: "data/raw/GDSC2_fitted_dose_response_27Oct23.xlsx"
   rnaseq_csv: "data/raw/rnaseq_merged_rsem_tpm_20260323.csv"
   rnaseq_cache: "data/processed/rnaseq_kegg_tpm.parquet"
+  mutations_csv: "data/raw/mutations_summary_20260724.csv"
+  mutations_cache: "data/processed/mutations_processed.parquet"
+  cnv_csv: "data/raw/cnv_summary_20260804.csv"
+  cnv_cache: "data/processed/cnv_processed.parquet"
   kegg_cache: "data/processed/kegg_pathways.json"
   smiles_cache: "data/processed/drug_smiles_cache.json"
 
 features:
   num_genes: 800
+  top_mut_genes: 150
+  top_cnv_genes: 200
   morgan_bits: 512
   morgan_radius: 2
 

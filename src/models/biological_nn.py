@@ -47,9 +47,11 @@ class BiologicallyInformedNN(nn.Module):
         hidden_dim: int = 256,
         num_heads: int = 4,
         dropout: float = 0.2,
+        omics_dim: int = 0,
     ):
         super().__init__()
         self.gene_dim = gene_dim
+        self.omics_dim = omics_dim
         self.num_pathways = num_pathways
         self.drug_dim = drug_dim
         self.hidden_dim = hidden_dim
@@ -74,6 +76,17 @@ class BiologicallyInformedNN(nn.Module):
             nn.SiLU(),
         )
 
+        # Optional Genomics Branch (Mutations + CNV)
+        if omics_dim > 0:
+            self.omics_layer = nn.Sequential(
+                nn.Linear(omics_dim, token_dim),
+                nn.LayerNorm(token_dim),
+                nn.SiLU(),
+                nn.Dropout(dropout),
+            )
+        else:
+            self.omics_layer = None
+
         # 2. Drug Representation Branch
         self.drug_layer = nn.Sequential(
             nn.Linear(drug_dim, hidden_dim),
@@ -94,9 +107,10 @@ class BiologicallyInformedNN(nn.Module):
         )
         self.attn_norm = nn.LayerNorm(token_dim)
 
-        # 4. Prediction Head (global pathway summary + attended pathway context + drug embedding)
+        # 4. Prediction Head
+        fusion_dim = token_dim * (4 if omics_dim > 0 else 3)
         self.head = nn.Sequential(
-            nn.Linear(token_dim * 3, hidden_dim),
+            nn.Linear(fusion_dim, hidden_dim),
             nn.LayerNorm(hidden_dim),
             nn.SiLU(),
             nn.Dropout(dropout),
@@ -106,8 +120,8 @@ class BiologicallyInformedNN(nn.Module):
         )
 
     def forward_with_attention(self, x: torch.Tensor):
-        genes = x[:, :self.pathway_layer.gene_dim]
-        drug = x[:, self.pathway_layer.gene_dim:]
+        genes = x[:, :self.gene_dim]
+        drug = x[:, self.gene_dim + self.omics_dim:]
 
         # Pathway activations (B, P)
         p = self.pathway_norm(self.pathway_layer(genes))
@@ -123,7 +137,12 @@ class BiologicallyInformedNN(nn.Module):
         attn_out, attn_weights = self.cross_attn(q, p_tokens, p_tokens, need_weights=True)
         attended = self.attn_norm(dp + attn_out.squeeze(1))  # (B, token_dim)
 
-        fused = torch.cat([gp, attended, dp], dim=1)
+        parts = [gp, attended, dp]
+        if self.omics_layer is not None:
+            omics = x[:, self.gene_dim:self.gene_dim + self.omics_dim]
+            parts.append(self.omics_layer(omics))
+
+        fused = torch.cat(parts, dim=1)
         out = self.head(fused)
         return out, attn_weights.squeeze(1)
 

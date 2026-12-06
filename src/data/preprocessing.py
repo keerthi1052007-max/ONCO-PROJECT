@@ -149,3 +149,137 @@ def cell_line_split(df: pd.DataFrame, test_size: float = 0.2, val_size: float = 
     
     logger.info(f"Train samples: {len(train_df)}, Val samples: {len(val_df)}, Test samples: {len(test_df)}")
     return train_df, val_df, test_df
+
+
+def load_and_preprocess_mutations(
+    file_path: str = "data/raw/mutations_summary_20260724.csv",
+    cache_path: str | None = "data/processed/mutations_processed.parquet",
+    top_genes: int = 150,
+) -> pd.DataFrame:
+    """
+    Loads Cell Model Passports mutation summary data and builds per-cell-line numerical features:
+    - Distinguishes truncating Loss-of-Function (frameshift, nonsense, ess_splice, start_lost, stop_lost)
+      from missense/inframe variants using max VAF per (SANGER_MODEL_ID, gene_symbol).
+    - Adds global driver burden summary features (total, LoF count, missense count, mean VAF).
+    - Keyed by SANGER_MODEL_ID for stable merging.
+    """
+    if cache_path and os.path.exists(cache_path):
+        logger.info(f"Loading cached mutation features from {cache_path}")
+        return pd.read_parquet(cache_path)
+
+    logger.info(f"Preprocessing mutation summary from {file_path}...")
+    if not os.path.exists(file_path):
+        raise FileNotFoundError(f"Mutation file not found: {file_path}")
+
+    df = pd.read_csv(file_path, low_memory=False)
+    df = df.dropna(subset=["model_id", "gene_symbol"]).copy()
+    df["model_id"] = df["model_id"].astype(str).str.strip()
+    df["gene_symbol"] = df["gene_symbol"].astype(str).str.strip()
+    df["vaf"] = pd.to_numeric(df["vaf"], errors="coerce").fillna(0.5).clip(0.0, 1.0)
+
+    lof_effects = {"frameshift", "nonsense", "ess_splice", "start_lost", "stop_lost"}
+    missense_effects = {"missense", "inframe"}
+
+    df["is_lof"] = df["effect"].isin(lof_effects).astype(np.float32)
+    df["is_missense"] = df["effect"].isin(missense_effects).astype(np.float32)
+    df["lof_vaf"] = df["vaf"] * df["is_lof"]
+    df["missense_vaf"] = df["vaf"] * df["is_missense"]
+
+    # Global per-cell-line summary features
+    summary = df.groupby("model_id", as_index=False).agg(
+        MUT_TOTAL_COUNT=("gene_symbol", "count"),
+        MUT_LOF_COUNT=("is_lof", "sum"),
+        MUT_MISSENSE_COUNT=("is_missense", "sum"),
+        MUT_MEAN_VAF=("vaf", "mean"),
+    )
+
+    # Select top frequently mutated genes across cell lines
+    gene_counts = df.groupby("gene_symbol")["model_id"].nunique().sort_values(ascending=False)
+    selected_genes = gene_counts.head(top_genes).index.tolist()
+
+    sub = df[df["gene_symbol"].isin(selected_genes)]
+    # Deduplicate multiple mutations in the same (model_id, gene_symbol) by taking max VAF per channel
+    agg_gene = sub.groupby(["model_id", "gene_symbol"], as_index=False).agg(
+        lof_vaf=("lof_vaf", "max"),
+        missense_vaf=("missense_vaf", "max"),
+    )
+
+    lof_piv = agg_gene.pivot(index="model_id", columns="gene_symbol", values="lof_vaf").fillna(0.0)
+    lof_piv.columns = [f"MUT_LOF_{c}" for c in lof_piv.columns]
+
+    mis_piv = agg_gene.pivot(index="model_id", columns="gene_symbol", values="missense_vaf").fillna(0.0)
+    mis_piv.columns = [f"MUT_MIS_{c}" for c in mis_piv.columns]
+
+    out = summary.merge(lof_piv, on="model_id", how="left").merge(mis_piv, on="model_id", how="left").fillna(0.0)
+    out = out.rename(columns={"model_id": "SANGER_MODEL_ID"})
+
+    if cache_path:
+        os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+        out.to_parquet(cache_path, index=False)
+
+    logger.info(f"Processed mutations for {len(out)} cell lines and {len(out.columns) - 1} features.")
+    return out
+
+
+def load_and_preprocess_cnv(
+    file_path: str = "data/raw/cnv_summary_20260804.csv",
+    cache_path: str | None = "data/processed/cnv_processed.parquet",
+    top_genes: int = 200,
+) -> pd.DataFrame:
+    """
+    Loads Cell Model Passports CNV summary data and builds per-cell-line log2(CN/2) features:
+    - Deduplicates (model_id, symbol) prioritizing WGS over WES and Sanger over Broad.
+    - Converts total_copy_number to centered log2(clip(CN, 0.05, 64)/2), imputing missing
+      values from cn_category (Deletion=-2, Loss=-1, Neutral=0, Gain=+1, Amplification=+2).
+    - Keyed by SANGER_MODEL_ID for stable merging.
+    """
+    if cache_path and os.path.exists(cache_path):
+        logger.info(f"Loading cached CNV features from {cache_path}")
+        return pd.read_parquet(cache_path)
+
+    logger.info(f"Preprocessing CNV summary from {file_path}...")
+    if not os.path.exists(file_path):
+        raise FileNotFoundError(f"CNV file not found: {file_path}")
+
+    df = pd.read_csv(
+        file_path,
+        usecols=["model_id", "symbol", "total_copy_number", "cn_category", "source", "data_type"],
+        low_memory=False,
+    )
+    df = df.dropna(subset=["model_id", "symbol"]).copy()
+    df["model_id"] = df["model_id"].astype(str).str.strip()
+    df["symbol"] = df["symbol"].astype(str).str.strip()
+
+    # Priority for deduplicating multiple assays per (model_id, symbol): WGS > WES, Sanger > Broad, non-null CN
+    df["has_cn"] = df["total_copy_number"].notna().astype(int)
+    df["dt_prio"] = (df["data_type"] == "WGS").astype(int)
+    df["src_prio"] = (df["source"] == "Sanger").astype(int)
+    df = df.sort_values(["has_cn", "dt_prio", "src_prio"], ascending=[False, False, False])
+    df = df.drop_duplicates(subset=["model_id", "symbol"], keep="first")
+
+    cat_to_log2 = {
+        "Deletion": -2.0,
+        "Loss": -1.0,
+        "Neutral": 0.0,
+        "Gain": 0.585,
+        "Amplification": 1.585,
+    }
+    cn_vals = pd.to_numeric(df["total_copy_number"], errors="coerce")
+    log2_cn = np.log2(np.clip(cn_vals, 0.05, 64.0) / 2.0)
+    fallback_cn = df["cn_category"].map(cat_to_log2).fillna(0.0)
+    df["cnv_score"] = np.where(cn_vals.notna(), log2_cn, fallback_cn).astype(np.float32)
+
+    piv = df.pivot(index="model_id", columns="symbol", values="cnv_score").fillna(0.0)
+    variances = piv.var().sort_values(ascending=False)
+    selected_genes = variances.head(top_genes).index.tolist()
+    piv = piv[selected_genes]
+    piv.columns = [f"CNV_{c}" for c in piv.columns]
+
+    out = piv.reset_index().rename(columns={"model_id": "SANGER_MODEL_ID"})
+
+    if cache_path:
+        os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+        out.to_parquet(cache_path, index=False)
+
+    logger.info(f"Processed CNV for {len(out)} cell lines and {len(out.columns) - 1} features.")
+    return out

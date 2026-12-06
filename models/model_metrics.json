@@ -3,14 +3,15 @@
   "matched_gdsc2_cell_lines": 944,
   "num_drugs": 234,
   "num_genes": 800,
+  "num_omics_features": 506,
   "num_pathways": 24,
   "pathway_edges": 1606,
   "ensemble_size": 3,
-  "conformal_q90": 1.9951,
-  "conformal_test_coverage": 0.883,
+  "conformal_q90": 2.1181,
+  "conformal_test_coverage": 0.887,
   "per_drug_metrics": {
-    "mean_per_drug_pearson": 0.4972,
-    "mean_per_drug_spearman": 0.477,
+    "mean_per_drug_pearson": 0.4333,
+    "mean_per_drug_spearman": 0.4179,
     "num_evaluated_drugs": 234
   },
   "train_samples": 135700,
@@ -18,39 +19,39 @@
   "test_samples": 28737,
   "metrics": {
     "Ridge Regression": {
-      "MAE": 1.6042,
-      "RMSE": 2.0308,
-      "R2": 0.468,
-      "Pearson": 0.7529,
-      "Spearman": 0.6802
+      "MAE": 1.2144,
+      "RMSE": 1.5829,
+      "R2": 0.6768,
+      "Pearson": 0.8311,
+      "Spearman": 0.7703
     },
     "XGBoost": {
-      "MAE": 1.0807,
-      "RMSE": 1.4119,
-      "R2": 0.7429,
-      "Pearson": 0.8642,
-      "Spearman": 0.8116
+      "MAE": 1.0844,
+      "RMSE": 1.4180,
+      "R2": 0.7406,
+      "Pearson": 0.8629,
+      "Spearman": 0.8097
     },
     "Standard MLP": {
-      "MAE": 1.0471,
-      "RMSE": 1.3553,
-      "R2": 0.7631,
-      "Pearson": 0.8767,
-      "Spearman": 0.8327
+      "MAE": 1.1016,
+      "RMSE": 1.4185,
+      "R2": 0.7405,
+      "Pearson": 0.8709,
+      "Spearman": 0.8238
     },
     "Cross-Attn BINN (Single)": {
-      "MAE": 1.0482,
-      "RMSE": 1.3962,
-      "R2": 0.7485,
-      "Pearson": 0.8677,
-      "Spearman": 0.8166
+      "MAE": 1.0496,
+      "RMSE": 1.4021,
+      "R2": 0.7464,
+      "Pearson": 0.8644,
+      "Spearman": 0.8117
     },
     "Cross-Attn BINN (Ensemble)": {
-      "MAE": 0.9899,
-      "RMSE": 1.3211,
-      "R2": 0.7749,
-      "Pearson": 0.881,
-      "Spearman": 0.835
+      "MAE": 1.0332,
+      "RMSE": 1.3760,
+      "R2": 0.7558,
+      "Pearson": 0.8697,
+      "Spearman": 0.8186
     }
   }
 }

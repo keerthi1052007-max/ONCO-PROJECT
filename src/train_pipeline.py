@@ -13,7 +13,12 @@ from sklearn.preprocessing import StandardScaler
 from torch.utils.data import DataLoader
 
 from src.biology.kegg_pathways import load_cancer_pathway_mapping
-from src.data.preprocessing import load_gdsc_response, load_rnaseq_tpm_expression
+from src.data.preprocessing import (
+    load_and_preprocess_cnv,
+    load_and_preprocess_mutations,
+    load_gdsc_response,
+    load_rnaseq_tpm_expression,
+)
 from src.evaluation.metrics import evaluate_predictions, print_metrics
 from src.features.drug_representation import encode_drug_dataset
 from src.models.baselines import train_ridge, train_xgboost
@@ -164,12 +169,24 @@ def run_pipeline(config_path: str = "configs/train_config.yaml"):
     resp_path = data_cfg["gdsc2_parquet"] if os.path.exists(data_cfg["gdsc2_parquet"]) else data_cfg["gdsc2_excel"]
     resp_df = load_gdsc_response(resp_path)
 
-    # 3. Load Real RNA-seq TPM Expression
+    # 3. Load Real RNA-seq TPM Expression + Mutations + CNV
     expr_full = load_rnaseq_tpm_expression(
         data_cfg["rnaseq_csv"],
         allowed_genes=all_kegg_genes,
         cache_path=data_cfg["rnaseq_cache"],
     )
+    mut_df = load_and_preprocess_mutations(
+        file_path=data_cfg.get("mutations_csv", "data/raw/mutations_summary_20260724.csv"),
+        cache_path=data_cfg.get("mutations_cache", "data/processed/mutations_processed.parquet"),
+        top_genes=feat_cfg.get("top_mut_genes", 150),
+    )
+    cnv_df = load_and_preprocess_cnv(
+        file_path=data_cfg.get("cnv_csv", "data/raw/cnv_summary_20260804.csv"),
+        cache_path=data_cfg.get("cnv_cache", "data/processed/cnv_processed.parquet"),
+        top_genes=feat_cfg.get("top_cnv_genes", 200),
+    )
+    mut_cols = [c for c in mut_df.columns if c != "SANGER_MODEL_ID"]
+    cnv_cols = [c for c in cnv_df.columns if c != "SANGER_MODEL_ID"]
 
     # 4. Drug Representation (512-bit Morgan fingerprints)
     unique_drugs = sorted(resp_df["DRUG_NAME"].dropna().unique().tolist())
@@ -215,6 +232,16 @@ def run_pipeline(config_path: str = "configs/train_config.yaml"):
     gene_cols = variances.head(num_genes).index.tolist()
     fp_cols = [c for c in valid_drugs.columns if c.startswith("FP_")]
 
+    # Merge multi-omics (mutations + CNV) onto matched cell lines with missingness indicators
+    mut_sids = set(mut_df["SANGER_MODEL_ID"])
+    cnv_sids = set(cnv_df["SANGER_MODEL_ID"])
+    matched_expr["HAS_MUTATION_PROFILE"] = matched_expr["SANGER_MODEL_ID"].isin(mut_sids).astype(np.float32)
+    matched_expr["HAS_CNV_PROFILE"] = matched_expr["SANGER_MODEL_ID"].isin(cnv_sids).astype(np.float32)
+    matched_expr = matched_expr.merge(mut_df, on="SANGER_MODEL_ID", how="left").merge(cnv_df, on="SANGER_MODEL_ID", how="left")
+    omics_cols = ["HAS_MUTATION_PROFILE", "HAS_CNV_PROFILE"] + mut_cols + cnv_cols
+    matched_expr[omics_cols] = matched_expr[omics_cols].fillna(0.0)
+    cell_feature_cols = gene_cols + omics_cols
+
     # 5. Leakage-safe cell-line split
     all_sids = matched_expr["SANGER_MODEL_ID"].unique()
     train_val_sids, test_sids = train_test_split(
@@ -227,9 +254,9 @@ def run_pipeline(config_path: str = "configs/train_config.yaml"):
 
     scaler = StandardScaler()
     train_mask = matched_expr["SANGER_MODEL_ID"].isin(train_sids)
-    scaler.fit(matched_expr.loc[train_mask, gene_cols].values)
+    scaler.fit(matched_expr.loc[train_mask, cell_feature_cols].values)
 
-    scaled_vals = scaler.transform(matched_expr[gene_cols].values).astype(np.float32)
+    scaled_vals = scaler.transform(matched_expr[cell_feature_cols].values).astype(np.float32)
     sid_to_expr = {sid: scaled_vals[i] for i, sid in enumerate(matched_expr["SANGER_MODEL_ID"].values)}
 
     drug_fp_map = {
@@ -311,6 +338,7 @@ def run_pipeline(config_path: str = "configs/train_config.yaml"):
             hidden_dim=model_cfg["hidden_dim"],
             num_heads=model_cfg["num_attention_heads"],
             dropout=model_cfg["dropout"],
+            omics_dim=len(omics_cols),
         )
         member = train_binn_with_ranking(
             member,
@@ -359,21 +387,30 @@ def run_pipeline(config_path: str = "configs/train_config.yaml"):
     torch.save(mask, "models/mask.pt")
     torch.save(pathway_names, "models/pathway_names.pt")
     torch.save(gene_cols, "models/gene_cols.pt")
+    torch.save(omics_cols, "models/omics_cols.pt")
     torch.save(fp_cols, "models/fp_cols.pt")
     torch.save(torch.tensor(scaler.mean_, dtype=torch.float32), "models/scaler_mean.pt")
     torch.save(torch.tensor(scaler.scale_, dtype=torch.float32), "models/scaler_scale.pt")
 
-    expr_subset = expr_full[["SANGER_MODEL_ID", "CELL_LINE_NAME"] + gene_cols].drop_duplicates(subset=["CELL_LINE_NAME"])
-    expr_subset.to_parquet("models/expr_subset.parquet", index=False)
+    expr_full_merged = expr_full[["SANGER_MODEL_ID", "CELL_LINE_NAME"] + gene_cols].drop_duplicates(subset=["CELL_LINE_NAME"]).copy()
+    expr_full_merged.to_parquet("models/expr_subset.parquet", index=False)
+
+    omics_full = expr_full[["SANGER_MODEL_ID", "CELL_LINE_NAME"]].drop_duplicates(subset=["CELL_LINE_NAME"]).copy()
+    omics_full["HAS_MUTATION_PROFILE"] = omics_full["SANGER_MODEL_ID"].isin(mut_sids).astype(np.float32)
+    omics_full["HAS_CNV_PROFILE"] = omics_full["SANGER_MODEL_ID"].isin(cnv_sids).astype(np.float32)
+    omics_full = omics_full.merge(mut_df, on="SANGER_MODEL_ID", how="left").merge(cnv_df, on="SANGER_MODEL_ID", how="left")
+    omics_full[omics_cols] = omics_full[omics_cols].fillna(0.0)
+    omics_full[["SANGER_MODEL_ID", "CELL_LINE_NAME"] + omics_cols].to_parquet("models/omics_subset.parquet", index=False)
 
     with open("models/drug_metadata.json", "w") as f:
         json.dump(drug_metadata, f, indent=2)
 
     dataset_stats = {
-        "total_cell_lines_expression": int(len(expr_subset)),
+        "total_cell_lines_expression": int(len(expr_full_merged)),
         "matched_gdsc2_cell_lines": int(len(matched_expr)),
         "num_drugs": int(len(drug_metadata)),
         "num_genes": int(len(gene_cols)),
+        "num_omics_features": int(len(omics_cols)),
         "num_pathways": int(len(pathway_names)),
         "pathway_edges": int(mask.sum().item()),
         "ensemble_size": int(ensemble_size),

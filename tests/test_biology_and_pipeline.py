@@ -32,7 +32,7 @@ def test_pathway_layer_mask_enforced():
 
 
 def test_binn_forward_and_pathway_attention_shapes():
-    gene_dim, num_pathways, drug_dim = 40, 6, 32
+    gene_dim, omics_dim, num_pathways, drug_dim = 40, 16, 6, 32
     mask = torch.randint(0, 2, (num_pathways, gene_dim), dtype=torch.float32)
     model = BiologicallyInformedNN(
         gene_dim=gene_dim,
@@ -40,10 +40,21 @@ def test_binn_forward_and_pathway_attention_shapes():
         drug_dim=drug_dim,
         mask=mask,
         hidden_dim=64,
+        omics_dim=omics_dim,
     )
-    x = torch.randn(5, gene_dim + drug_dim)
+    x = torch.randn(5, gene_dim + omics_dim + drug_dim)
     out = model(x)
     assert out.shape == (5, 1)
+
+
+def test_mutation_and_cnv_processed_caches():
+    mut = pd.read_parquet("data/processed/mutations_processed.parquet")
+    cnv = pd.read_parquet("data/processed/cnv_processed.parquet")
+    assert "SANGER_MODEL_ID" in mut.columns and len(mut) > 1000
+    assert "SANGER_MODEL_ID" in cnv.columns and len(cnv) > 1000
+    assert any(c.startswith("MUT_LOF_") for c in mut.columns)
+    assert any(c.startswith("MUT_MIS_") for c in mut.columns)
+    assert any(c.startswith("CNV_") for c in cnv.columns)
 
 
 def test_cell_line_split_no_leakage():

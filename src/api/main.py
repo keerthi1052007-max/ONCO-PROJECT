@@ -29,9 +29,11 @@ logger = logging.getLogger(__name__)
 state = {
     "models": [],
     "expr_df": None,
+    "omics_df": None,
     "cell_lookup": {},
     "cell_alnum_lookup": {},
     "gene_cols": None,
+    "omics_cols": [],
     "gene_to_idx": {},
     "fp_cols": None,
     "mask": None,
@@ -70,6 +72,9 @@ def load_models():
         else:
             expr_df = pd.read_csv("models/expr_subset.csv")
 
+        omics_cols = torch.load("models/omics_cols.pt", weights_only=False) if os.path.exists("models/omics_cols.pt") else []
+        omics_df = pd.read_parquet("models/omics_subset.parquet") if os.path.exists("models/omics_subset.parquet") else None
+
         model_metrics = {}
         if os.path.exists("models/model_metrics.json"):
             with open("models/model_metrics.json", "r") as f:
@@ -94,6 +99,7 @@ def load_models():
                 drug_dim=len(fp_cols),
                 mask=mask,
                 hidden_dim=256,
+                omics_dim=len(omics_cols),
             )
             m.load_state_dict(torch.load(wp, weights_only=False))
             m.eval()
@@ -138,9 +144,11 @@ def load_models():
         state.update({
             "models": models,
             "expr_df": expr_df,
+            "omics_df": omics_df,
             "cell_lookup": cell_lookup,
             "cell_alnum_lookup": cell_alnum_lookup,
             "gene_cols": gene_cols,
+            "omics_cols": omics_cols,
             "gene_to_idx": {g: i for i, g in enumerate(gene_cols)},
             "fp_cols": fp_cols,
             "mask": mask,
@@ -216,8 +224,13 @@ def _resolve_cell_features(cell_line: str):
     expr_row = state["expr_df"].iloc[row_idx]
     canonical_cell = str(expr_row["CELL_LINE_NAME"])
     raw_genes = expr_row[state["gene_cols"]].values.astype(np.float32)
-    z_genes = (raw_genes - state["scaler_mean"]) / state["scaler_scale"]
-    return canonical_cell, z_genes
+    if state["omics_df"] is not None and state["omics_cols"]:
+        raw_omics = state["omics_df"].iloc[row_idx][state["omics_cols"]].values.astype(np.float32)
+        raw_all = np.concatenate([raw_genes, raw_omics])
+    else:
+        raw_all = raw_genes
+    z_features = (raw_all - state["scaler_mean"]) / state["scaler_scale"]
+    return canonical_cell, z_features
 
 
 def _resolve_drug(drug_name: str):
@@ -447,7 +460,8 @@ def predict_custom(request: CustomPredictRequest):
         raise HTTPException(status_code=503, detail="Model is not loaded.")
 
     # Start from training-mean expression (Z = 0) and populate matched genes
-    gene_features = np.zeros(len(state["gene_cols"]), dtype=np.float32)
+    total_cell_dim = len(state["gene_cols"]) + len(state["omics_cols"])
+    gene_features = np.zeros(total_cell_dim, dtype=np.float32)
     matched = 0
     upper_map = {g.upper(): i for i, g in enumerate(state["gene_cols"])}
     for g_sym, val in request.gene_expression.items():
