@@ -1,0 +1,13 @@
+modality,seed,n_rows,n_unique_test_cells,n_unique_drugs,n_nan,n_duplicates,matches_test_split,aligned_across_all_runs
+A_rna_drug,42,28737,142,234,0,0,True,True
+A_rna_drug,43,28737,142,234,0,0,True,True
+A_rna_drug,44,28737,142,234,0,0,True,True
+B_rna_cnv_drug,42,28737,142,234,0,0,True,True
+B_rna_cnv_drug,43,28737,142,234,0,0,True,True
+B_rna_cnv_drug,44,28737,142,234,0,0,True,True
+C_rna_mut_drug,42,28737,142,234,0,0,True,True
+C_rna_mut_drug,43,28737,142,234,0,0,True,True
+C_rna_mut_drug,44,28737,142,234,0,0,True,True
+D_rna_mut_cnv_drug,42,28737,142,234,0,0,True,True
+D_rna_mut_cnv_drug,43,28737,142,234,0,0,True,True
+D_rna_mut_cnv_drug,44,28737,142,234,0,0,True,True

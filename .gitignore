@@ -61,3 +61,12 @@ Thumbs.db
 
 # Large datasets (> 100 MB cannot be hosted directly on GitHub)
 data/raw/rnaseq_merged*.csv
+
+# OncoPredict V2 generated binary artifacts
+experiments/v2/runs/v2_20261206_215714/**/*.pt
+experiments/v2/runs/v2_20261206_215714/**/*.parquet
+experiments/v2/runs/v2_20261206_215714/**/*.npz
+experiments/v2/runs/v2_20261206_215714/**/*.joblib
+
+# Local duplicate V2 backup
+research/v2_final_audit/backup/

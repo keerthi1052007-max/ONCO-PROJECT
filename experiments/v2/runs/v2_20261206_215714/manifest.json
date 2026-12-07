@@ -1,0 +1,102 @@
+{
+  "run_id": "v2_20261206_215714",
+  "created_at": "2026-12-06T21:57:17.014436",
+  "git_commit_sha": "d4687ee0fced0b9c7cb499528a68b8db9c6cdac1",
+  "dataset_sha256": {
+    "gdsc2_parquet": "b9defb238dd1976afdb7ba9d4cda1b97f1a2414a0560ffdb6fb7ad43d0babbc0",
+    "rnaseq_cache": "799b67e0b1701d486006065f2c4470acd372aac4e826a146d772c796b12368de",
+    "mutations_csv": "998344a90cb7d9fc0e052c967a064e03b8e03eb80d5a73e6d9be3e09b76f06ef",
+    "cnv_csv": "9cefb776f8408a0db05a78d44b601a8ae9ba9b3906661703d92fa1053b188cdd",
+    "kegg_cache": "60bcbfbbe494d6e4b24eaa9a3da23ce124c95b95c6891cfce41650b0b4ff95fc",
+    "drug_metadata": "fa5ba9b590e0c5eff3413c32dd6b68b634fc216dd333914c84259965b40ed378"
+  },
+  "package_versions": {
+    "python": "3.13.5",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.3.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.4.1",
+    "rdkit": "2026.09.1",
+    "captum": "0.9.0",
+    "scipy": "1.16.3",
+    "fastapi": "0.141.1"
+  },
+  "config": {
+    "data": {
+      "gdsc2_parquet": "data/processed/gdsc2_response.parquet",
+      "rnaseq_cache": "data/processed/rnaseq_kegg_tpm.parquet",
+      "mutations_csv": "data/raw/mutations_summary_20260724.csv",
+      "cnv_csv": "data/raw/cnv_summary_20260804.csv",
+      "kegg_cache": "data/processed/kegg_pathways.json",
+      "drug_metadata": "models/drug_metadata.json"
+    },
+    "split": {
+      "test_size": 0.15,
+      "val_size": 0.15,
+      "random_state": 42,
+      "expected_counts": {
+        "total": 944,
+        "train": 660,
+        "val": 142,
+        "test": 142
+      }
+    },
+    "features": {
+      "num_genes": 800,
+      "top_mut_genes": 150,
+      "top_cnv_genes": 200,
+      "morgan_bits": 512,
+      "morgan_radius": 2,
+      "mutation_vaf_scaling": "identity",
+      "mutation_count_scaling": "log1p_train_standard_scaler",
+      "cnv_scaling": "log2_cn_div_2_train_standard_scaler"
+    },
+    "model": {
+      "hidden_dim": 256,
+      "num_attention_heads": 4,
+      "dropout": 0.2,
+      "mlp_hidden1": 256,
+      "mlp_hidden2": 128,
+      "ridge_alpha": 100.0
+    },
+    "training": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "epochs": 20,
+      "batch_size": 512,
+      "learning_rate": 0.0015,
+      "weight_decay": 0.0001,
+      "patience": 5,
+      "ranking_loss_weight": 0.25,
+      "conformal_alpha": 0.1
+    },
+    "modalities": {
+      "A_rna_drug": {
+        "use_mutations": false,
+        "use_cnv": false
+      },
+      "B_rna_cnv_drug": {
+        "use_mutations": false,
+        "use_cnv": true
+      },
+      "C_rna_mut_drug": {
+        "use_mutations": true,
+        "use_cnv": false
+      },
+      "D_rna_mut_cnv_drug": {
+        "use_mutations": true,
+        "use_cnv": true
+      }
+    },
+    "output_root": "experiments/v2/runs"
+  },
+  "transformations": {
+    "mutation_vaf_scaling": "identity_unscaled_0_1",
+    "mutation_count_scaling": "log1p_train_standard_scaler",
+    "cnv_scaling": "log2(clip(CN,0.05,64)/2) + train StandardScaler"
+  }
+}

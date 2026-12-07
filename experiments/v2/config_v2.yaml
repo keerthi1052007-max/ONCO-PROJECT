@@ -1,0 +1,61 @@
+data:
+  gdsc2_parquet: "data/processed/gdsc2_response.parquet"
+  rnaseq_cache: "data/processed/rnaseq_kegg_tpm.parquet"
+  mutations_csv: "data/raw/mutations_summary_20260724.csv"
+  cnv_csv: "data/raw/cnv_summary_20260804.csv"
+  kegg_cache: "data/processed/kegg_pathways.json"
+  drug_metadata: "models/drug_metadata.json"
+
+split:
+  test_size: 0.15
+  val_size: 0.15
+  random_state: 42
+  expected_counts:
+    total: 944
+    train: 660
+    val: 142
+    test: 142
+
+features:
+  num_genes: 800
+  top_mut_genes: 150
+  top_cnv_genes: 200
+  morgan_bits: 512
+  morgan_radius: 2
+  mutation_vaf_scaling: "identity"
+  mutation_count_scaling: "log1p_train_standard_scaler"
+  cnv_scaling: "log2_cn_div_2_train_standard_scaler"
+
+model:
+  hidden_dim: 256
+  num_attention_heads: 4
+  dropout: 0.2
+  mlp_hidden1: 256
+  mlp_hidden2: 128
+  ridge_alpha: 100.0
+
+training:
+  seeds: [42, 43, 44]
+  epochs: 20
+  batch_size: 512
+  learning_rate: 0.0015
+  weight_decay: 0.0001
+  patience: 5
+  ranking_loss_weight: 0.25
+  conformal_alpha: 0.10
+
+modalities:
+  A_rna_drug:
+    use_mutations: false
+    use_cnv: false
+  B_rna_cnv_drug:
+    use_mutations: false
+    use_cnv: true
+  C_rna_mut_drug:
+    use_mutations: true
+    use_cnv: false
+  D_rna_mut_cnv_drug:
+    use_mutations: true
+    use_cnv: true
+
+output_root: "experiments/v2/runs"

@@ -1,0 +1,7 @@
+component,expected_count,reconstructed_count,exact_match,max_abs_error,notes
+mutation_feature_list,305,305,True,0.0,Top 150 genes by train_sids unique mutated cell lines + summary/flag cols
+mutation_count_scaler_mean,3,3,True,0.0,"log1p + train-only StandardScaler on [MUT_TOTAL_COUNT, MUT_LOF_COUNT, MUT_MISSENSE_COUNT]"
+mutation_count_scaler_scale,3,3,True,0.0,log1p + train-only StandardScaler scale_
+cnv_feature_list,201,201,True,0.0,Top 200 genes by train_sids variance + HAS_CNV_PROFILE
+cnv_scaler_mean,200,200,True,0.0,"log2(clip(CN,0.05,64)/2) + train-only StandardScaler mean_"
+cnv_scaler_scale,200,200,True,0.0,"log2(clip(CN,0.05,64)/2) + train-only StandardScaler scale_"

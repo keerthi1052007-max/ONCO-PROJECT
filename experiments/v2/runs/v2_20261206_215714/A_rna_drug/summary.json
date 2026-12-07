@@ -1,0 +1,152 @@
+{
+  "Ridge": {
+    "MAE": {
+      "mean": 1.5458,
+      "std": 0.0
+    },
+    "RMSE": {
+      "mean": 1.9672,
+      "std": 0.0
+    },
+    "R2": {
+      "mean": 0.5008,
+      "std": 0.0
+    },
+    "Pearson": {
+      "mean": 0.7592,
+      "std": 0.0
+    },
+    "Spearman": {
+      "mean": 0.6856,
+      "std": 0.0
+    },
+    "mean_per_drug_pearson": {
+      "mean": 0.2416,
+      "std": 0.0
+    },
+    "median_per_drug_pearson": {
+      "mean": 0.2511,
+      "std": 0.0
+    },
+    "mean_per_drug_spearman": {
+      "mean": 0.2063,
+      "std": 0.0
+    },
+    "median_per_drug_spearman": {
+      "mean": 0.2127,
+      "std": 0.0
+    },
+    "num_evaluated_drugs": {
+      "mean": 234.0,
+      "std": 0.0
+    },
+    "conformal_quantile": {
+      "mean": 3.0892,
+      "std": 0.0
+    },
+    "conformal_test_coverage": {
+      "mean": 0.8873,
+      "std": 0.0
+    }
+  },
+  "MLP": {
+    "MAE": {
+      "mean": 1.0464,
+      "std": 0.0086
+    },
+    "RMSE": {
+      "mean": 1.3612,
+      "std": 0.0079
+    },
+    "R2": {
+      "mean": 0.761,
+      "std": 0.0028
+    },
+    "Pearson": {
+      "mean": 0.8756,
+      "std": 0.0018
+    },
+    "Spearman": {
+      "mean": 0.8278,
+      "std": 0.004
+    },
+    "mean_per_drug_pearson": {
+      "mean": 0.4869,
+      "std": 0.008
+    },
+    "median_per_drug_pearson": {
+      "mean": 0.4994,
+      "std": 0.0095
+    },
+    "mean_per_drug_spearman": {
+      "mean": 0.4625,
+      "std": 0.0104
+    },
+    "median_per_drug_spearman": {
+      "mean": 0.476,
+      "std": 0.0114
+    },
+    "num_evaluated_drugs": {
+      "mean": 234.0,
+      "std": 0.0
+    },
+    "conformal_quantile": {
+      "mean": 2.1624,
+      "std": 0.0067
+    },
+    "conformal_test_coverage": {
+      "mean": 0.8984,
+      "std": 0.0027
+    }
+  },
+  "BINN": {
+    "MAE": {
+      "mean": 1.0465,
+      "std": 0.0054
+    },
+    "RMSE": {
+      "mean": 1.3971,
+      "std": 0.0079
+    },
+    "R2": {
+      "mean": 0.7482,
+      "std": 0.0029
+    },
+    "Pearson": {
+      "mean": 0.8672,
+      "std": 0.0013
+    },
+    "Spearman": {
+      "mean": 0.8159,
+      "std": 0.0012
+    },
+    "mean_per_drug_pearson": {
+      "mean": 0.432,
+      "std": 0.0054
+    },
+    "median_per_drug_pearson": {
+      "mean": 0.4493,
+      "std": 0.003
+    },
+    "mean_per_drug_spearman": {
+      "mean": 0.4148,
+      "std": 0.0003
+    },
+    "median_per_drug_spearman": {
+      "mean": 0.4297,
+      "std": 0.0085
+    },
+    "num_evaluated_drugs": {
+      "mean": 234.0,
+      "std": 0.0
+    },
+    "conformal_quantile": {
+      "mean": 2.1247,
+      "std": 0.0138
+    },
+    "conformal_test_coverage": {
+      "mean": 0.8842,
+      "std": 0.0006
+    }
+  }
+}

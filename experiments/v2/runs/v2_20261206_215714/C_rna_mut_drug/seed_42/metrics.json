@@ -1,0 +1,4291 @@
+{
+  "seed": 42,
+  "checkpoint_sha256": {
+    "ridge": "f2610d64de0dff340956f4dde5ea9d8c3f25370b6794d12c555242c0c07db110",
+    "mlp": "7a9d921381568eb999c2b2ec6950c444aeded899ec6de1632585b035df556ee7",
+    "binn": "e709fda28544dc8b1db72c49bbe307f9835a96d1bd93613a9009d18376f4031a"
+  },
+  "models": {
+    "Ridge": {
+      "overall": {
+        "MAE": 1.4089,
+        "RMSE": 1.7881,
+        "R2": 0.5876,
+        "Pearson": 0.792,
+        "Spearman": 0.7186,
+        "mean_per_drug_pearson": 0.281,
+        "median_per_drug_pearson": 0.3003,
+        "mean_per_drug_spearman": 0.2364,
+        "median_per_drug_spearman": 0.2448,
+        "num_evaluated_drugs": 234
+      },
+      "per_drug": {
+        "5-Fluorouracil": {
+          "n": 142,
+          "pearson": 0.3447,
+          "spearman": 0.23,
+          "mae": 1.5553
+        },
+        "5-azacytidine": {
+          "n": 109,
+          "pearson": 0.3039,
+          "spearman": 0.1525,
+          "mae": 1.4576
+        },
+        "A-366": {
+          "n": 109,
+          "pearson": 0.3522,
+          "spearman": 0.2184,
+          "mae": 1.2451
+        },
+        "ABT737": {
+          "n": 139,
+          "pearson": 0.2637,
+          "spearman": 0.2422,
+          "mae": 1.7008
+        },
+        "AGI-5198": {
+          "n": 139,
+          "pearson": 0.3692,
+          "spearman": 0.3026,
+          "mae": 1.0863
+        },
+        "AGI-6780": {
+          "n": 129,
+          "pearson": 0.3156,
+          "spearman": 0.2687,
+          "mae": 1.1493
+        },
+        "AGK2": {
+          "n": 139,
+          "pearson": 0.318,
+          "spearman": 0.2063,
+          "mae": 1.1431
+        },
+        "AMG-319": {
+          "n": 138,
+          "pearson": 0.2965,
+          "spearman": 0.2438,
+          "mae": 1.2445
+        },
+        "AT13148": {
+          "n": 141,
+          "pearson": 0.2483,
+          "spearman": 0.1844,
+          "mae": 1.5657
+        },
+        "AZ6102": {
+          "n": 141,
+          "pearson": 0.3294,
+          "spearman": 0.2696,
+          "mae": 1.2074
+        },
+        "AZ960": {
+          "n": 128,
+          "pearson": 0.2069,
+          "spearman": 0.1457,
+          "mae": 1.7387
+        },
+        "AZD1208": {
+          "n": 102,
+          "pearson": 0.2291,
+          "spearman": 0.2147,
+          "mae": 1.2312
+        },
+        "AZD1332": {
+          "n": 102,
+          "pearson": 0.2403,
+          "spearman": 0.1986,
+          "mae": 1.5163
+        },
+        "AZD2014": {
+          "n": 102,
+          "pearson": 0.0452,
+          "spearman": 0.0311,
+          "mae": 1.6672
+        },
+        "AZD3759": {
+          "n": 141,
+          "pearson": 0.1823,
+          "spearman": 0.1869,
+          "mae": 1.2147
+        },
+        "AZD4547": {
+          "n": 138,
+          "pearson": 0.2364,
+          "spearman": 0.245,
+          "mae": 1.4644
+        },
+        "AZD5153": {
+          "n": 102,
+          "pearson": 0.3456,
+          "spearman": 0.2603,
+          "mae": 1.5998
+        },
+        "AZD5363": {
+          "n": 139,
+          "pearson": 0.2836,
+          "spearman": 0.246,
+          "mae": 1.3028
+        },
+        "AZD5438": {
+          "n": 102,
+          "pearson": 0.3275,
+          "spearman": 0.2676,
+          "mae": 1.3975
+        },
+        "AZD5582": {
+          "n": 127,
+          "pearson": 0.2263,
+          "spearman": 0.2148,
+          "mae": 1.708
+        },
+        "AZD5991": {
+          "n": 102,
+          "pearson": 0.3855,
+          "spearman": 0.3304,
+          "mae": 2.1226
+        },
+        "AZD6482": {
+          "n": 45,
+          "pearson": 0.1949,
+          "spearman": 0.1999,
+          "mae": 1.3226
+        },
+        "AZD6738": {
+          "n": 139,
+          "pearson": 0.2966,
+          "spearman": 0.2306,
+          "mae": 1.2919
+        },
+        "AZD7762": {
+          "n": 140,
+          "pearson": 0.3521,
+          "spearman": 0.2806,
+          "mae": 1.3589
+        },
+        "AZD8055": {
+          "n": 110,
+          "pearson": 0.0952,
+          "spearman": 0.04,
+          "mae": 1.5118
+        },
+        "AZD8186": {
+          "n": 139,
+          "pearson": 0.2013,
+          "spearman": 0.1494,
+          "mae": 1.4396
+        },
+        "Acetalax": {
+          "n": 102,
+          "pearson": 0.0157,
+          "spearman": 0.0449,
+          "mae": 2.0931
+        },
+        "Afatinib": {
+          "n": 140,
+          "pearson": 0.1802,
+          "spearman": 0.2139,
+          "mae": 1.4481
+        },
+        "Afuresertib": {
+          "n": 139,
+          "pearson": 0.283,
+          "spearman": 0.2358,
+          "mae": 1.3311
+        },
+        "Alisertib": {
+          "n": 137,
+          "pearson": 0.2269,
+          "spearman": 0.1841,
+          "mae": 1.905
+        },
+        "Alpelisib": {
+          "n": 139,
+          "pearson": 0.2872,
+          "spearman": 0.2246,
+          "mae": 1.347
+        },
+        "Avagacestat": {
+          "n": 139,
+          "pearson": 0.3464,
+          "spearman": 0.2861,
+          "mae": 1.1515
+        },
+        "Axitinib": {
+          "n": 142,
+          "pearson": 0.3832,
+          "spearman": 0.3559,
+          "mae": 1.3723
+        },
+        "BEN": {
+          "n": 102,
+          "pearson": 0.2504,
+          "spearman": 0.2501,
+          "mae": 1.9175
+        },
+        "BI-2536": {
+          "n": 138,
+          "pearson": 0.3827,
+          "spearman": 0.3314,
+          "mae": 1.878
+        },
+        "BIBR-1532": {
+          "n": 138,
+          "pearson": 0.3234,
+          "spearman": 0.2686,
+          "mae": 1.1287
+        },
+        "BMS-345541": {
+          "n": 128,
+          "pearson": 0.3768,
+          "spearman": 0.3392,
+          "mae": 1.1615
+        },
+        "BMS-536924": {
+          "n": 139,
+          "pearson": 0.2155,
+          "spearman": 0.1716,
+          "mae": 1.4232
+        },
+        "BMS-754807": {
+          "n": 139,
+          "pearson": 0.2522,
+          "spearman": 0.2432,
+          "mae": 1.7797
+        },
+        "BX795": {
+          "n": 34,
+          "pearson": 0.3774,
+          "spearman": 0.3778,
+          "mae": 1.2053
+        },
+        "Bicalutamide": {
+          "n": 34,
+          "pearson": 0.5314,
+          "spearman": 0.5774,
+          "mae": 0.8493
+        },
+        "Bleomycin": {
+          "n": 102,
+          "pearson": 0.3407,
+          "spearman": 0.3188,
+          "mae": 1.3761
+        },
+        "Bleomycin (50 uM)": {
+          "n": 107,
+          "pearson": 0.3139,
+          "spearman": 0.2571,
+          "mae": 2.0757
+        },
+        "Bortezomib": {
+          "n": 139,
+          "pearson": 0.3057,
+          "spearman": 0.2,
+          "mae": 1.3042
+        },
+        "Bosutinib": {
+          "n": 139,
+          "pearson": 0.2992,
+          "spearman": 0.2611,
+          "mae": 1.333
+        },
+        "Bromosporine": {
+          "n": 102,
+          "pearson": 0.3647,
+          "spearman": 0.2566,
+          "mae": 1.2236
+        },
+        "Buparlisib": {
+          "n": 139,
+          "pearson": 0.3361,
+          "spearman": 0.2845,
+          "mae": 1.1345
+        },
+        "CCT-018159": {
+          "n": 34,
+          "pearson": 0.2587,
+          "spearman": 0.2602,
+          "mae": 1.2507
+        },
+        "CCT007093": {
+          "n": 136,
+          "pearson": 0.2994,
+          "spearman": 0.224,
+          "mae": 1.1701
+        },
+        "CHIR-99021": {
+          "n": 34,
+          "pearson": -0.0443,
+          "spearman": 0.0423,
+          "mae": 1.5271
+        },
+        "CPI-637": {
+          "n": 109,
+          "pearson": 0.3237,
+          "spearman": 0.2111,
+          "mae": 1.3448
+        },
+        "CZC24832": {
+          "n": 129,
+          "pearson": 0.3102,
+          "spearman": 0.2349,
+          "mae": 1.1618
+        },
+        "Camptothecin": {
+          "n": 141,
+          "pearson": 0.3082,
+          "spearman": 0.2683,
+          "mae": 1.6717
+        },
+        "Cediranib": {
+          "n": 139,
+          "pearson": 0.1475,
+          "spearman": 0.1704,
+          "mae": 1.3104
+        },
+        "Cisplatin": {
+          "n": 112,
+          "pearson": 0.3089,
+          "spearman": 0.199,
+          "mae": 1.5832
+        },
+        "Crizotinib": {
+          "n": 141,
+          "pearson": 0.3617,
+          "spearman": 0.2841,
+          "mae": 1.3868
+        },
+        "Cyclophosphamide": {
+          "n": 139,
+          "pearson": 0.3497,
+          "spearman": 0.2973,
+          "mae": 1.0913
+        },
+        "Cytarabine": {
+          "n": 108,
+          "pearson": 0.3257,
+          "spearman": 0.2526,
+          "mae": 1.7466
+        },
+        "Dabrafenib": {
+          "n": 139,
+          "pearson": 0.1913,
+          "spearman": 0.2094,
+          "mae": 1.5853
+        },
+        "Dacarbazine": {
+          "n": 102,
+          "pearson": 0.3906,
+          "spearman": 0.3154,
+          "mae": 1.0586
+        },
+        "Dactinomycin": {
+          "n": 138,
+          "pearson": 0.4368,
+          "spearman": 0.3555,
+          "mae": 1.3559
+        },
+        "Dactolisib": {
+          "n": 139,
+          "pearson": 0.1315,
+          "spearman": 0.0817,
+          "mae": 1.5714
+        },
+        "Daporinad": {
+          "n": 92,
+          "pearson": 0.3554,
+          "spearman": 0.3109,
+          "mae": 1.9075
+        },
+        "Dasatinib": {
+          "n": 140,
+          "pearson": -0.0322,
+          "spearman": -0.0514,
+          "mae": 2.1576
+        },
+        "Dihydrorotenone": {
+          "n": 102,
+          "pearson": 0.2508,
+          "spearman": 0.2565,
+          "mae": 1.541
+        },
+        "Dinaciclib": {
+          "n": 129,
+          "pearson": 0.3523,
+          "spearman": 0.318,
+          "mae": 1.4052
+        },
+        "Docetaxel": {
+          "n": 142,
+          "pearson": 0.2408,
+          "spearman": 0.2047,
+          "mae": 1.9208
+        },
+        "Doramapimod": {
+          "n": 137,
+          "pearson": 0.1671,
+          "spearman": 0.1051,
+          "mae": 1.3784
+        },
+        "EHT-1864": {
+          "n": 136,
+          "pearson": 0.2633,
+          "spearman": 0.2254,
+          "mae": 1.2394
+        },
+        "EPZ004777": {
+          "n": 139,
+          "pearson": 0.3855,
+          "spearman": 0.33,
+          "mae": 1.094
+        },
+        "EPZ5676": {
+          "n": 138,
+          "pearson": 0.4162,
+          "spearman": 0.315,
+          "mae": 1.0682
+        },
+        "Elephantin": {
+          "n": 102,
+          "pearson": 0.329,
+          "spearman": 0.2433,
+          "mae": 1.4535
+        },
+        "Elesclomol": {
+          "n": 34,
+          "pearson": 0.2173,
+          "spearman": 0.2409,
+          "mae": 2.0463
+        },
+        "Entinostat": {
+          "n": 129,
+          "pearson": 0.1487,
+          "spearman": 0.1022,
+          "mae": 1.6051
+        },
+        "Entospletinib": {
+          "n": 129,
+          "pearson": 0.1302,
+          "spearman": 0.0869,
+          "mae": 1.4386
+        },
+        "Epirubicin": {
+          "n": 139,
+          "pearson": 0.3389,
+          "spearman": 0.2964,
+          "mae": 1.4252
+        },
+        "Erlotinib": {
+          "n": 138,
+          "pearson": 0.1156,
+          "spearman": 0.1507,
+          "mae": 1.4137
+        },
+        "Fludarabine": {
+          "n": 102,
+          "pearson": 0.3543,
+          "spearman": 0.3108,
+          "mae": 1.5421
+        },
+        "Foretinib": {
+          "n": 138,
+          "pearson": 0.2362,
+          "spearman": 0.1564,
+          "mae": 1.3933
+        },
+        "Fulvestrant": {
+          "n": 139,
+          "pearson": 0.3431,
+          "spearman": 0.2927,
+          "mae": 1.1173
+        },
+        "GDC0810": {
+          "n": 139,
+          "pearson": 0.3282,
+          "spearman": 0.2382,
+          "mae": 1.141
+        },
+        "GNE-317": {
+          "n": 137,
+          "pearson": 0.1196,
+          "spearman": 0.1087,
+          "mae": 1.4747
+        },
+        "GSK-LSD1": {
+          "n": 102,
+          "pearson": 0.3362,
+          "spearman": 0.2705,
+          "mae": 1.0986
+        },
+        "GSK-LSD1-2HCl ": {
+          "n": 109,
+          "pearson": 0.3361,
+          "spearman": 0.2148,
+          "mae": 1.1886
+        },
+        "GSK1904529A": {
+          "n": 139,
+          "pearson": 0.3109,
+          "spearman": 0.2659,
+          "mae": 1.2154
+        },
+        "GSK2110183B": {
+          "n": 102,
+          "pearson": 0.2112,
+          "spearman": 0.1853,
+          "mae": 1.4315
+        },
+        "GSK2578215A": {
+          "n": 139,
+          "pearson": 0.2386,
+          "spearman": 0.1661,
+          "mae": 1.2183
+        },
+        "GSK2606414": {
+          "n": 128,
+          "pearson": 0.2719,
+          "spearman": 0.2463,
+          "mae": 1.2965
+        },
+        "GSK269962A": {
+          "n": 46,
+          "pearson": 0.3071,
+          "spearman": 0.2918,
+          "mae": 1.1292
+        },
+        "GSK2801": {
+          "n": 102,
+          "pearson": 0.3938,
+          "spearman": 0.3009,
+          "mae": 1.0621
+        },
+        "GSK2830371": {
+          "n": 107,
+          "pearson": 0.4624,
+          "spearman": 0.3771,
+          "mae": 1.16
+        },
+        "GSK343": {
+          "n": 139,
+          "pearson": 0.3489,
+          "spearman": 0.258,
+          "mae": 1.1957
+        },
+        "GSK591": {
+          "n": 141,
+          "pearson": 0.3512,
+          "spearman": 0.2687,
+          "mae": 1.2015
+        },
+        "GW441756": {
+          "n": 136,
+          "pearson": 0.3394,
+          "spearman": 0.3175,
+          "mae": 1.1255
+        },
+        "Gallibiscoquinazole": {
+          "n": 102,
+          "pearson": 0.3074,
+          "spearman": 0.2751,
+          "mae": 1.1072
+        },
+        "Gefitinib": {
+          "n": 139,
+          "pearson": 0.1242,
+          "spearman": 0.1856,
+          "mae": 1.3302
+        },
+        "Gemcitabine": {
+          "n": 141,
+          "pearson": 0.3035,
+          "spearman": 0.2629,
+          "mae": 2.4868
+        },
+        "HKMTI-1-005": {
+          "n": 107,
+          "pearson": 0.3885,
+          "spearman": 0.3129,
+          "mae": 1.3835
+        },
+        "I-BET-762": {
+          "n": 129,
+          "pearson": 0.2538,
+          "spearman": 0.1735,
+          "mae": 1.4293
+        },
+        "I-BRD9": {
+          "n": 139,
+          "pearson": 0.3367,
+          "spearman": 0.2788,
+          "mae": 1.2417
+        },
+        "ICL-SIRT078": {
+          "n": 107,
+          "pearson": 0.3374,
+          "spearman": 0.2846,
+          "mae": 1.31
+        },
+        "IOX2": {
+          "n": 34,
+          "pearson": 0.3889,
+          "spearman": 0.4258,
+          "mae": 0.9818
+        },
+        "IWP-2": {
+          "n": 127,
+          "pearson": 0.3709,
+          "spearman": 0.3772,
+          "mae": 1.0872
+        },
+        "Ibrutinib": {
+          "n": 126,
+          "pearson": 0.1733,
+          "spearman": 0.1275,
+          "mae": 1.5887
+        },
+        "Ipatasertib": {
+          "n": 139,
+          "pearson": 0.2462,
+          "spearman": 0.2235,
+          "mae": 1.3952
+        },
+        "Irinotecan": {
+          "n": 139,
+          "pearson": 0.3868,
+          "spearman": 0.3268,
+          "mae": 1.6361
+        },
+        "JNK Inhibitor VIII": {
+          "n": 135,
+          "pearson": 0.3339,
+          "spearman": 0.302,
+          "mae": 1.1398
+        },
+        "JQ1": {
+          "n": 139,
+          "pearson": 0.3042,
+          "spearman": 0.2521,
+          "mae": 1.693
+        },
+        "KU-55933": {
+          "n": 137,
+          "pearson": 0.3463,
+          "spearman": 0.3223,
+          "mae": 1.181
+        },
+        "L-Oxonoreleagnine": {
+          "n": 102,
+          "pearson": 0.2862,
+          "spearman": 0.3119,
+          "mae": 1.0436
+        },
+        "LCL161": {
+          "n": 128,
+          "pearson": 0.1634,
+          "spearman": 0.1691,
+          "mae": 1.3116
+        },
+        "LGK974": {
+          "n": 139,
+          "pearson": 0.4873,
+          "spearman": 0.4657,
+          "mae": 1.0151
+        },
+        "LJI308": {
+          "n": 141,
+          "pearson": 0.3112,
+          "spearman": 0.2223,
+          "mae": 1.209
+        },
+        "LMP744": {
+          "n": 102,
+          "pearson": 0.2057,
+          "spearman": 0.1729,
+          "mae": 2.1434
+        },
+        "LY2109761": {
+          "n": 128,
+          "pearson": 0.1804,
+          "spearman": 0.1267,
+          "mae": 1.2407
+        },
+        "Lapatinib": {
+          "n": 141,
+          "pearson": 0.0299,
+          "spearman": -0.0115,
+          "mae": 1.7465
+        },
+        "Leflunomide": {
+          "n": 128,
+          "pearson": 0.448,
+          "spearman": 0.4357,
+          "mae": 1.0269
+        },
+        "Lenalidomide": {
+          "n": 139,
+          "pearson": 0.3799,
+          "spearman": 0.3406,
+          "mae": 1.126
+        },
+        "Lestaurtinib": {
+          "n": 139,
+          "pearson": 0.3561,
+          "spearman": 0.2799,
+          "mae": 1.4832
+        },
+        "Linsitinib": {
+          "n": 141,
+          "pearson": 0.2824,
+          "spearman": 0.2465,
+          "mae": 1.3396
+        },
+        "Luminespib": {
+          "n": 139,
+          "pearson": 0.2171,
+          "spearman": 0.1299,
+          "mae": 1.5535
+        },
+        "MG-132": {
+          "n": 142,
+          "pearson": 0.2521,
+          "spearman": 0.1795,
+          "mae": 1.1908
+        },
+        "MIM1": {
+          "n": 108,
+          "pearson": 0.4119,
+          "spearman": 0.3756,
+          "mae": 1.1121
+        },
+        "MIRA-1": {
+          "n": 141,
+          "pearson": 0.2888,
+          "spearman": 0.2447,
+          "mae": 1.2623
+        },
+        "MK-1775": {
+          "n": 141,
+          "pearson": 0.3518,
+          "spearman": 0.3011,
+          "mae": 1.3954
+        },
+        "MK-2206": {
+          "n": 142,
+          "pearson": 0.2675,
+          "spearman": 0.2449,
+          "mae": 1.3727
+        },
+        "MK-8776": {
+          "n": 138,
+          "pearson": 0.3382,
+          "spearman": 0.2598,
+          "mae": 1.4204
+        },
+        "ML323": {
+          "n": 128,
+          "pearson": 0.3429,
+          "spearman": 0.307,
+          "mae": 1.1275
+        },
+        "MN-64": {
+          "n": 129,
+          "pearson": 0.2748,
+          "spearman": 0.2111,
+          "mae": 1.2177
+        },
+        "Methotrexate": {
+          "n": 122,
+          "pearson": 0.2294,
+          "spearman": 0.2158,
+          "mae": 2.0351
+        },
+        "Mirin": {
+          "n": 128,
+          "pearson": 0.2926,
+          "spearman": 0.254,
+          "mae": 1.2525
+        },
+        "Mitoxantrone": {
+          "n": 102,
+          "pearson": 0.2545,
+          "spearman": 0.2201,
+          "mae": 1.9754
+        },
+        "Motesanib": {
+          "n": 139,
+          "pearson": 0.3572,
+          "spearman": 0.3152,
+          "mae": 1.1504
+        },
+        "Mycophenolic acid": {
+          "n": 109,
+          "pearson": 0.2559,
+          "spearman": 0.1743,
+          "mae": 1.5645
+        },
+        "N-acetyl cysteine": {
+          "n": 103,
+          "pearson": 0.1561,
+          "spearman": 0.0771,
+          "mae": 1.2162
+        },
+        "NU7441": {
+          "n": 136,
+          "pearson": 0.3013,
+          "spearman": 0.2284,
+          "mae": 1.2837
+        },
+        "NVP-ADW742": {
+          "n": 139,
+          "pearson": 0.224,
+          "spearman": 0.1751,
+          "mae": 1.4847
+        },
+        "Navitoclax": {
+          "n": 142,
+          "pearson": 0.1842,
+          "spearman": 0.1478,
+          "mae": 1.8193
+        },
+        "Nelarabine": {
+          "n": 102,
+          "pearson": 0.4059,
+          "spearman": 0.3806,
+          "mae": 1.1021
+        },
+        "Nilotinib": {
+          "n": 138,
+          "pearson": 0.1594,
+          "spearman": 0.1208,
+          "mae": 1.3547
+        },
+        "Niraparib": {
+          "n": 128,
+          "pearson": 0.3663,
+          "spearman": 0.3202,
+          "mae": 1.3119
+        },
+        "Nutlin-3a (-)": {
+          "n": 142,
+          "pearson": 0.3212,
+          "spearman": 0.2558,
+          "mae": 1.555
+        },
+        "OF-1": {
+          "n": 129,
+          "pearson": 0.27,
+          "spearman": 0.268,
+          "mae": 1.2643
+        },
+        "OSI-027": {
+          "n": 140,
+          "pearson": 0.0329,
+          "spearman": -0.0302,
+          "mae": 1.6174
+        },
+        "OTX015": {
+          "n": 129,
+          "pearson": 0.2605,
+          "spearman": 0.1603,
+          "mae": 1.6657
+        },
+        "Obatoclax Mesylate": {
+          "n": 115,
+          "pearson": 0.2456,
+          "spearman": 0.1864,
+          "mae": 1.313
+        },
+        "Olaparib": {
+          "n": 141,
+          "pearson": 0.3414,
+          "spearman": 0.2826,
+          "mae": 1.2687
+        },
+        "Osimertinib": {
+          "n": 138,
+          "pearson": 0.1742,
+          "spearman": 0.188,
+          "mae": 1.3714
+        },
+        "Oxaliplatin": {
+          "n": 141,
+          "pearson": 0.3756,
+          "spearman": 0.3177,
+          "mae": 1.5055
+        },
+        "P22077": {
+          "n": 139,
+          "pearson": 0.2961,
+          "spearman": 0.2197,
+          "mae": 1.4626
+        },
+        "PCI-34051": {
+          "n": 129,
+          "pearson": 0.2791,
+          "spearman": 0.2445,
+          "mae": 1.2649
+        },
+        "PD0325901": {
+          "n": 141,
+          "pearson": 0.038,
+          "spearman": -0.0035,
+          "mae": 2.2275
+        },
+        "PD173074": {
+          "n": 142,
+          "pearson": 0.1721,
+          "spearman": 0.1014,
+          "mae": 1.4929
+        },
+        "PF-4708671": {
+          "n": 46,
+          "pearson": 0.5543,
+          "spearman": 0.5048,
+          "mae": 0.9271
+        },
+        "PFI-1": {
+          "n": 135,
+          "pearson": 0.2763,
+          "spearman": 0.2405,
+          "mae": 1.2307
+        },
+        "PFI3": {
+          "n": 129,
+          "pearson": 0.228,
+          "spearman": 0.2239,
+          "mae": 1.1231
+        },
+        "PLX-4720": {
+          "n": 139,
+          "pearson": 0.133,
+          "spearman": 0.1259,
+          "mae": 1.5226
+        },
+        "POMHEX": {
+          "n": 109,
+          "pearson": 0.2525,
+          "spearman": 0.1928,
+          "mae": 1.3226
+        },
+        "PRIMA-1MET": {
+          "n": 128,
+          "pearson": 0.263,
+          "spearman": 0.2106,
+          "mae": 1.627
+        },
+        "PRT062607": {
+          "n": 129,
+          "pearson": 0.1834,
+          "spearman": 0.1543,
+          "mae": 1.565
+        },
+        "Paclitaxel": {
+          "n": 139,
+          "pearson": 0.3309,
+          "spearman": 0.2623,
+          "mae": 1.4952
+        },
+        "Palbociclib": {
+          "n": 142,
+          "pearson": 0.345,
+          "spearman": 0.2761,
+          "mae": 1.3845
+        },
+        "Pevonedistat": {
+          "n": 139,
+          "pearson": 0.3915,
+          "spearman": 0.3343,
+          "mae": 1.6857
+        },
+        "Picolinici-acid": {
+          "n": 129,
+          "pearson": 0.3149,
+          "spearman": 0.2773,
+          "mae": 1.099
+        },
+        "Pictilisib": {
+          "n": 142,
+          "pearson": 0.2047,
+          "spearman": 0.1325,
+          "mae": 1.41
+        },
+        "Piperlongumine": {
+          "n": 34,
+          "pearson": 0.2762,
+          "spearman": 0.303,
+          "mae": 1.2874
+        },
+        "Podophyllotoxin bromide": {
+          "n": 102,
+          "pearson": 0.3591,
+          "spearman": 0.3148,
+          "mae": 1.3942
+        },
+        "Pyridostatin": {
+          "n": 137,
+          "pearson": 0.3268,
+          "spearman": 0.2989,
+          "mae": 1.2394
+        },
+        "RO-3306": {
+          "n": 137,
+          "pearson": 0.3404,
+          "spearman": 0.2677,
+          "mae": 1.4211
+        },
+        "RVX-208": {
+          "n": 129,
+          "pearson": 0.2305,
+          "spearman": 0.2104,
+          "mae": 1.1562
+        },
+        "Rapamycin": {
+          "n": 140,
+          "pearson": 0.2059,
+          "spearman": 0.1731,
+          "mae": 1.4765
+        },
+        "Refametinib": {
+          "n": 138,
+          "pearson": 0.0631,
+          "spearman": -0.0094,
+          "mae": 2.0246
+        },
+        "Remodelin": {
+          "n": 53,
+          "pearson": 0.1805,
+          "spearman": 0.1513,
+          "mae": 1.1829
+        },
+        "Ribociclib": {
+          "n": 141,
+          "pearson": 0.3132,
+          "spearman": 0.2439,
+          "mae": 1.2128
+        },
+        "Romidepsin": {
+          "n": 102,
+          "pearson": 0.1599,
+          "spearman": 0.1022,
+          "mae": 1.2588
+        },
+        "Rucaparib": {
+          "n": 139,
+          "pearson": 0.3265,
+          "spearman": 0.2721,
+          "mae": 1.1945
+        },
+        "Ruxolitinib": {
+          "n": 130,
+          "pearson": 0.3572,
+          "spearman": 0.2855,
+          "mae": 1.173
+        },
+        "SB216763": {
+          "n": 137,
+          "pearson": 0.2866,
+          "spearman": 0.2968,
+          "mae": 1.1929
+        },
+        "SB505124": {
+          "n": 39,
+          "pearson": 0.3053,
+          "spearman": 0.2723,
+          "mae": 1.423
+        },
+        "SB590885": {
+          "n": 136,
+          "pearson": 0.2703,
+          "spearman": 0.2873,
+          "mae": 1.2921
+        },
+        "SCH772984": {
+          "n": 139,
+          "pearson": 0.096,
+          "spearman": 0.0333,
+          "mae": 1.8918
+        },
+        "SGC-CBP30": {
+          "n": 102,
+          "pearson": 0.2506,
+          "spearman": 0.1753,
+          "mae": 1.1452
+        },
+        "SGC0946": {
+          "n": 135,
+          "pearson": 0.2185,
+          "spearman": 0.2215,
+          "mae": 1.1634
+        },
+        "SL0101": {
+          "n": 34,
+          "pearson": 0.3509,
+          "spearman": 0.4157,
+          "mae": 0.9677
+        },
+        "SN-38": {
+          "n": 140,
+          "pearson": 0.3433,
+          "spearman": 0.3027,
+          "mae": 1.7716
+        },
+        "Sabutoclax": {
+          "n": 128,
+          "pearson": 0.2411,
+          "spearman": 0.2448,
+          "mae": 1.2645
+        },
+        "Sapitinib": {
+          "n": 141,
+          "pearson": 0.0512,
+          "spearman": 0.0787,
+          "mae": 1.7706
+        },
+        "Savolitinib": {
+          "n": 138,
+          "pearson": 0.3218,
+          "spearman": 0.2393,
+          "mae": 1.1926
+        },
+        "Schweinfurthin A": {
+          "n": 102,
+          "pearson": 0.3869,
+          "spearman": 0.3286,
+          "mae": 1.8143
+        },
+        "Selumetinib": {
+          "n": 141,
+          "pearson": 0.1013,
+          "spearman": 0.058,
+          "mae": 1.8388
+        },
+        "Sepantronium bromide": {
+          "n": 139,
+          "pearson": 0.0788,
+          "spearman": 0.079,
+          "mae": 1.6546
+        },
+        "Serdemetan": {
+          "n": 139,
+          "pearson": 0.3738,
+          "spearman": 0.2853,
+          "mae": 1.2186
+        },
+        "Sinularin": {
+          "n": 102,
+          "pearson": 0.2754,
+          "spearman": 0.2401,
+          "mae": 1.1595
+        },
+        "Sorafenib": {
+          "n": 139,
+          "pearson": 0.3663,
+          "spearman": 0.301,
+          "mae": 1.1911
+        },
+        "Staurosporine": {
+          "n": 142,
+          "pearson": 0.2176,
+          "spearman": 0.1347,
+          "mae": 1.3871
+        },
+        "TW 37": {
+          "n": 60,
+          "pearson": 0.2946,
+          "spearman": 0.1478,
+          "mae": 1.4006
+        },
+        "Talazoparib": {
+          "n": 139,
+          "pearson": 0.3025,
+          "spearman": 0.24,
+          "mae": 1.9031
+        },
+        "Tamoxifen": {
+          "n": 139,
+          "pearson": 0.379,
+          "spearman": 0.3573,
+          "mae": 1.1379
+        },
+        "Tanespimycin": {
+          "n": 139,
+          "pearson": 0.142,
+          "spearman": 0.1022,
+          "mae": 1.6141
+        },
+        "Taselisib": {
+          "n": 141,
+          "pearson": 0.2228,
+          "spearman": 0.1701,
+          "mae": 1.6317
+        },
+        "Telomerase Inhibitor IX": {
+          "n": 139,
+          "pearson": 0.364,
+          "spearman": 0.2611,
+          "mae": 1.2005
+        },
+        "Temozolomide": {
+          "n": 141,
+          "pearson": 0.4191,
+          "spearman": 0.3642,
+          "mae": 1.1737
+        },
+        "Temsirolimus": {
+          "n": 137,
+          "pearson": 0.1722,
+          "spearman": 0.0699,
+          "mae": 1.6928
+        },
+        "Teniposide": {
+          "n": 102,
+          "pearson": 0.3485,
+          "spearman": 0.2913,
+          "mae": 1.7448
+        },
+        "Topotecan": {
+          "n": 102,
+          "pearson": 0.1855,
+          "spearman": 0.1553,
+          "mae": 1.8824
+        },
+        "Tozasertib": {
+          "n": 46,
+          "pearson": 0.5109,
+          "spearman": 0.4922,
+          "mae": 1.5775
+        },
+        "Trametinib": {
+          "n": 141,
+          "pearson": 0.0234,
+          "spearman": -0.0446,
+          "mae": 2.3029
+        },
+        "Tretinoin": {
+          "n": 34,
+          "pearson": 0.3047,
+          "spearman": 0.3965,
+          "mae": 0.984
+        },
+        "UMI-77": {
+          "n": 108,
+          "pearson": 0.1542,
+          "spearman": 0.1371,
+          "mae": 1.3967
+        },
+        "UNC0379": {
+          "n": 109,
+          "pearson": 0.3478,
+          "spearman": 0.2209,
+          "mae": 1.3361
+        },
+        "UNC0638": {
+          "n": 109,
+          "pearson": 0.3888,
+          "spearman": 0.3331,
+          "mae": 1.2786
+        },
+        "Ulixertinib": {
+          "n": 139,
+          "pearson": 0.2452,
+          "spearman": 0.2421,
+          "mae": 1.3689
+        },
+        "Uprosertib": {
+          "n": 141,
+          "pearson": 0.2317,
+          "spearman": 0.1826,
+          "mae": 1.5847
+        },
+        "VE-822": {
+          "n": 129,
+          "pearson": 0.2762,
+          "spearman": 0.2479,
+          "mae": 1.5847
+        },
+        "VE821": {
+          "n": 140,
+          "pearson": 0.3324,
+          "spearman": 0.2738,
+          "mae": 1.3398
+        },
+        "VX-11e": {
+          "n": 141,
+          "pearson": 0.2232,
+          "spearman": 0.1623,
+          "mae": 1.4275
+        },
+        "Veliparib": {
+          "n": 139,
+          "pearson": 0.3827,
+          "spearman": 0.2968,
+          "mae": 1.0853
+        },
+        "Venetoclax": {
+          "n": 139,
+          "pearson": 0.3817,
+          "spearman": 0.3657,
+          "mae": 1.3719
+        },
+        "Vinblastine": {
+          "n": 108,
+          "pearson": 0.3698,
+          "spearman": 0.3281,
+          "mae": 1.6184
+        },
+        "Vinorelbine": {
+          "n": 141,
+          "pearson": 0.3881,
+          "spearman": 0.3351,
+          "mae": 1.57
+        },
+        "Vismodegib": {
+          "n": 139,
+          "pearson": 0.4068,
+          "spearman": 0.3236,
+          "mae": 1.1157
+        },
+        "Vorinostat": {
+          "n": 140,
+          "pearson": 0.4034,
+          "spearman": 0.3274,
+          "mae": 1.0848
+        },
+        "WEHI-539": {
+          "n": 140,
+          "pearson": 0.1588,
+          "spearman": 0.1585,
+          "mae": 1.5458
+        },
+        "WIKI4": {
+          "n": 139,
+          "pearson": 0.2038,
+          "spearman": 0.177,
+          "mae": 1.1971
+        },
+        "WZ4003": {
+          "n": 129,
+          "pearson": 0.1925,
+          "spearman": 0.1838,
+          "mae": 1.4482
+        },
+        "Wee1 Inhibitor": {
+          "n": 139,
+          "pearson": 0.396,
+          "spearman": 0.3115,
+          "mae": 1.4538
+        },
+        "Wnt-C59": {
+          "n": 129,
+          "pearson": 0.2636,
+          "spearman": 0.2413,
+          "mae": 1.2172
+        },
+        "XAV939": {
+          "n": 127,
+          "pearson": 0.3088,
+          "spearman": 0.251,
+          "mae": 1.1246
+        },
+        "YK-4-279": {
+          "n": 139,
+          "pearson": 0.3633,
+          "spearman": 0.3023,
+          "mae": 1.4324
+        },
+        "ZM447439": {
+          "n": 136,
+          "pearson": 0.3103,
+          "spearman": 0.2524,
+          "mae": 1.4392
+        },
+        "Zoledronate": {
+          "n": 102,
+          "pearson": 0.3521,
+          "spearman": 0.2941,
+          "mae": 1.1356
+        },
+        "alpha-lipoic acid": {
+          "n": 103,
+          "pearson": 0.4143,
+          "spearman": 0.3619,
+          "mae": 1.0758
+        },
+        "ascorbate (vitamin C)": {
+          "n": 104,
+          "pearson": 0.2672,
+          "spearman": 0.2406,
+          "mae": 1.3292
+        },
+        "glutathione": {
+          "n": 104,
+          "pearson": 0.2592,
+          "spearman": 0.2133,
+          "mae": 1.1408
+        }
+      },
+      "conformal": {
+        "alpha": 0.1,
+        "target_coverage": 0.9,
+        "conformal_quantile": 2.9126,
+        "test_coverage": 0.8994,
+        "calibration_scope": "in_distribution_gdsc2_drugs_only"
+      }
+    },
+    "MLP": {
+      "overall": {
+        "MAE": 1.0604,
+        "RMSE": 1.3737,
+        "R2": 0.7566,
+        "Pearson": 0.879,
+        "Spearman": 0.8323,
+        "mean_per_drug_pearson": 0.5011,
+        "median_per_drug_pearson": 0.5045,
+        "mean_per_drug_spearman": 0.4747,
+        "median_per_drug_spearman": 0.4872,
+        "num_evaluated_drugs": 234
+      },
+      "per_drug": {
+        "5-Fluorouracil": {
+          "n": 142,
+          "pearson": 0.5771,
+          "spearman": 0.5025,
+          "mae": 1.2613
+        },
+        "5-azacytidine": {
+          "n": 109,
+          "pearson": 0.4306,
+          "spearman": 0.3785,
+          "mae": 1.2561
+        },
+        "A-366": {
+          "n": 109,
+          "pearson": 0.5281,
+          "spearman": 0.4357,
+          "mae": 0.8483
+        },
+        "ABT737": {
+          "n": 139,
+          "pearson": 0.5952,
+          "spearman": 0.6119,
+          "mae": 1.217
+        },
+        "AGI-5198": {
+          "n": 139,
+          "pearson": 0.4364,
+          "spearman": 0.3943,
+          "mae": 0.7978
+        },
+        "AGI-6780": {
+          "n": 129,
+          "pearson": 0.5585,
+          "spearman": 0.534,
+          "mae": 0.7962
+        },
+        "AGK2": {
+          "n": 139,
+          "pearson": 0.4395,
+          "spearman": 0.315,
+          "mae": 0.7806
+        },
+        "AMG-319": {
+          "n": 138,
+          "pearson": 0.5829,
+          "spearman": 0.4902,
+          "mae": 0.9006
+        },
+        "AT13148": {
+          "n": 141,
+          "pearson": 0.4931,
+          "spearman": 0.4302,
+          "mae": 1.2315
+        },
+        "AZ6102": {
+          "n": 141,
+          "pearson": 0.4256,
+          "spearman": 0.4067,
+          "mae": 0.8857
+        },
+        "AZ960": {
+          "n": 128,
+          "pearson": 0.5072,
+          "spearman": 0.4992,
+          "mae": 1.3352
+        },
+        "AZD1208": {
+          "n": 102,
+          "pearson": 0.539,
+          "spearman": 0.5458,
+          "mae": 0.8954
+        },
+        "AZD1332": {
+          "n": 102,
+          "pearson": 0.3667,
+          "spearman": 0.3237,
+          "mae": 1.2737
+        },
+        "AZD2014": {
+          "n": 102,
+          "pearson": 0.1709,
+          "spearman": 0.2226,
+          "mae": 1.3145
+        },
+        "AZD3759": {
+          "n": 141,
+          "pearson": 0.4793,
+          "spearman": 0.4456,
+          "mae": 0.7319
+        },
+        "AZD4547": {
+          "n": 138,
+          "pearson": 0.4586,
+          "spearman": 0.443,
+          "mae": 1.0722
+        },
+        "AZD5153": {
+          "n": 102,
+          "pearson": 0.413,
+          "spearman": 0.3323,
+          "mae": 1.4711
+        },
+        "AZD5363": {
+          "n": 139,
+          "pearson": 0.4879,
+          "spearman": 0.4723,
+          "mae": 1.0732
+        },
+        "AZD5438": {
+          "n": 102,
+          "pearson": 0.5504,
+          "spearman": 0.5493,
+          "mae": 1.0718
+        },
+        "AZD5582": {
+          "n": 127,
+          "pearson": 0.5414,
+          "spearman": 0.5575,
+          "mae": 1.3549
+        },
+        "AZD5991": {
+          "n": 102,
+          "pearson": 0.6981,
+          "spearman": 0.7516,
+          "mae": 1.4999
+        },
+        "AZD6482": {
+          "n": 45,
+          "pearson": 0.3619,
+          "spearman": 0.3623,
+          "mae": 1.1615
+        },
+        "AZD6738": {
+          "n": 139,
+          "pearson": 0.4894,
+          "spearman": 0.4991,
+          "mae": 1.0235
+        },
+        "AZD7762": {
+          "n": 140,
+          "pearson": 0.5428,
+          "spearman": 0.5013,
+          "mae": 1.0506
+        },
+        "AZD8055": {
+          "n": 110,
+          "pearson": 0.4208,
+          "spearman": 0.3683,
+          "mae": 1.019
+        },
+        "AZD8186": {
+          "n": 139,
+          "pearson": 0.3084,
+          "spearman": 0.3008,
+          "mae": 1.1329
+        },
+        "Acetalax": {
+          "n": 102,
+          "pearson": 0.6392,
+          "spearman": 0.6738,
+          "mae": 1.4295
+        },
+        "Afatinib": {
+          "n": 140,
+          "pearson": 0.4931,
+          "spearman": 0.5854,
+          "mae": 0.9818
+        },
+        "Afuresertib": {
+          "n": 139,
+          "pearson": 0.4966,
+          "spearman": 0.52,
+          "mae": 1.0452
+        },
+        "Alisertib": {
+          "n": 137,
+          "pearson": 0.5092,
+          "spearman": 0.5193,
+          "mae": 1.4998
+        },
+        "Alpelisib": {
+          "n": 139,
+          "pearson": 0.4467,
+          "spearman": 0.4494,
+          "mae": 1.0539
+        },
+        "Avagacestat": {
+          "n": 139,
+          "pearson": 0.5026,
+          "spearman": 0.4443,
+          "mae": 0.8124
+        },
+        "Axitinib": {
+          "n": 142,
+          "pearson": 0.6645,
+          "spearman": 0.686,
+          "mae": 1.0387
+        },
+        "BEN": {
+          "n": 102,
+          "pearson": 0.5197,
+          "spearman": 0.5371,
+          "mae": 1.6622
+        },
+        "BI-2536": {
+          "n": 138,
+          "pearson": 0.641,
+          "spearman": 0.6306,
+          "mae": 1.518
+        },
+        "BIBR-1532": {
+          "n": 138,
+          "pearson": 0.4894,
+          "spearman": 0.4296,
+          "mae": 0.809
+        },
+        "BMS-345541": {
+          "n": 128,
+          "pearson": 0.5894,
+          "spearman": 0.5921,
+          "mae": 0.8864
+        },
+        "BMS-536924": {
+          "n": 139,
+          "pearson": 0.452,
+          "spearman": 0.4348,
+          "mae": 1.0607
+        },
+        "BMS-754807": {
+          "n": 139,
+          "pearson": 0.4266,
+          "spearman": 0.4383,
+          "mae": 1.6069
+        },
+        "BX795": {
+          "n": 34,
+          "pearson": 0.4592,
+          "spearman": 0.5025,
+          "mae": 0.8447
+        },
+        "Bicalutamide": {
+          "n": 34,
+          "pearson": 0.6197,
+          "spearman": 0.6504,
+          "mae": 0.7537
+        },
+        "Bleomycin": {
+          "n": 102,
+          "pearson": 0.5505,
+          "spearman": 0.5749,
+          "mae": 1.0061
+        },
+        "Bleomycin (50 uM)": {
+          "n": 107,
+          "pearson": 0.6206,
+          "spearman": 0.6234,
+          "mae": 1.7759
+        },
+        "Bortezomib": {
+          "n": 139,
+          "pearson": 0.4873,
+          "spearman": 0.4655,
+          "mae": 0.9468
+        },
+        "Bosutinib": {
+          "n": 139,
+          "pearson": 0.6097,
+          "spearman": 0.573,
+          "mae": 0.9256
+        },
+        "Bromosporine": {
+          "n": 102,
+          "pearson": 0.5444,
+          "spearman": 0.4883,
+          "mae": 0.9323
+        },
+        "Buparlisib": {
+          "n": 139,
+          "pearson": 0.4974,
+          "spearman": 0.498,
+          "mae": 0.7576
+        },
+        "CCT-018159": {
+          "n": 34,
+          "pearson": 0.4904,
+          "spearman": 0.4561,
+          "mae": 0.9597
+        },
+        "CCT007093": {
+          "n": 136,
+          "pearson": 0.4194,
+          "spearman": 0.365,
+          "mae": 0.8704
+        },
+        "CHIR-99021": {
+          "n": 34,
+          "pearson": 0.303,
+          "spearman": 0.2254,
+          "mae": 1.1672
+        },
+        "CPI-637": {
+          "n": 109,
+          "pearson": 0.621,
+          "spearman": 0.5115,
+          "mae": 1.0064
+        },
+        "CZC24832": {
+          "n": 129,
+          "pearson": 0.5369,
+          "spearman": 0.4478,
+          "mae": 0.7811
+        },
+        "Camptothecin": {
+          "n": 141,
+          "pearson": 0.4914,
+          "spearman": 0.4949,
+          "mae": 1.3875
+        },
+        "Cediranib": {
+          "n": 139,
+          "pearson": 0.4145,
+          "spearman": 0.4184,
+          "mae": 0.8144
+        },
+        "Cisplatin": {
+          "n": 112,
+          "pearson": 0.6278,
+          "spearman": 0.5982,
+          "mae": 1.2466
+        },
+        "Crizotinib": {
+          "n": 141,
+          "pearson": 0.5497,
+          "spearman": 0.5557,
+          "mae": 1.0844
+        },
+        "Cyclophosphamide": {
+          "n": 139,
+          "pearson": 0.4231,
+          "spearman": 0.3566,
+          "mae": 0.8699
+        },
+        "Cytarabine": {
+          "n": 108,
+          "pearson": 0.5647,
+          "spearman": 0.554,
+          "mae": 1.4689
+        },
+        "Dabrafenib": {
+          "n": 139,
+          "pearson": 0.638,
+          "spearman": 0.5336,
+          "mae": 1.1813
+        },
+        "Dacarbazine": {
+          "n": 102,
+          "pearson": 0.59,
+          "spearman": 0.5464,
+          "mae": 0.868
+        },
+        "Dactinomycin": {
+          "n": 138,
+          "pearson": 0.5193,
+          "spearman": 0.4486,
+          "mae": 1.1367
+        },
+        "Dactolisib": {
+          "n": 139,
+          "pearson": 0.3526,
+          "spearman": 0.3333,
+          "mae": 1.1546
+        },
+        "Daporinad": {
+          "n": 92,
+          "pearson": 0.5282,
+          "spearman": 0.5272,
+          "mae": 1.7376
+        },
+        "Dasatinib": {
+          "n": 140,
+          "pearson": 0.6237,
+          "spearman": 0.6083,
+          "mae": 1.2703
+        },
+        "Dihydrorotenone": {
+          "n": 102,
+          "pearson": 0.3309,
+          "spearman": 0.3378,
+          "mae": 1.3507
+        },
+        "Dinaciclib": {
+          "n": 129,
+          "pearson": 0.4936,
+          "spearman": 0.5471,
+          "mae": 1.0743
+        },
+        "Docetaxel": {
+          "n": 142,
+          "pearson": 0.4571,
+          "spearman": 0.4712,
+          "mae": 1.6431
+        },
+        "Doramapimod": {
+          "n": 137,
+          "pearson": 0.3782,
+          "spearman": 0.3703,
+          "mae": 1.0447
+        },
+        "EHT-1864": {
+          "n": 136,
+          "pearson": 0.3981,
+          "spearman": 0.39,
+          "mae": 0.9128
+        },
+        "EPZ004777": {
+          "n": 139,
+          "pearson": 0.5349,
+          "spearman": 0.4862,
+          "mae": 0.7659
+        },
+        "EPZ5676": {
+          "n": 138,
+          "pearson": 0.5901,
+          "spearman": 0.5302,
+          "mae": 0.7517
+        },
+        "Elephantin": {
+          "n": 102,
+          "pearson": 0.6232,
+          "spearman": 0.5978,
+          "mae": 1.17
+        },
+        "Elesclomol": {
+          "n": 34,
+          "pearson": 0.3543,
+          "spearman": 0.3763,
+          "mae": 1.7568
+        },
+        "Entinostat": {
+          "n": 129,
+          "pearson": 0.4078,
+          "spearman": 0.4017,
+          "mae": 1.209
+        },
+        "Entospletinib": {
+          "n": 129,
+          "pearson": 0.3821,
+          "spearman": 0.3368,
+          "mae": 1.0149
+        },
+        "Epirubicin": {
+          "n": 139,
+          "pearson": 0.5271,
+          "spearman": 0.5124,
+          "mae": 1.1342
+        },
+        "Erlotinib": {
+          "n": 138,
+          "pearson": 0.4684,
+          "spearman": 0.4756,
+          "mae": 1.0329
+        },
+        "Fludarabine": {
+          "n": 102,
+          "pearson": 0.558,
+          "spearman": 0.5184,
+          "mae": 1.3342
+        },
+        "Foretinib": {
+          "n": 138,
+          "pearson": 0.3579,
+          "spearman": 0.3213,
+          "mae": 1.0285
+        },
+        "Fulvestrant": {
+          "n": 139,
+          "pearson": 0.5564,
+          "spearman": 0.5658,
+          "mae": 0.7106
+        },
+        "GDC0810": {
+          "n": 139,
+          "pearson": 0.4405,
+          "spearman": 0.4065,
+          "mae": 0.868
+        },
+        "GNE-317": {
+          "n": 137,
+          "pearson": 0.4045,
+          "spearman": 0.3724,
+          "mae": 1.0853
+        },
+        "GSK-LSD1": {
+          "n": 102,
+          "pearson": 0.4938,
+          "spearman": 0.4903,
+          "mae": 0.76
+        },
+        "GSK-LSD1-2HCl ": {
+          "n": 109,
+          "pearson": 0.5253,
+          "spearman": 0.43,
+          "mae": 0.7239
+        },
+        "GSK1904529A": {
+          "n": 139,
+          "pearson": 0.5092,
+          "spearman": 0.5039,
+          "mae": 0.7541
+        },
+        "GSK2110183B": {
+          "n": 102,
+          "pearson": 0.5364,
+          "spearman": 0.541,
+          "mae": 1.1192
+        },
+        "GSK2578215A": {
+          "n": 139,
+          "pearson": 0.3895,
+          "spearman": 0.3263,
+          "mae": 0.9086
+        },
+        "GSK2606414": {
+          "n": 128,
+          "pearson": 0.4264,
+          "spearman": 0.3917,
+          "mae": 0.9749
+        },
+        "GSK269962A": {
+          "n": 46,
+          "pearson": 0.2415,
+          "spearman": 0.1644,
+          "mae": 0.9383
+        },
+        "GSK2801": {
+          "n": 102,
+          "pearson": 0.4935,
+          "spearman": 0.4309,
+          "mae": 0.8646
+        },
+        "GSK2830371": {
+          "n": 107,
+          "pearson": 0.6974,
+          "spearman": 0.673,
+          "mae": 0.8698
+        },
+        "GSK343": {
+          "n": 139,
+          "pearson": 0.5838,
+          "spearman": 0.4922,
+          "mae": 0.7654
+        },
+        "GSK591": {
+          "n": 141,
+          "pearson": 0.4426,
+          "spearman": 0.3616,
+          "mae": 0.9352
+        },
+        "GW441756": {
+          "n": 136,
+          "pearson": 0.4841,
+          "spearman": 0.4593,
+          "mae": 0.8538
+        },
+        "Gallibiscoquinazole": {
+          "n": 102,
+          "pearson": 0.4426,
+          "spearman": 0.4075,
+          "mae": 0.8074
+        },
+        "Gefitinib": {
+          "n": 139,
+          "pearson": 0.4788,
+          "spearman": 0.5114,
+          "mae": 0.8779
+        },
+        "Gemcitabine": {
+          "n": 141,
+          "pearson": 0.5617,
+          "spearman": 0.5661,
+          "mae": 2.0763
+        },
+        "HKMTI-1-005": {
+          "n": 107,
+          "pearson": 0.588,
+          "spearman": 0.5711,
+          "mae": 1.0629
+        },
+        "I-BET-762": {
+          "n": 129,
+          "pearson": 0.4512,
+          "spearman": 0.3538,
+          "mae": 1.1068
+        },
+        "I-BRD9": {
+          "n": 139,
+          "pearson": 0.5713,
+          "spearman": 0.5144,
+          "mae": 0.9338
+        },
+        "ICL-SIRT078": {
+          "n": 107,
+          "pearson": 0.569,
+          "spearman": 0.5181,
+          "mae": 0.9889
+        },
+        "IOX2": {
+          "n": 34,
+          "pearson": 0.3886,
+          "spearman": 0.3341,
+          "mae": 0.7159
+        },
+        "IWP-2": {
+          "n": 127,
+          "pearson": 0.5391,
+          "spearman": 0.531,
+          "mae": 0.6825
+        },
+        "Ibrutinib": {
+          "n": 126,
+          "pearson": 0.4557,
+          "spearman": 0.4482,
+          "mae": 1.2866
+        },
+        "Ipatasertib": {
+          "n": 139,
+          "pearson": 0.4692,
+          "spearman": 0.5008,
+          "mae": 1.0839
+        },
+        "Irinotecan": {
+          "n": 139,
+          "pearson": 0.5746,
+          "spearman": 0.5663,
+          "mae": 1.3782
+        },
+        "JNK Inhibitor VIII": {
+          "n": 135,
+          "pearson": 0.4535,
+          "spearman": 0.4228,
+          "mae": 0.7858
+        },
+        "JQ1": {
+          "n": 139,
+          "pearson": 0.4911,
+          "spearman": 0.4359,
+          "mae": 1.3771
+        },
+        "KU-55933": {
+          "n": 137,
+          "pearson": 0.5386,
+          "spearman": 0.5164,
+          "mae": 0.9621
+        },
+        "L-Oxonoreleagnine": {
+          "n": 102,
+          "pearson": 0.4081,
+          "spearman": 0.3693,
+          "mae": 0.7854
+        },
+        "LCL161": {
+          "n": 128,
+          "pearson": 0.3277,
+          "spearman": 0.2937,
+          "mae": 0.9526
+        },
+        "LGK974": {
+          "n": 139,
+          "pearson": 0.604,
+          "spearman": 0.622,
+          "mae": 0.8691
+        },
+        "LJI308": {
+          "n": 141,
+          "pearson": 0.4805,
+          "spearman": 0.415,
+          "mae": 0.9296
+        },
+        "LMP744": {
+          "n": 102,
+          "pearson": 0.4858,
+          "spearman": 0.4331,
+          "mae": 1.8367
+        },
+        "LY2109761": {
+          "n": 128,
+          "pearson": 0.4267,
+          "spearman": 0.4169,
+          "mae": 0.8645
+        },
+        "Lapatinib": {
+          "n": 141,
+          "pearson": 0.5542,
+          "spearman": 0.5445,
+          "mae": 1.1076
+        },
+        "Leflunomide": {
+          "n": 128,
+          "pearson": 0.6208,
+          "spearman": 0.5939,
+          "mae": 0.7382
+        },
+        "Lenalidomide": {
+          "n": 139,
+          "pearson": 0.5858,
+          "spearman": 0.5386,
+          "mae": 0.8619
+        },
+        "Lestaurtinib": {
+          "n": 139,
+          "pearson": 0.5454,
+          "spearman": 0.4985,
+          "mae": 1.1554
+        },
+        "Linsitinib": {
+          "n": 141,
+          "pearson": 0.5429,
+          "spearman": 0.5505,
+          "mae": 0.9383
+        },
+        "Luminespib": {
+          "n": 139,
+          "pearson": 0.497,
+          "spearman": 0.4299,
+          "mae": 1.139
+        },
+        "MG-132": {
+          "n": 142,
+          "pearson": 0.2814,
+          "spearman": 0.1948,
+          "mae": 0.6561
+        },
+        "MIM1": {
+          "n": 108,
+          "pearson": 0.5169,
+          "spearman": 0.5115,
+          "mae": 0.9657
+        },
+        "MIRA-1": {
+          "n": 141,
+          "pearson": 0.55,
+          "spearman": 0.4945,
+          "mae": 1.0145
+        },
+        "MK-1775": {
+          "n": 141,
+          "pearson": 0.5889,
+          "spearman": 0.5901,
+          "mae": 0.9913
+        },
+        "MK-2206": {
+          "n": 142,
+          "pearson": 0.4597,
+          "spearman": 0.4601,
+          "mae": 1.1073
+        },
+        "MK-8776": {
+          "n": 138,
+          "pearson": 0.5802,
+          "spearman": 0.5344,
+          "mae": 1.1095
+        },
+        "ML323": {
+          "n": 128,
+          "pearson": 0.5781,
+          "spearman": 0.5986,
+          "mae": 0.8033
+        },
+        "MN-64": {
+          "n": 129,
+          "pearson": 0.4148,
+          "spearman": 0.4103,
+          "mae": 0.8761
+        },
+        "Methotrexate": {
+          "n": 122,
+          "pearson": 0.494,
+          "spearman": 0.4896,
+          "mae": 1.6719
+        },
+        "Mirin": {
+          "n": 128,
+          "pearson": 0.546,
+          "spearman": 0.5083,
+          "mae": 0.9792
+        },
+        "Mitoxantrone": {
+          "n": 102,
+          "pearson": 0.5538,
+          "spearman": 0.5253,
+          "mae": 1.5965
+        },
+        "Motesanib": {
+          "n": 139,
+          "pearson": 0.6315,
+          "spearman": 0.6017,
+          "mae": 0.7894
+        },
+        "Mycophenolic acid": {
+          "n": 109,
+          "pearson": 0.474,
+          "spearman": 0.4821,
+          "mae": 1.2235
+        },
+        "N-acetyl cysteine": {
+          "n": 103,
+          "pearson": 0.1586,
+          "spearman": 0.1131,
+          "mae": 0.9569
+        },
+        "NU7441": {
+          "n": 136,
+          "pearson": 0.5023,
+          "spearman": 0.4605,
+          "mae": 0.9551
+        },
+        "NVP-ADW742": {
+          "n": 139,
+          "pearson": 0.4355,
+          "spearman": 0.4282,
+          "mae": 1.1691
+        },
+        "Navitoclax": {
+          "n": 142,
+          "pearson": 0.5326,
+          "spearman": 0.4786,
+          "mae": 1.368
+        },
+        "Nelarabine": {
+          "n": 102,
+          "pearson": 0.5949,
+          "spearman": 0.5689,
+          "mae": 0.858
+        },
+        "Nilotinib": {
+          "n": 138,
+          "pearson": 0.5406,
+          "spearman": 0.5171,
+          "mae": 0.844
+        },
+        "Niraparib": {
+          "n": 128,
+          "pearson": 0.7092,
+          "spearman": 0.6744,
+          "mae": 0.9621
+        },
+        "Nutlin-3a (-)": {
+          "n": 142,
+          "pearson": 0.6872,
+          "spearman": 0.6581,
+          "mae": 1.072
+        },
+        "OF-1": {
+          "n": 129,
+          "pearson": 0.3542,
+          "spearman": 0.3765,
+          "mae": 1.0383
+        },
+        "OSI-027": {
+          "n": 140,
+          "pearson": 0.1918,
+          "spearman": 0.1801,
+          "mae": 1.1444
+        },
+        "OTX015": {
+          "n": 129,
+          "pearson": 0.4366,
+          "spearman": 0.3673,
+          "mae": 1.3875
+        },
+        "Obatoclax Mesylate": {
+          "n": 115,
+          "pearson": 0.476,
+          "spearman": 0.4759,
+          "mae": 0.9196
+        },
+        "Olaparib": {
+          "n": 141,
+          "pearson": 0.599,
+          "spearman": 0.5673,
+          "mae": 1.0407
+        },
+        "Osimertinib": {
+          "n": 138,
+          "pearson": 0.5379,
+          "spearman": 0.5593,
+          "mae": 0.9041
+        },
+        "Oxaliplatin": {
+          "n": 141,
+          "pearson": 0.6048,
+          "spearman": 0.5508,
+          "mae": 1.2835
+        },
+        "P22077": {
+          "n": 139,
+          "pearson": 0.5419,
+          "spearman": 0.525,
+          "mae": 1.1431
+        },
+        "PCI-34051": {
+          "n": 129,
+          "pearson": 0.5043,
+          "spearman": 0.4724,
+          "mae": 0.9864
+        },
+        "PD0325901": {
+          "n": 141,
+          "pearson": 0.7213,
+          "spearman": 0.6764,
+          "mae": 1.2482
+        },
+        "PD173074": {
+          "n": 142,
+          "pearson": 0.3616,
+          "spearman": 0.3021,
+          "mae": 1.1593
+        },
+        "PF-4708671": {
+          "n": 46,
+          "pearson": 0.2704,
+          "spearman": 0.201,
+          "mae": 0.8142
+        },
+        "PFI-1": {
+          "n": 135,
+          "pearson": 0.5243,
+          "spearman": 0.4665,
+          "mae": 0.8586
+        },
+        "PFI3": {
+          "n": 129,
+          "pearson": 0.4546,
+          "spearman": 0.4439,
+          "mae": 0.7896
+        },
+        "PLX-4720": {
+          "n": 139,
+          "pearson": 0.4966,
+          "spearman": 0.3705,
+          "mae": 1.0986
+        },
+        "POMHEX": {
+          "n": 109,
+          "pearson": 0.4734,
+          "spearman": 0.4447,
+          "mae": 0.8521
+        },
+        "PRIMA-1MET": {
+          "n": 128,
+          "pearson": 0.5614,
+          "spearman": 0.5458,
+          "mae": 1.3199
+        },
+        "PRT062607": {
+          "n": 129,
+          "pearson": 0.3359,
+          "spearman": 0.2974,
+          "mae": 1.294
+        },
+        "Paclitaxel": {
+          "n": 139,
+          "pearson": 0.4854,
+          "spearman": 0.4672,
+          "mae": 1.2006
+        },
+        "Palbociclib": {
+          "n": 142,
+          "pearson": 0.5733,
+          "spearman": 0.4896,
+          "mae": 1.1606
+        },
+        "Pevonedistat": {
+          "n": 139,
+          "pearson": 0.5833,
+          "spearman": 0.5987,
+          "mae": 1.406
+        },
+        "Picolinici-acid": {
+          "n": 129,
+          "pearson": 0.513,
+          "spearman": 0.4823,
+          "mae": 0.8066
+        },
+        "Pictilisib": {
+          "n": 142,
+          "pearson": 0.339,
+          "spearman": 0.3492,
+          "mae": 1.0415
+        },
+        "Piperlongumine": {
+          "n": 34,
+          "pearson": 0.4822,
+          "spearman": 0.4261,
+          "mae": 0.8745
+        },
+        "Podophyllotoxin bromide": {
+          "n": 102,
+          "pearson": 0.5413,
+          "spearman": 0.5195,
+          "mae": 1.1266
+        },
+        "Pyridostatin": {
+          "n": 137,
+          "pearson": 0.5106,
+          "spearman": 0.4687,
+          "mae": 1.0527
+        },
+        "RO-3306": {
+          "n": 137,
+          "pearson": 0.643,
+          "spearman": 0.6022,
+          "mae": 1.0469
+        },
+        "RVX-208": {
+          "n": 129,
+          "pearson": 0.5265,
+          "spearman": 0.471,
+          "mae": 0.8273
+        },
+        "Rapamycin": {
+          "n": 140,
+          "pearson": 0.4178,
+          "spearman": 0.4007,
+          "mae": 1.1568
+        },
+        "Refametinib": {
+          "n": 138,
+          "pearson": 0.6674,
+          "spearman": 0.6546,
+          "mae": 1.2466
+        },
+        "Remodelin": {
+          "n": 53,
+          "pearson": 0.3781,
+          "spearman": 0.3278,
+          "mae": 0.9642
+        },
+        "Ribociclib": {
+          "n": 141,
+          "pearson": 0.5285,
+          "spearman": 0.5215,
+          "mae": 0.8794
+        },
+        "Romidepsin": {
+          "n": 102,
+          "pearson": 0.294,
+          "spearman": 0.176,
+          "mae": 0.7807
+        },
+        "Rucaparib": {
+          "n": 139,
+          "pearson": 0.4981,
+          "spearman": 0.4142,
+          "mae": 0.9275
+        },
+        "Ruxolitinib": {
+          "n": 130,
+          "pearson": 0.6176,
+          "spearman": 0.5648,
+          "mae": 0.8539
+        },
+        "SB216763": {
+          "n": 137,
+          "pearson": 0.421,
+          "spearman": 0.3964,
+          "mae": 0.8956
+        },
+        "SB505124": {
+          "n": 39,
+          "pearson": 0.4823,
+          "spearman": 0.5026,
+          "mae": 1.3054
+        },
+        "SB590885": {
+          "n": 136,
+          "pearson": 0.561,
+          "spearman": 0.5577,
+          "mae": 0.9856
+        },
+        "SCH772984": {
+          "n": 139,
+          "pearson": 0.6305,
+          "spearman": 0.6115,
+          "mae": 1.1864
+        },
+        "SGC-CBP30": {
+          "n": 102,
+          "pearson": 0.4886,
+          "spearman": 0.4173,
+          "mae": 0.7512
+        },
+        "SGC0946": {
+          "n": 135,
+          "pearson": 0.3484,
+          "spearman": 0.3173,
+          "mae": 0.6758
+        },
+        "SL0101": {
+          "n": 34,
+          "pearson": 0.377,
+          "spearman": 0.3757,
+          "mae": 0.6563
+        },
+        "SN-38": {
+          "n": 140,
+          "pearson": 0.4692,
+          "spearman": 0.4807,
+          "mae": 1.6267
+        },
+        "Sabutoclax": {
+          "n": 128,
+          "pearson": 0.5482,
+          "spearman": 0.5386,
+          "mae": 0.8236
+        },
+        "Sapitinib": {
+          "n": 141,
+          "pearson": 0.6088,
+          "spearman": 0.5584,
+          "mae": 1.0944
+        },
+        "Savolitinib": {
+          "n": 138,
+          "pearson": 0.4776,
+          "spearman": 0.4184,
+          "mae": 0.8669
+        },
+        "Schweinfurthin A": {
+          "n": 102,
+          "pearson": 0.6893,
+          "spearman": 0.706,
+          "mae": 1.3332
+        },
+        "Selumetinib": {
+          "n": 141,
+          "pearson": 0.6454,
+          "spearman": 0.5351,
+          "mae": 1.2184
+        },
+        "Sepantronium bromide": {
+          "n": 139,
+          "pearson": 0.5116,
+          "spearman": 0.4812,
+          "mae": 1.0954
+        },
+        "Serdemetan": {
+          "n": 139,
+          "pearson": 0.5795,
+          "spearman": 0.5185,
+          "mae": 0.9282
+        },
+        "Sinularin": {
+          "n": 102,
+          "pearson": 0.4709,
+          "spearman": 0.4184,
+          "mae": 0.8141
+        },
+        "Sorafenib": {
+          "n": 139,
+          "pearson": 0.6424,
+          "spearman": 0.6655,
+          "mae": 0.685
+        },
+        "Staurosporine": {
+          "n": 142,
+          "pearson": 0.487,
+          "spearman": 0.5177,
+          "mae": 0.8535
+        },
+        "TW 37": {
+          "n": 60,
+          "pearson": 0.4065,
+          "spearman": 0.4226,
+          "mae": 1.0877
+        },
+        "Talazoparib": {
+          "n": 139,
+          "pearson": 0.568,
+          "spearman": 0.509,
+          "mae": 1.5756
+        },
+        "Tamoxifen": {
+          "n": 139,
+          "pearson": 0.5047,
+          "spearman": 0.4796,
+          "mae": 0.8915
+        },
+        "Tanespimycin": {
+          "n": 139,
+          "pearson": 0.3206,
+          "spearman": 0.3151,
+          "mae": 1.2391
+        },
+        "Taselisib": {
+          "n": 141,
+          "pearson": 0.4336,
+          "spearman": 0.4381,
+          "mae": 1.3134
+        },
+        "Telomerase Inhibitor IX": {
+          "n": 139,
+          "pearson": 0.492,
+          "spearman": 0.4528,
+          "mae": 0.9747
+        },
+        "Temozolomide": {
+          "n": 141,
+          "pearson": 0.5915,
+          "spearman": 0.5485,
+          "mae": 1.0774
+        },
+        "Temsirolimus": {
+          "n": 137,
+          "pearson": 0.4689,
+          "spearman": 0.4219,
+          "mae": 1.2572
+        },
+        "Teniposide": {
+          "n": 102,
+          "pearson": 0.62,
+          "spearman": 0.5515,
+          "mae": 1.3929
+        },
+        "Topotecan": {
+          "n": 102,
+          "pearson": 0.4736,
+          "spearman": 0.4484,
+          "mae": 1.467
+        },
+        "Tozasertib": {
+          "n": 46,
+          "pearson": 0.6922,
+          "spearman": 0.6569,
+          "mae": 1.2267
+        },
+        "Trametinib": {
+          "n": 141,
+          "pearson": 0.7181,
+          "spearman": 0.699,
+          "mae": 1.2956
+        },
+        "Tretinoin": {
+          "n": 34,
+          "pearson": 0.5149,
+          "spearman": 0.4695,
+          "mae": 0.7879
+        },
+        "UMI-77": {
+          "n": 108,
+          "pearson": 0.243,
+          "spearman": 0.241,
+          "mae": 1.0401
+        },
+        "UNC0379": {
+          "n": 109,
+          "pearson": 0.4903,
+          "spearman": 0.4283,
+          "mae": 1.122
+        },
+        "UNC0638": {
+          "n": 109,
+          "pearson": 0.6993,
+          "spearman": 0.6587,
+          "mae": 0.8559
+        },
+        "Ulixertinib": {
+          "n": 139,
+          "pearson": 0.6038,
+          "spearman": 0.588,
+          "mae": 0.9891
+        },
+        "Uprosertib": {
+          "n": 141,
+          "pearson": 0.4883,
+          "spearman": 0.4967,
+          "mae": 1.2224
+        },
+        "VE-822": {
+          "n": 129,
+          "pearson": 0.5882,
+          "spearman": 0.5589,
+          "mae": 1.2137
+        },
+        "VE821": {
+          "n": 140,
+          "pearson": 0.5919,
+          "spearman": 0.5708,
+          "mae": 1.0611
+        },
+        "VX-11e": {
+          "n": 141,
+          "pearson": 0.5362,
+          "spearman": 0.5412,
+          "mae": 0.9879
+        },
+        "Veliparib": {
+          "n": 139,
+          "pearson": 0.5296,
+          "spearman": 0.4558,
+          "mae": 0.8194
+        },
+        "Venetoclax": {
+          "n": 139,
+          "pearson": 0.5609,
+          "spearman": 0.6197,
+          "mae": 0.9904
+        },
+        "Vinblastine": {
+          "n": 108,
+          "pearson": 0.6277,
+          "spearman": 0.6233,
+          "mae": 1.3582
+        },
+        "Vinorelbine": {
+          "n": 141,
+          "pearson": 0.5983,
+          "spearman": 0.5759,
+          "mae": 1.3356
+        },
+        "Vismodegib": {
+          "n": 139,
+          "pearson": 0.5918,
+          "spearman": 0.5391,
+          "mae": 0.7481
+        },
+        "Vorinostat": {
+          "n": 140,
+          "pearson": 0.5911,
+          "spearman": 0.5484,
+          "mae": 0.734
+        },
+        "WEHI-539": {
+          "n": 140,
+          "pearson": 0.439,
+          "spearman": 0.4564,
+          "mae": 1.1157
+        },
+        "WIKI4": {
+          "n": 139,
+          "pearson": 0.267,
+          "spearman": 0.2498,
+          "mae": 0.8111
+        },
+        "WZ4003": {
+          "n": 129,
+          "pearson": 0.3859,
+          "spearman": 0.3577,
+          "mae": 1.2104
+        },
+        "Wee1 Inhibitor": {
+          "n": 139,
+          "pearson": 0.6041,
+          "spearman": 0.5778,
+          "mae": 1.2157
+        },
+        "Wnt-C59": {
+          "n": 129,
+          "pearson": 0.5301,
+          "spearman": 0.5326,
+          "mae": 0.8547
+        },
+        "XAV939": {
+          "n": 127,
+          "pearson": 0.3212,
+          "spearman": 0.2399,
+          "mae": 0.8399
+        },
+        "YK-4-279": {
+          "n": 139,
+          "pearson": 0.6014,
+          "spearman": 0.5704,
+          "mae": 1.1878
+        },
+        "ZM447439": {
+          "n": 136,
+          "pearson": 0.4688,
+          "spearman": 0.4219,
+          "mae": 1.1501
+        },
+        "Zoledronate": {
+          "n": 102,
+          "pearson": 0.5702,
+          "spearman": 0.5417,
+          "mae": 0.8067
+        },
+        "alpha-lipoic acid": {
+          "n": 103,
+          "pearson": 0.4829,
+          "spearman": 0.4671,
+          "mae": 0.9285
+        },
+        "ascorbate (vitamin C)": {
+          "n": 104,
+          "pearson": 0.3739,
+          "spearman": 0.3712,
+          "mae": 1.1995
+        },
+        "glutathione": {
+          "n": 104,
+          "pearson": 0.269,
+          "spearman": 0.2029,
+          "mae": 0.997
+        }
+      },
+      "conformal": {
+        "alpha": 0.1,
+        "target_coverage": 0.9,
+        "conformal_quantile": 2.1561,
+        "test_coverage": 0.8944,
+        "calibration_scope": "in_distribution_gdsc2_drugs_only"
+      }
+    },
+    "BINN": {
+      "overall": {
+        "MAE": 1.0466,
+        "RMSE": 1.3881,
+        "R2": 0.7515,
+        "Pearson": 0.8681,
+        "Spearman": 0.8146,
+        "mean_per_drug_pearson": 0.4429,
+        "median_per_drug_pearson": 0.4507,
+        "mean_per_drug_spearman": 0.4106,
+        "median_per_drug_spearman": 0.4287,
+        "num_evaluated_drugs": 234
+      },
+      "per_drug": {
+        "5-Fluorouracil": {
+          "n": 142,
+          "pearson": 0.4515,
+          "spearman": 0.3556,
+          "mae": 1.3714
+        },
+        "5-azacytidine": {
+          "n": 109,
+          "pearson": 0.3574,
+          "spearman": 0.3377,
+          "mae": 1.2016
+        },
+        "A-366": {
+          "n": 109,
+          "pearson": 0.5279,
+          "spearman": 0.4768,
+          "mae": 0.7449
+        },
+        "ABT737": {
+          "n": 139,
+          "pearson": 0.5316,
+          "spearman": 0.4964,
+          "mae": 1.3313
+        },
+        "AGI-5198": {
+          "n": 139,
+          "pearson": 0.5122,
+          "spearman": 0.4442,
+          "mae": 0.6597
+        },
+        "AGI-6780": {
+          "n": 129,
+          "pearson": 0.4709,
+          "spearman": 0.4394,
+          "mae": 0.7503
+        },
+        "AGK2": {
+          "n": 139,
+          "pearson": 0.3638,
+          "spearman": 0.3277,
+          "mae": 0.6954
+        },
+        "AMG-319": {
+          "n": 138,
+          "pearson": 0.5301,
+          "spearman": 0.4746,
+          "mae": 0.8181
+        },
+        "AT13148": {
+          "n": 141,
+          "pearson": 0.3969,
+          "spearman": 0.3435,
+          "mae": 1.2536
+        },
+        "AZ6102": {
+          "n": 141,
+          "pearson": 0.2815,
+          "spearman": 0.2797,
+          "mae": 0.9483
+        },
+        "AZ960": {
+          "n": 128,
+          "pearson": 0.4018,
+          "spearman": 0.3433,
+          "mae": 1.3971
+        },
+        "AZD1208": {
+          "n": 102,
+          "pearson": 0.5772,
+          "spearman": 0.5554,
+          "mae": 0.6371
+        },
+        "AZD1332": {
+          "n": 102,
+          "pearson": 0.1755,
+          "spearman": 0.163,
+          "mae": 1.3571
+        },
+        "AZD2014": {
+          "n": 102,
+          "pearson": 0.1528,
+          "spearman": 0.1456,
+          "mae": 1.3552
+        },
+        "AZD3759": {
+          "n": 141,
+          "pearson": 0.4362,
+          "spearman": 0.4095,
+          "mae": 0.7352
+        },
+        "AZD4547": {
+          "n": 138,
+          "pearson": 0.4237,
+          "spearman": 0.4221,
+          "mae": 1.0662
+        },
+        "AZD5153": {
+          "n": 102,
+          "pearson": 0.4294,
+          "spearman": 0.3246,
+          "mae": 1.4755
+        },
+        "AZD5363": {
+          "n": 139,
+          "pearson": 0.4049,
+          "spearman": 0.4267,
+          "mae": 1.0737
+        },
+        "AZD5438": {
+          "n": 102,
+          "pearson": 0.4317,
+          "spearman": 0.4032,
+          "mae": 1.1651
+        },
+        "AZD5582": {
+          "n": 127,
+          "pearson": 0.3595,
+          "spearman": 0.3753,
+          "mae": 1.53
+        },
+        "AZD5991": {
+          "n": 102,
+          "pearson": 0.64,
+          "spearman": 0.6259,
+          "mae": 1.7136
+        },
+        "AZD6482": {
+          "n": 45,
+          "pearson": 0.2801,
+          "spearman": 0.2885,
+          "mae": 1.0909
+        },
+        "AZD6738": {
+          "n": 139,
+          "pearson": 0.4065,
+          "spearman": 0.4165,
+          "mae": 1.0476
+        },
+        "AZD7762": {
+          "n": 140,
+          "pearson": 0.4436,
+          "spearman": 0.4387,
+          "mae": 1.0736
+        },
+        "AZD8055": {
+          "n": 110,
+          "pearson": 0.2116,
+          "spearman": 0.2233,
+          "mae": 1.1021
+        },
+        "AZD8186": {
+          "n": 139,
+          "pearson": 0.256,
+          "spearman": 0.2839,
+          "mae": 1.1074
+        },
+        "Acetalax": {
+          "n": 102,
+          "pearson": 0.4407,
+          "spearman": 0.4326,
+          "mae": 1.6042
+        },
+        "Afatinib": {
+          "n": 140,
+          "pearson": 0.3734,
+          "spearman": 0.445,
+          "mae": 1.0408
+        },
+        "Afuresertib": {
+          "n": 139,
+          "pearson": 0.4188,
+          "spearman": 0.443,
+          "mae": 1.1075
+        },
+        "Alisertib": {
+          "n": 137,
+          "pearson": 0.509,
+          "spearman": 0.4382,
+          "mae": 1.5356
+        },
+        "Alpelisib": {
+          "n": 139,
+          "pearson": 0.3761,
+          "spearman": 0.3671,
+          "mae": 1.0598
+        },
+        "Avagacestat": {
+          "n": 139,
+          "pearson": 0.4969,
+          "spearman": 0.4281,
+          "mae": 0.7198
+        },
+        "Axitinib": {
+          "n": 142,
+          "pearson": 0.6123,
+          "spearman": 0.6095,
+          "mae": 1.0288
+        },
+        "BEN": {
+          "n": 102,
+          "pearson": 0.4262,
+          "spearman": 0.4272,
+          "mae": 1.6893
+        },
+        "BI-2536": {
+          "n": 138,
+          "pearson": 0.5116,
+          "spearman": 0.4943,
+          "mae": 1.6673
+        },
+        "BIBR-1532": {
+          "n": 138,
+          "pearson": 0.4624,
+          "spearman": 0.4309,
+          "mae": 0.7285
+        },
+        "BMS-345541": {
+          "n": 128,
+          "pearson": 0.4834,
+          "spearman": 0.5013,
+          "mae": 0.913
+        },
+        "BMS-536924": {
+          "n": 139,
+          "pearson": 0.2225,
+          "spearman": 0.2858,
+          "mae": 1.0722
+        },
+        "BMS-754807": {
+          "n": 139,
+          "pearson": 0.3468,
+          "spearman": 0.3368,
+          "mae": 1.6245
+        },
+        "BX795": {
+          "n": 34,
+          "pearson": 0.2618,
+          "spearman": 0.0998,
+          "mae": 0.9711
+        },
+        "Bicalutamide": {
+          "n": 34,
+          "pearson": 0.5938,
+          "spearman": 0.4989,
+          "mae": 0.6068
+        },
+        "Bleomycin": {
+          "n": 102,
+          "pearson": 0.4511,
+          "spearman": 0.474,
+          "mae": 1.0797
+        },
+        "Bleomycin (50 uM)": {
+          "n": 107,
+          "pearson": 0.4681,
+          "spearman": 0.4651,
+          "mae": 1.7821
+        },
+        "Bortezomib": {
+          "n": 139,
+          "pearson": 0.3525,
+          "spearman": 0.3397,
+          "mae": 0.8588
+        },
+        "Bosutinib": {
+          "n": 139,
+          "pearson": 0.5125,
+          "spearman": 0.4804,
+          "mae": 0.968
+        },
+        "Bromosporine": {
+          "n": 102,
+          "pearson": 0.465,
+          "spearman": 0.3844,
+          "mae": 0.9413
+        },
+        "Buparlisib": {
+          "n": 139,
+          "pearson": 0.3754,
+          "spearman": 0.4192,
+          "mae": 0.7497
+        },
+        "CCT-018159": {
+          "n": 34,
+          "pearson": 0.4082,
+          "spearman": 0.4341,
+          "mae": 0.9555
+        },
+        "CCT007093": {
+          "n": 136,
+          "pearson": 0.4259,
+          "spearman": 0.3563,
+          "mae": 0.6989
+        },
+        "CHIR-99021": {
+          "n": 34,
+          "pearson": 0.1781,
+          "spearman": 0.0222,
+          "mae": 1.055
+        },
+        "CPI-637": {
+          "n": 109,
+          "pearson": 0.547,
+          "spearman": 0.474,
+          "mae": 0.9435
+        },
+        "CZC24832": {
+          "n": 129,
+          "pearson": 0.5,
+          "spearman": 0.4155,
+          "mae": 0.6803
+        },
+        "Camptothecin": {
+          "n": 141,
+          "pearson": 0.4987,
+          "spearman": 0.4677,
+          "mae": 1.4282
+        },
+        "Cediranib": {
+          "n": 139,
+          "pearson": 0.2814,
+          "spearman": 0.3242,
+          "mae": 0.8915
+        },
+        "Cisplatin": {
+          "n": 112,
+          "pearson": 0.6185,
+          "spearman": 0.5669,
+          "mae": 1.2044
+        },
+        "Crizotinib": {
+          "n": 141,
+          "pearson": 0.4901,
+          "spearman": 0.4767,
+          "mae": 1.0556
+        },
+        "Cyclophosphamide": {
+          "n": 139,
+          "pearson": 0.4844,
+          "spearman": 0.4306,
+          "mae": 0.6474
+        },
+        "Cytarabine": {
+          "n": 108,
+          "pearson": 0.5317,
+          "spearman": 0.4454,
+          "mae": 1.5226
+        },
+        "Dabrafenib": {
+          "n": 139,
+          "pearson": 0.6201,
+          "spearman": 0.4318,
+          "mae": 1.2077
+        },
+        "Dacarbazine": {
+          "n": 102,
+          "pearson": 0.5581,
+          "spearman": 0.5271,
+          "mae": 0.6946
+        },
+        "Dactinomycin": {
+          "n": 138,
+          "pearson": 0.4278,
+          "spearman": 0.4083,
+          "mae": 1.2595
+        },
+        "Dactolisib": {
+          "n": 139,
+          "pearson": 0.3122,
+          "spearman": 0.326,
+          "mae": 1.1617
+        },
+        "Daporinad": {
+          "n": 92,
+          "pearson": 0.4658,
+          "spearman": 0.5278,
+          "mae": 1.6539
+        },
+        "Dasatinib": {
+          "n": 140,
+          "pearson": 0.3762,
+          "spearman": 0.3842,
+          "mae": 1.5738
+        },
+        "Dihydrorotenone": {
+          "n": 102,
+          "pearson": 0.2874,
+          "spearman": 0.3293,
+          "mae": 1.3092
+        },
+        "Dinaciclib": {
+          "n": 129,
+          "pearson": 0.4063,
+          "spearman": 0.4872,
+          "mae": 1.1376
+        },
+        "Docetaxel": {
+          "n": 142,
+          "pearson": 0.3489,
+          "spearman": 0.3596,
+          "mae": 1.7827
+        },
+        "Doramapimod": {
+          "n": 137,
+          "pearson": 0.4034,
+          "spearman": 0.3763,
+          "mae": 0.8925
+        },
+        "EHT-1864": {
+          "n": 136,
+          "pearson": 0.4262,
+          "spearman": 0.4138,
+          "mae": 0.784
+        },
+        "EPZ004777": {
+          "n": 139,
+          "pearson": 0.5634,
+          "spearman": 0.5078,
+          "mae": 0.6368
+        },
+        "EPZ5676": {
+          "n": 138,
+          "pearson": 0.5521,
+          "spearman": 0.4993,
+          "mae": 0.6549
+        },
+        "Elephantin": {
+          "n": 102,
+          "pearson": 0.4864,
+          "spearman": 0.4737,
+          "mae": 1.1893
+        },
+        "Elesclomol": {
+          "n": 34,
+          "pearson": 0.4218,
+          "spearman": 0.332,
+          "mae": 1.7688
+        },
+        "Entinostat": {
+          "n": 129,
+          "pearson": 0.368,
+          "spearman": 0.3634,
+          "mae": 1.3125
+        },
+        "Entospletinib": {
+          "n": 129,
+          "pearson": 0.2799,
+          "spearman": 0.2511,
+          "mae": 1.0421
+        },
+        "Epirubicin": {
+          "n": 139,
+          "pearson": 0.478,
+          "spearman": 0.439,
+          "mae": 1.2267
+        },
+        "Erlotinib": {
+          "n": 138,
+          "pearson": 0.4524,
+          "spearman": 0.4807,
+          "mae": 0.9785
+        },
+        "Fludarabine": {
+          "n": 102,
+          "pearson": 0.4745,
+          "spearman": 0.4335,
+          "mae": 1.3079
+        },
+        "Foretinib": {
+          "n": 138,
+          "pearson": 0.2992,
+          "spearman": 0.3063,
+          "mae": 0.9732
+        },
+        "Fulvestrant": {
+          "n": 139,
+          "pearson": 0.5554,
+          "spearman": 0.514,
+          "mae": 0.6726
+        },
+        "GDC0810": {
+          "n": 139,
+          "pearson": 0.4357,
+          "spearman": 0.4265,
+          "mae": 0.7068
+        },
+        "GNE-317": {
+          "n": 137,
+          "pearson": 0.2582,
+          "spearman": 0.3114,
+          "mae": 1.0625
+        },
+        "GSK-LSD1": {
+          "n": 102,
+          "pearson": 0.3258,
+          "spearman": 0.3396,
+          "mae": 0.6874
+        },
+        "GSK-LSD1-2HCl ": {
+          "n": 109,
+          "pearson": 0.5384,
+          "spearman": 0.4862,
+          "mae": 0.6463
+        },
+        "GSK1904529A": {
+          "n": 139,
+          "pearson": 0.5046,
+          "spearman": 0.4891,
+          "mae": 0.7179
+        },
+        "GSK2110183B": {
+          "n": 102,
+          "pearson": 0.4258,
+          "spearman": 0.4648,
+          "mae": 1.1466
+        },
+        "GSK2578215A": {
+          "n": 139,
+          "pearson": 0.3682,
+          "spearman": 0.3132,
+          "mae": 0.7977
+        },
+        "GSK2606414": {
+          "n": 128,
+          "pearson": 0.3996,
+          "spearman": 0.3798,
+          "mae": 0.9508
+        },
+        "GSK269962A": {
+          "n": 46,
+          "pearson": 0.3786,
+          "spearman": 0.3132,
+          "mae": 0.7909
+        },
+        "GSK2801": {
+          "n": 102,
+          "pearson": 0.4242,
+          "spearman": 0.3889,
+          "mae": 0.655
+        },
+        "GSK2830371": {
+          "n": 107,
+          "pearson": 0.6544,
+          "spearman": 0.6324,
+          "mae": 0.7298
+        },
+        "GSK343": {
+          "n": 139,
+          "pearson": 0.4672,
+          "spearman": 0.3827,
+          "mae": 0.8109
+        },
+        "GSK591": {
+          "n": 141,
+          "pearson": 0.4306,
+          "spearman": 0.3223,
+          "mae": 0.8638
+        },
+        "GW441756": {
+          "n": 136,
+          "pearson": 0.4676,
+          "spearman": 0.4292,
+          "mae": 0.698
+        },
+        "Gallibiscoquinazole": {
+          "n": 102,
+          "pearson": 0.5336,
+          "spearman": 0.4897,
+          "mae": 0.6303
+        },
+        "Gefitinib": {
+          "n": 139,
+          "pearson": 0.3525,
+          "spearman": 0.3579,
+          "mae": 0.8682
+        },
+        "Gemcitabine": {
+          "n": 141,
+          "pearson": 0.4194,
+          "spearman": 0.3831,
+          "mae": 2.3917
+        },
+        "HKMTI-1-005": {
+          "n": 107,
+          "pearson": 0.5393,
+          "spearman": 0.5116,
+          "mae": 1.1199
+        },
+        "I-BET-762": {
+          "n": 129,
+          "pearson": 0.4121,
+          "spearman": 0.3379,
+          "mae": 1.154
+        },
+        "I-BRD9": {
+          "n": 139,
+          "pearson": 0.5359,
+          "spearman": 0.4858,
+          "mae": 0.8465
+        },
+        "ICL-SIRT078": {
+          "n": 107,
+          "pearson": 0.4466,
+          "spearman": 0.4221,
+          "mae": 1.0132
+        },
+        "IOX2": {
+          "n": 34,
+          "pearson": 0.2836,
+          "spearman": 0.2257,
+          "mae": 0.7653
+        },
+        "IWP-2": {
+          "n": 127,
+          "pearson": 0.5388,
+          "spearman": 0.5424,
+          "mae": 0.5901
+        },
+        "Ibrutinib": {
+          "n": 126,
+          "pearson": 0.3426,
+          "spearman": 0.3513,
+          "mae": 1.2551
+        },
+        "Ipatasertib": {
+          "n": 139,
+          "pearson": 0.4005,
+          "spearman": 0.427,
+          "mae": 1.0944
+        },
+        "Irinotecan": {
+          "n": 139,
+          "pearson": 0.5421,
+          "spearman": 0.5078,
+          "mae": 1.3526
+        },
+        "JNK Inhibitor VIII": {
+          "n": 135,
+          "pearson": 0.5153,
+          "spearman": 0.4494,
+          "mae": 0.633
+        },
+        "JQ1": {
+          "n": 139,
+          "pearson": 0.4043,
+          "spearman": 0.3106,
+          "mae": 1.5112
+        },
+        "KU-55933": {
+          "n": 137,
+          "pearson": 0.4944,
+          "spearman": 0.4271,
+          "mae": 0.809
+        },
+        "L-Oxonoreleagnine": {
+          "n": 102,
+          "pearson": 0.5079,
+          "spearman": 0.4743,
+          "mae": 0.5251
+        },
+        "LCL161": {
+          "n": 128,
+          "pearson": 0.2529,
+          "spearman": 0.2753,
+          "mae": 0.8762
+        },
+        "LGK974": {
+          "n": 139,
+          "pearson": 0.5539,
+          "spearman": 0.5415,
+          "mae": 0.7507
+        },
+        "LJI308": {
+          "n": 141,
+          "pearson": 0.4812,
+          "spearman": 0.4433,
+          "mae": 0.8053
+        },
+        "LMP744": {
+          "n": 102,
+          "pearson": 0.4878,
+          "spearman": 0.4479,
+          "mae": 1.7697
+        },
+        "LY2109761": {
+          "n": 128,
+          "pearson": 0.3689,
+          "spearman": 0.352,
+          "mae": 0.7345
+        },
+        "Lapatinib": {
+          "n": 141,
+          "pearson": 0.418,
+          "spearman": 0.4357,
+          "mae": 1.1619
+        },
+        "Leflunomide": {
+          "n": 128,
+          "pearson": 0.5738,
+          "spearman": 0.5708,
+          "mae": 0.5821
+        },
+        "Lenalidomide": {
+          "n": 139,
+          "pearson": 0.5785,
+          "spearman": 0.5411,
+          "mae": 0.7001
+        },
+        "Lestaurtinib": {
+          "n": 139,
+          "pearson": 0.5498,
+          "spearman": 0.5137,
+          "mae": 1.1345
+        },
+        "Linsitinib": {
+          "n": 141,
+          "pearson": 0.411,
+          "spearman": 0.4523,
+          "mae": 0.9378
+        },
+        "Luminespib": {
+          "n": 139,
+          "pearson": 0.4799,
+          "spearman": 0.4474,
+          "mae": 1.1705
+        },
+        "MG-132": {
+          "n": 142,
+          "pearson": 0.3523,
+          "spearman": 0.2848,
+          "mae": 0.5916
+        },
+        "MIM1": {
+          "n": 108,
+          "pearson": 0.5553,
+          "spearman": 0.5266,
+          "mae": 0.7717
+        },
+        "MIRA-1": {
+          "n": 141,
+          "pearson": 0.5723,
+          "spearman": 0.5044,
+          "mae": 0.7877
+        },
+        "MK-1775": {
+          "n": 141,
+          "pearson": 0.437,
+          "spearman": 0.4751,
+          "mae": 1.1992
+        },
+        "MK-2206": {
+          "n": 142,
+          "pearson": 0.4339,
+          "spearman": 0.4451,
+          "mae": 1.0347
+        },
+        "MK-8776": {
+          "n": 138,
+          "pearson": 0.4952,
+          "spearman": 0.4423,
+          "mae": 1.1253
+        },
+        "ML323": {
+          "n": 128,
+          "pearson": 0.5058,
+          "spearman": 0.5052,
+          "mae": 0.6933
+        },
+        "MN-64": {
+          "n": 129,
+          "pearson": 0.2943,
+          "spearman": 0.2888,
+          "mae": 0.771
+        },
+        "Methotrexate": {
+          "n": 122,
+          "pearson": 0.3255,
+          "spearman": 0.2601,
+          "mae": 1.9248
+        },
+        "Mirin": {
+          "n": 128,
+          "pearson": 0.515,
+          "spearman": 0.4975,
+          "mae": 0.791
+        },
+        "Mitoxantrone": {
+          "n": 102,
+          "pearson": 0.4503,
+          "spearman": 0.3889,
+          "mae": 1.7374
+        },
+        "Motesanib": {
+          "n": 139,
+          "pearson": 0.5724,
+          "spearman": 0.5581,
+          "mae": 0.695
+        },
+        "Mycophenolic acid": {
+          "n": 109,
+          "pearson": 0.4587,
+          "spearman": 0.4504,
+          "mae": 1.1881
+        },
+        "N-acetyl cysteine": {
+          "n": 103,
+          "pearson": 0.3189,
+          "spearman": 0.2652,
+          "mae": 0.5967
+        },
+        "NU7441": {
+          "n": 136,
+          "pearson": 0.3519,
+          "spearman": 0.3249,
+          "mae": 1.0617
+        },
+        "NVP-ADW742": {
+          "n": 139,
+          "pearson": 0.3115,
+          "spearman": 0.3307,
+          "mae": 1.2042
+        },
+        "Navitoclax": {
+          "n": 142,
+          "pearson": 0.4855,
+          "spearman": 0.452,
+          "mae": 1.4197
+        },
+        "Nelarabine": {
+          "n": 102,
+          "pearson": 0.5643,
+          "spearman": 0.5513,
+          "mae": 0.647
+        },
+        "Nilotinib": {
+          "n": 138,
+          "pearson": 0.3509,
+          "spearman": 0.3394,
+          "mae": 0.971
+        },
+        "Niraparib": {
+          "n": 128,
+          "pearson": 0.6373,
+          "spearman": 0.5613,
+          "mae": 0.9135
+        },
+        "Nutlin-3a (-)": {
+          "n": 142,
+          "pearson": 0.475,
+          "spearman": 0.3914,
+          "mae": 1.2792
+        },
+        "OF-1": {
+          "n": 129,
+          "pearson": 0.2994,
+          "spearman": 0.2997,
+          "mae": 0.9339
+        },
+        "OSI-027": {
+          "n": 140,
+          "pearson": 0.075,
+          "spearman": 0.0266,
+          "mae": 1.1986
+        },
+        "OTX015": {
+          "n": 129,
+          "pearson": 0.3495,
+          "spearman": 0.2245,
+          "mae": 1.4732
+        },
+        "Obatoclax Mesylate": {
+          "n": 115,
+          "pearson": 0.3521,
+          "spearman": 0.3437,
+          "mae": 0.8844
+        },
+        "Olaparib": {
+          "n": 141,
+          "pearson": 0.6242,
+          "spearman": 0.5489,
+          "mae": 0.8369
+        },
+        "Osimertinib": {
+          "n": 138,
+          "pearson": 0.425,
+          "spearman": 0.4645,
+          "mae": 0.9749
+        },
+        "Oxaliplatin": {
+          "n": 141,
+          "pearson": 0.5321,
+          "spearman": 0.4799,
+          "mae": 1.2295
+        },
+        "P22077": {
+          "n": 139,
+          "pearson": 0.4998,
+          "spearman": 0.4934,
+          "mae": 1.1323
+        },
+        "PCI-34051": {
+          "n": 129,
+          "pearson": 0.4951,
+          "spearman": 0.4428,
+          "mae": 0.888
+        },
+        "PD0325901": {
+          "n": 141,
+          "pearson": 0.6268,
+          "spearman": 0.4914,
+          "mae": 1.5688
+        },
+        "PD173074": {
+          "n": 142,
+          "pearson": 0.3268,
+          "spearman": 0.3097,
+          "mae": 1.1093
+        },
+        "PF-4708671": {
+          "n": 46,
+          "pearson": 0.3214,
+          "spearman": 0.2133,
+          "mae": 0.7017
+        },
+        "PFI-1": {
+          "n": 135,
+          "pearson": 0.5389,
+          "spearman": 0.4256,
+          "mae": 0.7605
+        },
+        "PFI3": {
+          "n": 129,
+          "pearson": 0.4839,
+          "spearman": 0.4321,
+          "mae": 0.6323
+        },
+        "PLX-4720": {
+          "n": 139,
+          "pearson": 0.4587,
+          "spearman": 0.3308,
+          "mae": 1.0891
+        },
+        "POMHEX": {
+          "n": 109,
+          "pearson": 0.481,
+          "spearman": 0.4632,
+          "mae": 0.8259
+        },
+        "PRIMA-1MET": {
+          "n": 128,
+          "pearson": 0.514,
+          "spearman": 0.4693,
+          "mae": 1.3408
+        },
+        "PRT062607": {
+          "n": 129,
+          "pearson": 0.2288,
+          "spearman": 0.1971,
+          "mae": 1.3443
+        },
+        "Paclitaxel": {
+          "n": 139,
+          "pearson": 0.4027,
+          "spearman": 0.3742,
+          "mae": 1.3799
+        },
+        "Palbociclib": {
+          "n": 142,
+          "pearson": 0.4573,
+          "spearman": 0.3453,
+          "mae": 1.1515
+        },
+        "Pevonedistat": {
+          "n": 139,
+          "pearson": 0.5117,
+          "spearman": 0.5196,
+          "mae": 1.4649
+        },
+        "Picolinici-acid": {
+          "n": 129,
+          "pearson": 0.4118,
+          "spearman": 0.3373,
+          "mae": 0.6254
+        },
+        "Pictilisib": {
+          "n": 142,
+          "pearson": 0.3211,
+          "spearman": 0.3235,
+          "mae": 1.0548
+        },
+        "Piperlongumine": {
+          "n": 34,
+          "pearson": 0.4068,
+          "spearman": 0.3693,
+          "mae": 0.9334
+        },
+        "Podophyllotoxin bromide": {
+          "n": 102,
+          "pearson": 0.4811,
+          "spearman": 0.5117,
+          "mae": 1.1541
+        },
+        "Pyridostatin": {
+          "n": 137,
+          "pearson": 0.4744,
+          "spearman": 0.4612,
+          "mae": 1.0052
+        },
+        "RO-3306": {
+          "n": 137,
+          "pearson": 0.5653,
+          "spearman": 0.5165,
+          "mae": 1.0408
+        },
+        "RVX-208": {
+          "n": 129,
+          "pearson": 0.4277,
+          "spearman": 0.341,
+          "mae": 0.7524
+        },
+        "Rapamycin": {
+          "n": 140,
+          "pearson": 0.4059,
+          "spearman": 0.4129,
+          "mae": 1.2038
+        },
+        "Refametinib": {
+          "n": 138,
+          "pearson": 0.5318,
+          "spearman": 0.4509,
+          "mae": 1.455
+        },
+        "Remodelin": {
+          "n": 53,
+          "pearson": 0.3088,
+          "spearman": 0.2646,
+          "mae": 0.8941
+        },
+        "Ribociclib": {
+          "n": 141,
+          "pearson": 0.4334,
+          "spearman": 0.3909,
+          "mae": 0.8531
+        },
+        "Romidepsin": {
+          "n": 102,
+          "pearson": 0.3218,
+          "spearman": 0.3284,
+          "mae": 0.7806
+        },
+        "Rucaparib": {
+          "n": 139,
+          "pearson": 0.5407,
+          "spearman": 0.4726,
+          "mae": 0.7131
+        },
+        "Ruxolitinib": {
+          "n": 130,
+          "pearson": 0.5644,
+          "spearman": 0.4913,
+          "mae": 0.6921
+        },
+        "SB216763": {
+          "n": 137,
+          "pearson": 0.4193,
+          "spearman": 0.3633,
+          "mae": 0.7595
+        },
+        "SB505124": {
+          "n": 39,
+          "pearson": 0.4035,
+          "spearman": 0.2664,
+          "mae": 1.2876
+        },
+        "SB590885": {
+          "n": 136,
+          "pearson": 0.5742,
+          "spearman": 0.4761,
+          "mae": 0.8951
+        },
+        "SCH772984": {
+          "n": 139,
+          "pearson": 0.5718,
+          "spearman": 0.4878,
+          "mae": 1.3321
+        },
+        "SGC-CBP30": {
+          "n": 102,
+          "pearson": 0.4827,
+          "spearman": 0.444,
+          "mae": 0.624
+        },
+        "SGC0946": {
+          "n": 135,
+          "pearson": 0.3835,
+          "spearman": 0.3752,
+          "mae": 0.6047
+        },
+        "SL0101": {
+          "n": 34,
+          "pearson": 0.4239,
+          "spearman": 0.3381,
+          "mae": 0.5998
+        },
+        "SN-38": {
+          "n": 140,
+          "pearson": 0.5557,
+          "spearman": 0.5316,
+          "mae": 1.5132
+        },
+        "Sabutoclax": {
+          "n": 128,
+          "pearson": 0.5068,
+          "spearman": 0.4869,
+          "mae": 0.9142
+        },
+        "Sapitinib": {
+          "n": 141,
+          "pearson": 0.4765,
+          "spearman": 0.404,
+          "mae": 1.1672
+        },
+        "Savolitinib": {
+          "n": 138,
+          "pearson": 0.4517,
+          "spearman": 0.4008,
+          "mae": 0.7656
+        },
+        "Schweinfurthin A": {
+          "n": 102,
+          "pearson": 0.6252,
+          "spearman": 0.5893,
+          "mae": 1.44
+        },
+        "Selumetinib": {
+          "n": 141,
+          "pearson": 0.5839,
+          "spearman": 0.4454,
+          "mae": 1.2482
+        },
+        "Sepantronium bromide": {
+          "n": 139,
+          "pearson": 0.2293,
+          "spearman": 0.2154,
+          "mae": 1.2661
+        },
+        "Serdemetan": {
+          "n": 139,
+          "pearson": 0.5102,
+          "spearman": 0.4738,
+          "mae": 0.8723
+        },
+        "Sinularin": {
+          "n": 102,
+          "pearson": 0.3974,
+          "spearman": 0.342,
+          "mae": 0.7389
+        },
+        "Sorafenib": {
+          "n": 139,
+          "pearson": 0.5106,
+          "spearman": 0.5429,
+          "mae": 0.7552
+        },
+        "Staurosporine": {
+          "n": 142,
+          "pearson": 0.3886,
+          "spearman": 0.4233,
+          "mae": 0.9276
+        },
+        "TW 37": {
+          "n": 60,
+          "pearson": 0.4629,
+          "spearman": 0.4446,
+          "mae": 1.0416
+        },
+        "Talazoparib": {
+          "n": 139,
+          "pearson": 0.5486,
+          "spearman": 0.4357,
+          "mae": 1.5187
+        },
+        "Tamoxifen": {
+          "n": 139,
+          "pearson": 0.4596,
+          "spearman": 0.4261,
+          "mae": 0.9056
+        },
+        "Tanespimycin": {
+          "n": 139,
+          "pearson": 0.3202,
+          "spearman": 0.3076,
+          "mae": 1.2938
+        },
+        "Taselisib": {
+          "n": 141,
+          "pearson": 0.3342,
+          "spearman": 0.3309,
+          "mae": 1.3655
+        },
+        "Telomerase Inhibitor IX": {
+          "n": 139,
+          "pearson": 0.4247,
+          "spearman": 0.4088,
+          "mae": 0.8825
+        },
+        "Temozolomide": {
+          "n": 141,
+          "pearson": 0.5984,
+          "spearman": 0.4984,
+          "mae": 0.8337
+        },
+        "Temsirolimus": {
+          "n": 137,
+          "pearson": 0.371,
+          "spearman": 0.3746,
+          "mae": 1.2746
+        },
+        "Teniposide": {
+          "n": 102,
+          "pearson": 0.5584,
+          "spearman": 0.5009,
+          "mae": 1.4552
+        },
+        "Topotecan": {
+          "n": 102,
+          "pearson": 0.4602,
+          "spearman": 0.4063,
+          "mae": 1.5038
+        },
+        "Tozasertib": {
+          "n": 46,
+          "pearson": 0.5317,
+          "spearman": 0.4754,
+          "mae": 1.4753
+        },
+        "Trametinib": {
+          "n": 141,
+          "pearson": 0.6222,
+          "spearman": 0.5364,
+          "mae": 1.5567
+        },
+        "Tretinoin": {
+          "n": 34,
+          "pearson": 0.4326,
+          "spearman": 0.299,
+          "mae": 0.7581
+        },
+        "UMI-77": {
+          "n": 108,
+          "pearson": 0.3377,
+          "spearman": 0.3008,
+          "mae": 1.0008
+        },
+        "UNC0379": {
+          "n": 109,
+          "pearson": 0.5093,
+          "spearman": 0.4603,
+          "mae": 1.0395
+        },
+        "UNC0638": {
+          "n": 109,
+          "pearson": 0.6325,
+          "spearman": 0.6079,
+          "mae": 0.9214
+        },
+        "Ulixertinib": {
+          "n": 139,
+          "pearson": 0.4441,
+          "spearman": 0.395,
+          "mae": 1.1179
+        },
+        "Uprosertib": {
+          "n": 141,
+          "pearson": 0.4117,
+          "spearman": 0.4338,
+          "mae": 1.2844
+        },
+        "VE-822": {
+          "n": 129,
+          "pearson": 0.4456,
+          "spearman": 0.395,
+          "mae": 1.327
+        },
+        "VE821": {
+          "n": 140,
+          "pearson": 0.5176,
+          "spearman": 0.4852,
+          "mae": 1.0834
+        },
+        "VX-11e": {
+          "n": 141,
+          "pearson": 0.4064,
+          "spearman": 0.3921,
+          "mae": 1.0906
+        },
+        "Veliparib": {
+          "n": 139,
+          "pearson": 0.5623,
+          "spearman": 0.5173,
+          "mae": 0.6342
+        },
+        "Venetoclax": {
+          "n": 139,
+          "pearson": 0.539,
+          "spearman": 0.6137,
+          "mae": 1.07
+        },
+        "Vinblastine": {
+          "n": 108,
+          "pearson": 0.4304,
+          "spearman": 0.4465,
+          "mae": 1.6257
+        },
+        "Vinorelbine": {
+          "n": 141,
+          "pearson": 0.4766,
+          "spearman": 0.4683,
+          "mae": 1.4553
+        },
+        "Vismodegib": {
+          "n": 139,
+          "pearson": 0.5587,
+          "spearman": 0.492,
+          "mae": 0.6688
+        },
+        "Vorinostat": {
+          "n": 140,
+          "pearson": 0.6213,
+          "spearman": 0.6104,
+          "mae": 0.6355
+        },
+        "WEHI-539": {
+          "n": 140,
+          "pearson": 0.3361,
+          "spearman": 0.3026,
+          "mae": 1.2068
+        },
+        "WIKI4": {
+          "n": 139,
+          "pearson": 0.2758,
+          "spearman": 0.2455,
+          "mae": 0.7017
+        },
+        "WZ4003": {
+          "n": 129,
+          "pearson": 0.3382,
+          "spearman": 0.2947,
+          "mae": 1.2217
+        },
+        "Wee1 Inhibitor": {
+          "n": 139,
+          "pearson": 0.4791,
+          "spearman": 0.4537,
+          "mae": 1.1764
+        },
+        "Wnt-C59": {
+          "n": 129,
+          "pearson": 0.4818,
+          "spearman": 0.4753,
+          "mae": 0.7609
+        },
+        "XAV939": {
+          "n": 127,
+          "pearson": 0.2945,
+          "spearman": 0.2142,
+          "mae": 0.714
+        },
+        "YK-4-279": {
+          "n": 139,
+          "pearson": 0.4749,
+          "spearman": 0.4462,
+          "mae": 1.2559
+        },
+        "ZM447439": {
+          "n": 136,
+          "pearson": 0.3727,
+          "spearman": 0.3369,
+          "mae": 1.2369
+        },
+        "Zoledronate": {
+          "n": 102,
+          "pearson": 0.5523,
+          "spearman": 0.5755,
+          "mae": 0.66
+        },
+        "alpha-lipoic acid": {
+          "n": 103,
+          "pearson": 0.6178,
+          "spearman": 0.5503,
+          "mae": 0.6061
+        },
+        "ascorbate (vitamin C)": {
+          "n": 104,
+          "pearson": 0.3403,
+          "spearman": 0.3023,
+          "mae": 1.0031
+        },
+        "glutathione": {
+          "n": 104,
+          "pearson": 0.255,
+          "spearman": 0.1989,
+          "mae": 0.7222
+        }
+      },
+      "conformal": {
+        "alpha": 0.1,
+        "target_coverage": 0.9,
+        "conformal_quantile": 2.1428,
+        "test_coverage": 0.8849,
+        "calibration_scope": "in_distribution_gdsc2_drugs_only"
+      }
+    }
+  }
+}

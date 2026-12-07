@@ -1,0 +1,599 @@
+{
+  "source_dir": "C:\\Users\\prabh\\Desktop\\onco\\experiments\\v2\\runs\\v2_20261206_215714",
+  "backup_dir": "C:\\Users\\prabh\\Desktop\\onco\\research\\v2_final_audit\\backup\\v2_20261206_215714_20261207_060548",
+  "created_at": "2026-12-07T06:05:51.018385",
+  "file_count": 84,
+  "total_bytes_original": 57232796,
+  "total_bytes_backup": 57232796,
+  "all_sha256_verified": true,
+  "files": [
+    {
+      "relative_path": "manifest.json",
+      "size_bytes": 3104,
+      "sha256_original": "1e127b3b70c74d27f4b94e3385c614d1302a7103f3f55d70a15ca5b8a411e61a",
+      "sha256_backup": "1e127b3b70c74d27f4b94e3385c614d1302a7103f3f55d70a15ca5b8a411e61a",
+      "verified_match": true
+    },
+    {
+      "relative_path": "run_summary.json",
+      "size_bytes": 12517,
+      "sha256_original": "958b6bb355767347cf58ba636b8a55962e582a494286361172750206d92ac617",
+      "sha256_backup": "958b6bb355767347cf58ba636b8a55962e582a494286361172750206d92ac617",
+      "verified_match": true
+    },
+    {
+      "relative_path": "splits.json",
+      "size_bytes": 17064,
+      "sha256_original": "fe72f7b99b66489f8636913a256e5b746623b5771dd53f64ae449553031b0b80",
+      "sha256_backup": "fe72f7b99b66489f8636913a256e5b746623b5771dd53f64ae449553031b0b80",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/summary.json",
+      "size_bytes": 2796,
+      "sha256_original": "f1dfca9ce961b3e4217ff1bc12b5ae1459f37ac26e2d826beede7efd97304674",
+      "sha256_backup": "f1dfca9ce961b3e4217ff1bc12b5ae1459f37ac26e2d826beede7efd97304674",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_42/binn.pt",
+      "size_bytes": 1654987,
+      "sha256_original": "f3ebdbe32a8763bf60a0c660e011f2fd48442ef5b73c5c1b5f31f4b3d8899653",
+      "sha256_backup": "f3ebdbe32a8763bf60a0c660e011f2fd48442ef5b73c5c1b5f31f4b3d8899653",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_42/metrics.json",
+      "size_bytes": 102625,
+      "sha256_original": "319d9a8dc0fbde1f05873aa58fb97c8383afbde29f4ff6b6cc903a4da19dc94c",
+      "sha256_backup": "319d9a8dc0fbde1f05873aa58fb97c8383afbde29f4ff6b6cc903a4da19dc94c",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_42/mlp.pt",
+      "size_bytes": 1479397,
+      "sha256_original": "9eb4a033b1a025a7a66e4b9d18fc54c5d70fd6741fcc3a87b77d6dc6092e5c3d",
+      "sha256_backup": "9eb4a033b1a025a7a66e4b9d18fc54c5d70fd6741fcc3a87b77d6dc6092e5c3d",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_42/ridge.joblib",
+      "size_bytes": 5797,
+      "sha256_original": "930fd1bc95b56b7bf4eb26a38e7dc03122cc15a04e71cc072801335a525836c8",
+      "sha256_backup": "930fd1bc95b56b7bf4eb26a38e7dc03122cc15a04e71cc072801335a525836c8",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_42/test_predictions.parquet",
+      "size_bytes": 681868,
+      "sha256_original": "3f11ca5e6082f88aaa4639ae3bd0e5e10a22d99602e3f12c93be1a214dfa6873",
+      "sha256_backup": "3f11ca5e6082f88aaa4639ae3bd0e5e10a22d99602e3f12c93be1a214dfa6873",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_42/val_residuals.npz",
+      "size_bytes": 342346,
+      "sha256_original": "a1368c43187b321a65895dc126e94587d1cf6b4323c364eab30ea0d19a33ba75",
+      "sha256_backup": "a1368c43187b321a65895dc126e94587d1cf6b4323c364eab30ea0d19a33ba75",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_43/binn.pt",
+      "size_bytes": 1654987,
+      "sha256_original": "05e4885aa7761c71bc7ee5bbd3a119bcc2f381f268cd56e969ec6b24d370a3b7",
+      "sha256_backup": "05e4885aa7761c71bc7ee5bbd3a119bcc2f381f268cd56e969ec6b24d370a3b7",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_43/metrics.json",
+      "size_bytes": 102615,
+      "sha256_original": "9a4f65f06ada25a6fd50f5404d75e42b7a05b8ac860530650620ccff3389b56f",
+      "sha256_backup": "9a4f65f06ada25a6fd50f5404d75e42b7a05b8ac860530650620ccff3389b56f",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_43/mlp.pt",
+      "size_bytes": 1479397,
+      "sha256_original": "40ed7ffe0db20c14b31f5f4943797c1777f122a54f9d226d9f3d2ffa6ab6bd7c",
+      "sha256_backup": "40ed7ffe0db20c14b31f5f4943797c1777f122a54f9d226d9f3d2ffa6ab6bd7c",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_43/ridge.joblib",
+      "size_bytes": 5797,
+      "sha256_original": "930fd1bc95b56b7bf4eb26a38e7dc03122cc15a04e71cc072801335a525836c8",
+      "sha256_backup": "930fd1bc95b56b7bf4eb26a38e7dc03122cc15a04e71cc072801335a525836c8",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_43/test_predictions.parquet",
+      "size_bytes": 681848,
+      "sha256_original": "4208fcdc92770cb47a33396e7834e4a123d1cfaaa426e47118a91955cb212684",
+      "sha256_backup": "4208fcdc92770cb47a33396e7834e4a123d1cfaaa426e47118a91955cb212684",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_43/val_residuals.npz",
+      "size_bytes": 342346,
+      "sha256_original": "bdc85c17e89b1ff8cfe6d6c138cd302d99b62280c72e543074cbe2add3fa50ea",
+      "sha256_backup": "bdc85c17e89b1ff8cfe6d6c138cd302d99b62280c72e543074cbe2add3fa50ea",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_44/binn.pt",
+      "size_bytes": 1654987,
+      "sha256_original": "eed3452296e5aad5c5ee70205b7fe5bc7c03f2bcb7b3a65aa0f18f10ba8c71be",
+      "sha256_backup": "eed3452296e5aad5c5ee70205b7fe5bc7c03f2bcb7b3a65aa0f18f10ba8c71be",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_44/metrics.json",
+      "size_bytes": 102605,
+      "sha256_original": "49f39970933b9c1a8967bad8e7457bdd85a84cfe0fef5f9448267039273eab02",
+      "sha256_backup": "49f39970933b9c1a8967bad8e7457bdd85a84cfe0fef5f9448267039273eab02",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_44/mlp.pt",
+      "size_bytes": 1479397,
+      "sha256_original": "97d39fb36ec02f1a722097652f8e47ebc98ea447e23ffecc57b25081892bf42c",
+      "sha256_backup": "97d39fb36ec02f1a722097652f8e47ebc98ea447e23ffecc57b25081892bf42c",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_44/ridge.joblib",
+      "size_bytes": 5797,
+      "sha256_original": "930fd1bc95b56b7bf4eb26a38e7dc03122cc15a04e71cc072801335a525836c8",
+      "sha256_backup": "930fd1bc95b56b7bf4eb26a38e7dc03122cc15a04e71cc072801335a525836c8",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_44/test_predictions.parquet",
+      "size_bytes": 681836,
+      "sha256_original": "b7fbefcdcaa0ce6319b3b95d755133f13a8723fca5daaec687e27684e8daa8be",
+      "sha256_backup": "b7fbefcdcaa0ce6319b3b95d755133f13a8723fca5daaec687e27684e8daa8be",
+      "verified_match": true
+    },
+    {
+      "relative_path": "A_rna_drug/seed_44/val_residuals.npz",
+      "size_bytes": 342346,
+      "sha256_original": "b3ecbd9a16ca60f3fe7d7d499e5bd7ca9fedc090eff8f83c28ae7977a7775cab",
+      "sha256_backup": "b3ecbd9a16ca60f3fe7d7d499e5bd7ca9fedc090eff8f83c28ae7977a7775cab",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/summary.json",
+      "size_bytes": 2800,
+      "sha256_original": "3c7c35609554d51a804fee717ec36155a90cb0ee1b34d7cf4180c9831169b6a7",
+      "sha256_backup": "3c7c35609554d51a804fee717ec36155a90cb0ee1b34d7cf4180c9831169b6a7",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_42/binn.pt",
+      "size_bytes": 1891571,
+      "sha256_original": "406bb60ef1dd01a832a49a9ab939c2e7c12afba9105ae287a6cfb2105033865b",
+      "sha256_backup": "406bb60ef1dd01a832a49a9ab939c2e7c12afba9105ae287a6cfb2105033865b",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_42/metrics.json",
+      "size_bytes": 102607,
+      "sha256_original": "be37306a1eae7335bda7555394222d7fd5dedf6ef227a00be7c96e29af6d6a8b",
+      "sha256_backup": "be37306a1eae7335bda7555394222d7fd5dedf6ef227a00be7c96e29af6d6a8b",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_42/mlp.pt",
+      "size_bytes": 1685221,
+      "sha256_original": "96882e8deab9ee540f39262b22becf5c91a3f019510c05be9016245defad328d",
+      "sha256_backup": "96882e8deab9ee540f39262b22becf5c91a3f019510c05be9016245defad328d",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_42/ridge.joblib",
+      "size_bytes": 6601,
+      "sha256_original": "f883edfb9e7dc3a1c31669a7a661cf8283591cbe2459bdfa3589bca0567bb94d",
+      "sha256_backup": "f883edfb9e7dc3a1c31669a7a661cf8283591cbe2459bdfa3589bca0567bb94d",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_42/test_predictions.parquet",
+      "size_bytes": 681896,
+      "sha256_original": "c595fa02453fe8df0e8d90f506ca8c3834215e8b948b9d4d76da0cecac9f6858",
+      "sha256_backup": "c595fa02453fe8df0e8d90f506ca8c3834215e8b948b9d4d76da0cecac9f6858",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_42/val_residuals.npz",
+      "size_bytes": 342346,
+      "sha256_original": "541cddfc04fc17b25987fe9c602c99f0c5001bdd275755d90bc64718671b794c",
+      "sha256_backup": "541cddfc04fc17b25987fe9c602c99f0c5001bdd275755d90bc64718671b794c",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_43/binn.pt",
+      "size_bytes": 1891571,
+      "sha256_original": "9cee31d07fe625c51e8c6566ea1b8383a96a6e4419d9a35a284aae4479f29878",
+      "sha256_backup": "9cee31d07fe625c51e8c6566ea1b8383a96a6e4419d9a35a284aae4479f29878",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_43/metrics.json",
+      "size_bytes": 102600,
+      "sha256_original": "130e5b539271dcc16c06d2081b2fbf74bed4c0a53fb64f81075c965814dc8fbf",
+      "sha256_backup": "130e5b539271dcc16c06d2081b2fbf74bed4c0a53fb64f81075c965814dc8fbf",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_43/mlp.pt",
+      "size_bytes": 1685221,
+      "sha256_original": "a2782ecf5618495f10dedd977bd4cec1191ca91d68c7d94c1a7fb306af6d097e",
+      "sha256_backup": "a2782ecf5618495f10dedd977bd4cec1191ca91d68c7d94c1a7fb306af6d097e",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_43/ridge.joblib",
+      "size_bytes": 6601,
+      "sha256_original": "f883edfb9e7dc3a1c31669a7a661cf8283591cbe2459bdfa3589bca0567bb94d",
+      "sha256_backup": "f883edfb9e7dc3a1c31669a7a661cf8283591cbe2459bdfa3589bca0567bb94d",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_43/test_predictions.parquet",
+      "size_bytes": 681788,
+      "sha256_original": "910c82e4ae73113f0fe6cdf8c05f78b56e09517688791ebb2153921b079aec8d",
+      "sha256_backup": "910c82e4ae73113f0fe6cdf8c05f78b56e09517688791ebb2153921b079aec8d",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_43/val_residuals.npz",
+      "size_bytes": 342346,
+      "sha256_original": "aeef759d23aa9fce278b5392115327f2f6022e08b8a65687de2a1be05341462b",
+      "sha256_backup": "aeef759d23aa9fce278b5392115327f2f6022e08b8a65687de2a1be05341462b",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_44/binn.pt",
+      "size_bytes": 1891571,
+      "sha256_original": "db869b3668ac18e11fb316e1580d4b9a1d949a29148fecfc3a40b432fa4fd254",
+      "sha256_backup": "db869b3668ac18e11fb316e1580d4b9a1d949a29148fecfc3a40b432fa4fd254",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_44/metrics.json",
+      "size_bytes": 102605,
+      "sha256_original": "57a077a31fea4f5d38da82aec435129e1afa3d8ffedb202b1915601da163de1a",
+      "sha256_backup": "57a077a31fea4f5d38da82aec435129e1afa3d8ffedb202b1915601da163de1a",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_44/mlp.pt",
+      "size_bytes": 1685221,
+      "sha256_original": "852b438bf67b227bc47df557f0f41bf68c917af37670007773ee6ab1f53f4392",
+      "sha256_backup": "852b438bf67b227bc47df557f0f41bf68c917af37670007773ee6ab1f53f4392",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_44/ridge.joblib",
+      "size_bytes": 6601,
+      "sha256_original": "f883edfb9e7dc3a1c31669a7a661cf8283591cbe2459bdfa3589bca0567bb94d",
+      "sha256_backup": "f883edfb9e7dc3a1c31669a7a661cf8283591cbe2459bdfa3589bca0567bb94d",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_44/test_predictions.parquet",
+      "size_bytes": 681828,
+      "sha256_original": "c53920f3636f4ee6e9c5c77cbacb14209dc0455345b3fb03bbd6df116861917b",
+      "sha256_backup": "c53920f3636f4ee6e9c5c77cbacb14209dc0455345b3fb03bbd6df116861917b",
+      "verified_match": true
+    },
+    {
+      "relative_path": "B_rna_cnv_drug/seed_44/val_residuals.npz",
+      "size_bytes": 342346,
+      "sha256_original": "401dde30d81642cc0831e092061ecc31faa5c2c3e0130fb21595d3a5143206ce",
+      "sha256_backup": "401dde30d81642cc0831e092061ecc31faa5c2c3e0130fb21595d3a5143206ce",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/summary.json",
+      "size_bytes": 2796,
+      "sha256_original": "a608d23224617c8329065b3fa3b72df58f7698b4527e09d8cbe72e9f3e57aea6",
+      "sha256_backup": "a608d23224617c8329065b3fa3b72df58f7698b4527e09d8cbe72e9f3e57aea6",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_42/binn.pt",
+      "size_bytes": 1944819,
+      "sha256_original": "e709fda28544dc8b1db72c49bbe307f9835a96d1bd93613a9009d18376f4031a",
+      "sha256_backup": "e709fda28544dc8b1db72c49bbe307f9835a96d1bd93613a9009d18376f4031a",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_42/metrics.json",
+      "size_bytes": 102604,
+      "sha256_original": "f8dcab9452f94acce62b7102d4c72115ff3420e00c31a9761845e48f31c20c2e",
+      "sha256_backup": "f8dcab9452f94acce62b7102d4c72115ff3420e00c31a9761845e48f31c20c2e",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_42/mlp.pt",
+      "size_bytes": 1791717,
+      "sha256_original": "7a9d921381568eb999c2b2ec6950c444aeded899ec6de1632585b035df556ee7",
+      "sha256_backup": "7a9d921381568eb999c2b2ec6950c444aeded899ec6de1632585b035df556ee7",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_42/ridge.joblib",
+      "size_bytes": 7017,
+      "sha256_original": "f2610d64de0dff340956f4dde5ea9d8c3f25370b6794d12c555242c0c07db110",
+      "sha256_backup": "f2610d64de0dff340956f4dde5ea9d8c3f25370b6794d12c555242c0c07db110",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_42/test_predictions.parquet",
+      "size_bytes": 681832,
+      "sha256_original": "8cf27e7cff0ae480f73da4a10222583fb9b9d9f998e6554f768522c658db6535",
+      "sha256_backup": "8cf27e7cff0ae480f73da4a10222583fb9b9d9f998e6554f768522c658db6535",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_42/val_residuals.npz",
+      "size_bytes": 342346,
+      "sha256_original": "0c582d93fc21314c07ccc5fcfc5943fdd9368161cc005932d82e16fb5f8a89c9",
+      "sha256_backup": "0c582d93fc21314c07ccc5fcfc5943fdd9368161cc005932d82e16fb5f8a89c9",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_43/binn.pt",
+      "size_bytes": 1944819,
+      "sha256_original": "20ae08922fbe4a5a5a96dfad51a02075fbba0c237415291df83bc35d1f591165",
+      "sha256_backup": "20ae08922fbe4a5a5a96dfad51a02075fbba0c237415291df83bc35d1f591165",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_43/metrics.json",
+      "size_bytes": 102594,
+      "sha256_original": "0db8bf8800ae4bb503414b3f998e9f5db638556fdcef8bd8ec96e1926cdbabbf",
+      "sha256_backup": "0db8bf8800ae4bb503414b3f998e9f5db638556fdcef8bd8ec96e1926cdbabbf",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_43/mlp.pt",
+      "size_bytes": 1791717,
+      "sha256_original": "f087627ef16c793ae98d9b22a4a5c0034cfdad2edd68d83e10e6f743755c1a81",
+      "sha256_backup": "f087627ef16c793ae98d9b22a4a5c0034cfdad2edd68d83e10e6f743755c1a81",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_43/ridge.joblib",
+      "size_bytes": 7017,
+      "sha256_original": "f2610d64de0dff340956f4dde5ea9d8c3f25370b6794d12c555242c0c07db110",
+      "sha256_backup": "f2610d64de0dff340956f4dde5ea9d8c3f25370b6794d12c555242c0c07db110",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_43/test_predictions.parquet",
+      "size_bytes": 681832,
+      "sha256_original": "874c69282ed0866de2cd86b10b19d95660b95f1b63c9ea4307ea81d752a591a9",
+      "sha256_backup": "874c69282ed0866de2cd86b10b19d95660b95f1b63c9ea4307ea81d752a591a9",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_43/val_residuals.npz",
+      "size_bytes": 342346,
+      "sha256_original": "0f6ccfd728daafbc54c99f1b4fe7cd48a1ba17b1f6e9a9c21a72b2f1a104ef10",
+      "sha256_backup": "0f6ccfd728daafbc54c99f1b4fe7cd48a1ba17b1f6e9a9c21a72b2f1a104ef10",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_44/binn.pt",
+      "size_bytes": 1944819,
+      "sha256_original": "2a91806d62bd324297b961f94dcc046087c3ecc7923f0c831b3a2d1f45f18554",
+      "sha256_backup": "2a91806d62bd324297b961f94dcc046087c3ecc7923f0c831b3a2d1f45f18554",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_44/metrics.json",
+      "size_bytes": 102621,
+      "sha256_original": "552a5e0d3a6302218e2b338dc56e64b1e22592be69b52816846c1ebd5e0714e4",
+      "sha256_backup": "552a5e0d3a6302218e2b338dc56e64b1e22592be69b52816846c1ebd5e0714e4",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_44/mlp.pt",
+      "size_bytes": 1791717,
+      "sha256_original": "e03d7c056c7694c4dae6c2e718900f988cbc03bded289c4941c0aa927a790233",
+      "sha256_backup": "e03d7c056c7694c4dae6c2e718900f988cbc03bded289c4941c0aa927a790233",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_44/ridge.joblib",
+      "size_bytes": 7017,
+      "sha256_original": "f2610d64de0dff340956f4dde5ea9d8c3f25370b6794d12c555242c0c07db110",
+      "sha256_backup": "f2610d64de0dff340956f4dde5ea9d8c3f25370b6794d12c555242c0c07db110",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_44/test_predictions.parquet",
+      "size_bytes": 681856,
+      "sha256_original": "2cc25c9161068d1371cf63ba9c81b8d05a3c84121c1542f24e2f11ae6327dfa6",
+      "sha256_backup": "2cc25c9161068d1371cf63ba9c81b8d05a3c84121c1542f24e2f11ae6327dfa6",
+      "verified_match": true
+    },
+    {
+      "relative_path": "C_rna_mut_drug/seed_44/val_residuals.npz",
+      "size_bytes": 342346,
+      "sha256_original": "86368754a027f7e534d3ce52dd449c292a5ea6cf92c313bb9462bf3e8a717d68",
+      "sha256_backup": "86368754a027f7e534d3ce52dd449c292a5ea6cf92c313bb9462bf3e8a717d68",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/summary.json",
+      "size_bytes": 2792,
+      "sha256_original": "48aadfbbc383f8407c11658189391e6785a118ea1870e66cacfe500f1d818f15",
+      "sha256_backup": "48aadfbbc383f8407c11658189391e6785a118ea1870e66cacfe500f1d818f15",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_42/binn.pt",
+      "size_bytes": 2047731,
+      "sha256_original": "d0de7422e62297285a0d3436ea1aa45da83248aa39ac9d7103c6d7d3c2b16e00",
+      "sha256_backup": "d0de7422e62297285a0d3436ea1aa45da83248aa39ac9d7103c6d7d3c2b16e00",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_42/metrics.json",
+      "size_bytes": 102617,
+      "sha256_original": "7b52b787d5094dd7d7fd83505407e74215165b88b10390eef2ae12dda9e875c2",
+      "sha256_backup": "7b52b787d5094dd7d7fd83505407e74215165b88b10390eef2ae12dda9e875c2",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_42/mlp.pt",
+      "size_bytes": 1997541,
+      "sha256_original": "ab6c8e2f0c2355b0ee4d9960e85364128c643db9273af6c536e80cb2defc920e",
+      "sha256_backup": "ab6c8e2f0c2355b0ee4d9960e85364128c643db9273af6c536e80cb2defc920e",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_42/ridge.joblib",
+      "size_bytes": 7821,
+      "sha256_original": "40e3a4fb1eef1a4b072fc6cd68ea19788195a37445a05189e580b3ef9443dc59",
+      "sha256_backup": "40e3a4fb1eef1a4b072fc6cd68ea19788195a37445a05189e580b3ef9443dc59",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_42/test_predictions.parquet",
+      "size_bytes": 681824,
+      "sha256_original": "3a786975cf49dedbc9ec3a7904ac1161575483a435734dfa1f4157254bdbb954",
+      "sha256_backup": "3a786975cf49dedbc9ec3a7904ac1161575483a435734dfa1f4157254bdbb954",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_42/val_residuals.npz",
+      "size_bytes": 342346,
+      "sha256_original": "c54ae00064802068984c645a3aba6915a75e697c7a15d11463eb5fe362547bc0",
+      "sha256_backup": "c54ae00064802068984c645a3aba6915a75e697c7a15d11463eb5fe362547bc0",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_43/binn.pt",
+      "size_bytes": 2047731,
+      "sha256_original": "a630492932767b2beb63a319fc24a80dbfa310d0ea32ae61b1ce7d7160e6bbbc",
+      "sha256_backup": "a630492932767b2beb63a319fc24a80dbfa310d0ea32ae61b1ce7d7160e6bbbc",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_43/metrics.json",
+      "size_bytes": 102577,
+      "sha256_original": "eec45b48a13fff4eed6e3bd373a3135f73ddf90b7b4148f4762efbc807f8b4da",
+      "sha256_backup": "eec45b48a13fff4eed6e3bd373a3135f73ddf90b7b4148f4762efbc807f8b4da",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_43/mlp.pt",
+      "size_bytes": 1997541,
+      "sha256_original": "396ba23ab5cce13cf7cd1b52e1e47618f138b55c12ccd5d78a1904d7925ba676",
+      "sha256_backup": "396ba23ab5cce13cf7cd1b52e1e47618f138b55c12ccd5d78a1904d7925ba676",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_43/ridge.joblib",
+      "size_bytes": 7821,
+      "sha256_original": "40e3a4fb1eef1a4b072fc6cd68ea19788195a37445a05189e580b3ef9443dc59",
+      "sha256_backup": "40e3a4fb1eef1a4b072fc6cd68ea19788195a37445a05189e580b3ef9443dc59",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_43/test_predictions.parquet",
+      "size_bytes": 681820,
+      "sha256_original": "c2f218c0b9b9f4f3df88d10cd5cf9b73c66ab83104e4f7d0993d36b345e87619",
+      "sha256_backup": "c2f218c0b9b9f4f3df88d10cd5cf9b73c66ab83104e4f7d0993d36b345e87619",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_43/val_residuals.npz",
+      "size_bytes": 342346,
+      "sha256_original": "a9e4c8a9532cf0187a060ffaec1293276c01a42ce7464d56898a41b96b0624dd",
+      "sha256_backup": "a9e4c8a9532cf0187a060ffaec1293276c01a42ce7464d56898a41b96b0624dd",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_44/binn.pt",
+      "size_bytes": 2047731,
+      "sha256_original": "a430424da161e54e2ae5ab63981c841a9bf8496219cdd85ed714df5f52a284e5",
+      "sha256_backup": "a430424da161e54e2ae5ab63981c841a9bf8496219cdd85ed714df5f52a284e5",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_44/metrics.json",
+      "size_bytes": 102587,
+      "sha256_original": "64670066c6c977edd4085ae180df91c0eec0b3b31a981572abb59cc32f39c62d",
+      "sha256_backup": "64670066c6c977edd4085ae180df91c0eec0b3b31a981572abb59cc32f39c62d",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_44/mlp.pt",
+      "size_bytes": 1997541,
+      "sha256_original": "fd7fbb169bacbaf14c0fabd3d85baf26f44f2c598160e690bd5046cefe718d27",
+      "sha256_backup": "fd7fbb169bacbaf14c0fabd3d85baf26f44f2c598160e690bd5046cefe718d27",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_44/ridge.joblib",
+      "size_bytes": 7821,
+      "sha256_original": "40e3a4fb1eef1a4b072fc6cd68ea19788195a37445a05189e580b3ef9443dc59",
+      "sha256_backup": "40e3a4fb1eef1a4b072fc6cd68ea19788195a37445a05189e580b3ef9443dc59",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_44/test_predictions.parquet",
+      "size_bytes": 681824,
+      "sha256_original": "2529dca561c6f2c80e13750cc60a7188eb626a9993ece50657bdd9ee09360a90",
+      "sha256_backup": "2529dca561c6f2c80e13750cc60a7188eb626a9993ece50657bdd9ee09360a90",
+      "verified_match": true
+    },
+    {
+      "relative_path": "D_rna_mut_cnv_drug/seed_44/val_residuals.npz",
+      "size_bytes": 342346,
+      "sha256_original": "3ac36edce89a9ec8250aca372fe80b935e83f39919c97d1a4c989d969757182d",
+      "sha256_backup": "3ac36edce89a9ec8250aca372fe80b935e83f39919c97d1a4c989d969757182d",
+      "verified_match": true
+    },
+    {
+      "relative_path": "features/cnv_cols.json",
+      "size_bytes": 3191,
+      "sha256_original": "c368117f51318b92aced2c763cd875b64c191c85a6d9fbd9412772cc0ae32284",
+      "sha256_backup": "c368117f51318b92aced2c763cd875b64c191c85a6d9fbd9412772cc0ae32284",
+      "verified_match": true
+    },
+    {
+      "relative_path": "features/gene_cols.json",
+      "size_bytes": 9599,
+      "sha256_original": "1401b379307af4eae5fe3bf4f857f76243560f10a071b077abdff09012c2e1fc",
+      "sha256_backup": "1401b379307af4eae5fe3bf4f857f76243560f10a071b077abdff09012c2e1fc",
+      "verified_match": true
+    },
+    {
+      "relative_path": "features/mut_cols.json",
+      "size_bytes": 6036,
+      "sha256_original": "7d550fac5f6acc4ef91af80c80df6ce99215fae5ba30f320e7d8a6e3434292fd",
+      "sha256_backup": "7d550fac5f6acc4ef91af80c80df6ce99215fae5ba30f320e7d8a6e3434292fd",
+      "verified_match": true
+    },
+    {
+      "relative_path": "features/pathway_mask.pt",
+      "size_bytes": 78412,
+      "sha256_original": "a5b050924e73b94ba6f84d5af3c751f25233d8bae68c0a6fcd273ae723a944bd",
+      "sha256_backup": "a5b050924e73b94ba6f84d5af3c751f25233d8bae68c0a6fcd273ae723a944bd",
+      "verified_match": true
+    },
+    {
+      "relative_path": "features/scaler_params.npz",
+      "size_bytes": 9568,
+      "sha256_original": "fc1e739e61c46d8b555705eae8d6552189f76f67bd27dc47d46cd2e5ef8e071a",
+      "sha256_backup": "fc1e739e61c46d8b555705eae8d6552189f76f67bd27dc47d46cd2e5ef8e071a",
+      "verified_match": true
+    }
+  ]
+}
