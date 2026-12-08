@@ -1,0 +1,32 @@
+data:
+  gdsc2_parquet: "data/processed/gdsc2_response.parquet"
+  rnaseq_raw_csv: "data/raw/rnaseq_merged_rsem_tpm_20260323.csv"
+  rnaseq_cache: "data/processed/rnaseq_kegg_tpm.parquet"
+  mutations_csv: "data/raw/mutations_summary_20260724.csv"
+  cnv_csv: "data/raw/cnv_summary_20260804.csv"
+  kegg_cache: "data/processed/kegg_pathways.json"
+  drug_metadata: "models/drug_metadata.json"
+
+split:
+  ratios:
+    train: 0.60
+    val: 0.125
+    cal: 0.125
+    test: 0.15
+  random_state: 42
+
+features:
+  num_genes: 800
+  top_mut_genes: 150
+  top_cnv_genes: 200
+  morgan_bits: 512
+  morgan_radius: 2
+
+calibration:
+  alpha: 0.10
+  n_subsamples: 200
+  min_cal_cells: 10
+  min_cal_per_drug_mondrian: 20
+  drug_scale_shrinkage_k: 10.0
+
+output_root: "experiments/v3/runs"
