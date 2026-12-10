@@ -42,7 +42,9 @@ export const DrugExplorerPage: React.FC<DrugExplorerPageProps> = ({
         <div className="text-xs font-medium uppercase tracking-[0.14em] text-[#D4AF37]">
           Chemical Catalogue
         </div>
-        <h1 className="text-3xl font-semibold text-[#F4F1EA]">GDSC2 Drug Explorer</h1>
+        <h1 className="font-display text-3xl font-medium tracking-[-0.015em] text-[#F4F1EA] sm:text-4xl">
+          GDSC2 Drug Explorer
+        </h1>
         <p className="max-w-2xl text-sm text-[#A3A8B3]">
           Search the 234 GDSC2 compounds by name, biological target, or signaling pathway.
         </p>
@@ -112,7 +114,7 @@ export const DrugExplorerPage: React.FC<DrugExplorerPageProps> = ({
                     <div className="text-xs font-medium uppercase tracking-wider text-[#D4AF37]">
                       Compound Profile
                     </div>
-                    <h2 className="mt-1 text-2xl font-semibold text-[#F4F1EA]">
+                    <h2 className="font-display mt-1 text-2xl font-medium tracking-[-0.01em] text-[#F4F1EA] sm:text-[28px]">
                       {activeDrug.name}
                     </h2>
                   </div>

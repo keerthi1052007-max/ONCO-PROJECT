@@ -147,7 +147,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, apiOnlin
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Dna className="h-5 w-5 text-[#CFA758]" />
-            <h1 id="about-dialog-title" className="text-lg font-medium text-[#F4F1EA]">
+            <h1 id="about-dialog-title" className="font-display text-xl font-medium text-[#F4F1EA]">
               About OncoPredict
             </h1>
           </div>

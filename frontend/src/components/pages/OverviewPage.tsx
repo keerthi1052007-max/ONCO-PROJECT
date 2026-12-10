@@ -89,12 +89,12 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
               </RevealSection>
 
               <RevealSection delayMs={110}>
-                <h1 className="text-4xl leading-[1.15] font-normal tracking-[-0.015em] text-[#F4F1EA] sm:text-[50px]">
+                <h1 className="font-display text-4xl leading-[1.08] font-normal tracking-[-0.02em] text-[#F4F1EA] sm:text-[54px]">
                   Modeling Anti-Cancer
                   <br />
                   Drug Response
                   <br />
-                  <span className="font-medium text-[#CFA758]">with Multi-Omics AI</span>
+                  <span className="font-medium italic text-[#CFA758]">with Multi-Omics AI</span>
                 </h1>
               </RevealSection>
 
@@ -214,7 +214,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
       <RevealSection delayMs={60}>
         <section aria-label="How it works" className="mx-auto max-w-[1380px] pt-2 pb-6">
           <div className="mb-8 flex items-center justify-between">
-            <h2 className="text-base font-medium tracking-wide text-[#A39E95] uppercase">
+            <h2 className="text-xs font-medium tracking-[0.16em] text-[#A39E95] uppercase">
               How It Works
             </h2>
             <button

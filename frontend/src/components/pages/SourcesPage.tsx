@@ -62,7 +62,7 @@ export const SourcesPage: React.FC = () => {
         <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#CFA758]">
           TRANSPARENCY · PROVENANCE · PLAIN-LANGUAGE GUIDE
         </p>
-        <h1 className="text-3xl font-semibold tracking-tight text-[#F4F1EA] sm:text-4xl">
+        <h1 className="font-display text-3xl font-medium tracking-[-0.015em] text-[#F4F1EA] sm:text-4xl">
           Sources, Datasets &amp; Understanding the Results
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-[#A39E95] sm:text-base">
@@ -77,7 +77,7 @@ export const SourcesPage: React.FC = () => {
       <section className="space-y-4">
         <div className="flex items-center gap-2">
           <Database className="h-4 w-4 text-[#CFA758]" />
-          <h2 className="text-xl font-semibold text-[#F4F1EA]">OncoPredict V2 by the Numbers</h2>
+          <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-[#F4F1EA] sm:text-2xl">OncoPredict V2 by the Numbers</h2>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -246,7 +246,7 @@ export const SourcesPage: React.FC = () => {
       <section className="space-y-4">
         <div className="flex items-center gap-2">
           <FlaskConical className="h-4 w-4 text-[#CFA758]" />
-          <h2 className="text-xl font-semibold text-[#F4F1EA]">Where Our Data Comes From</h2>
+          <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-[#F4F1EA] sm:text-2xl">Where Our Data Comes From</h2>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
@@ -366,7 +366,7 @@ export const SourcesPage: React.FC = () => {
       <section className="space-y-5">
         <div className="flex items-center gap-2">
           <Layers className="h-4 w-4 text-[#CFA758]" />
-          <h2 className="text-xl font-semibold text-[#F4F1EA]">How OncoPredict Works</h2>
+          <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-[#F4F1EA] sm:text-2xl">How OncoPredict Works</h2>
         </div>
 
         {/* Simple V2 Flow Diagram */}
@@ -426,7 +426,7 @@ export const SourcesPage: React.FC = () => {
       <section className="space-y-5">
         <div className="flex items-center gap-2">
           <HelpCircle className="h-4 w-4 text-[#CFA758]" />
-          <h2 className="text-xl font-semibold text-[#F4F1EA]">Understanding Your Prediction</h2>
+          <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-[#F4F1EA] sm:text-2xl">Understanding Your Prediction</h2>
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
@@ -524,7 +524,7 @@ export const SourcesPage: React.FC = () => {
       <section className="rounded-xl border border-amber-500/30 bg-amber-950/15 p-6 space-y-3">
         <div className="flex items-center gap-2 text-[#E5C97B]">
           <ShieldAlert className="h-5 w-5" />
-          <h2 className="text-lg font-semibold">Research Limitations &amp; Responsible Use</h2>
+          <h2 className="font-display text-lg font-medium tracking-[-0.01em] sm:text-xl">Research Limitations &amp; Responsible Use</h2>
         </div>
         <ul className="grid gap-2 text-xs leading-relaxed text-[#D8D3C8] sm:grid-cols-2 sm:text-sm">
           <li>• GDSC2 contains laboratory cell-line experiments, not patient treatment outcomes.</li>
@@ -548,7 +548,7 @@ export const SourcesPage: React.FC = () => {
       <section className="space-y-4">
         <div className="flex items-center gap-2">
           <BookOpen className="h-4 w-4 text-[#CFA758]" />
-          <h2 className="text-xl font-semibold text-[#F4F1EA]">References &amp; Verified Sources</h2>
+          <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-[#F4F1EA] sm:text-2xl">References &amp; Verified Sources</h2>
         </div>
         <p className="text-xs text-[#A39E95]">
           Only resources directly evidenced in the repository are listed below. Where an exact

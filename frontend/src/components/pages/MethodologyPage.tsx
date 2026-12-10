@@ -43,7 +43,7 @@ export const MethodologyPage: React.FC = () => {
         <div className="text-xs font-medium uppercase tracking-[0.14em] text-[#D4AF37]">
           How It Works
         </div>
-        <h1 className="text-3xl font-semibold text-[#F4F1EA]">
+        <h1 className="font-display text-3xl font-medium tracking-[-0.015em] text-[#F4F1EA] sm:text-4xl">
           Simple Guide to Our Data &amp; AI Model
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-[#A3A8B3]">
@@ -60,7 +60,7 @@ export const MethodologyPage: React.FC = () => {
             <Database className="h-4 w-4" />
             <span>What We Predict</span>
           </div>
-          <h2 className="mt-2 text-xl font-semibold text-[#F4F1EA]">
+          <h2 className="font-display mt-2 text-xl font-medium tracking-[-0.01em] text-[#F4F1EA] sm:text-2xl">
             Lab Drug Sensitivity (LN_IC50)
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[#A3A8B3]">
@@ -78,7 +78,7 @@ export const MethodologyPage: React.FC = () => {
             <ShieldCheck className="h-4 w-4" />
             <span>Fair Testing (No Cheating)</span>
           </div>
-          <h2 className="mt-2 text-xl font-semibold text-[#F4F1EA]">
+          <h2 className="font-display mt-2 text-xl font-medium tracking-[-0.01em] text-[#F4F1EA] sm:text-2xl">
             Tested on Unseen Cancer Cell Lines
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[#A3A8B3]">
@@ -99,7 +99,7 @@ export const MethodologyPage: React.FC = () => {
                 <Layers className="h-4 w-4" />
                 <span>Interactive Architecture Explorer</span>
               </div>
-              <h2 className="mt-2 text-2xl font-semibold text-[#F4F1EA]">
+              <h2 className="font-display mt-2 text-2xl font-medium tracking-[-0.01em] text-[#F4F1EA]">
                 How the Biologically-Informed Neural Network Connects Inputs
               </h2>
             </div>
@@ -219,7 +219,7 @@ export const MethodologyPage: React.FC = () => {
 
       {/* Four Clues */}
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold text-[#F4F1EA]">
+        <h2 className="font-display text-2xl font-medium tracking-[-0.01em] text-[#F4F1EA]">
           Four Clues the Model Reads (1,818 Inputs)
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

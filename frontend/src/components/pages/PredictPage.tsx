@@ -128,7 +128,9 @@ export const PredictPage: React.FC<PredictPageProps> = ({
         <div className="text-xs font-medium uppercase tracking-[0.14em] text-[#D4AF37]">
           Preclinical Inference
         </div>
-        <h1 className="text-3xl font-semibold text-[#F4F1EA]">Drug Response Prediction</h1>
+        <h1 className="font-display text-3xl font-medium tracking-[-0.015em] text-[#F4F1EA] sm:text-4xl">
+          Drug Response Prediction
+        </h1>
         <p className="max-w-2xl text-sm text-[#A3A8B3]">
           Select a cancer cell line and GDSC2 compound to compute a preclinical{' '}
           <code className="font-mono text-[#E5C97B]">LN_IC50</code> estimate. Lower values indicate
@@ -258,7 +260,7 @@ export const PredictPage: React.FC<PredictPageProps> = ({
                   <div className="text-xs font-medium uppercase tracking-wider text-[#A3A8B3]">
                     Preclinical Research Estimate
                   </div>
-                  <h2 className="mt-1 text-2xl font-semibold text-[#F4F1EA]">
+                  <h2 className="font-display mt-1 text-2xl font-medium tracking-[-0.01em] text-[#F4F1EA] sm:text-[28px]">
                     {result.cell_line} <span className="text-[#6E7480]">×</span> {result.drug}
                   </h2>
                   <div className="mt-1 flex flex-wrap gap-3 text-xs text-[#6E7480]">

@@ -65,7 +65,7 @@ export const PerformancePage: React.FC = () => {
         <div className="text-xs font-medium uppercase tracking-[0.16em] text-[#D4AF37]">
           Audited Evaluation Results
         </div>
-        <h1 className="text-3xl font-semibold text-[#F4F1EA]">
+        <h1 className="font-display text-3xl font-medium tracking-[-0.015em] text-[#F4F1EA] sm:text-4xl">
           V1 &amp; V2 Model Performance
         </h1>
         <p className="max-w-3xl text-sm text-[#A3A8B3]">
@@ -90,7 +90,7 @@ export const PerformancePage: React.FC = () => {
       <section className="rounded-2xl border border-[#242830] bg-[#121418] p-6">
         <div className="flex flex-col justify-between gap-4 border-b border-[#242830] pb-5 lg:flex-row lg:items-center">
           <div>
-            <h2 className="text-xl font-semibold text-[#F4F1EA]">{meta.label}</h2>
+            <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-[#F4F1EA] sm:text-2xl">{meta.label}</h2>
             <p className="mt-1 text-xs text-[#6E7480]">{meta.note}</p>
           </div>
 
@@ -176,7 +176,7 @@ export const PerformancePage: React.FC = () => {
       {/* V1 vs V2 Summary Table */}
       <RevealSection delayMs={100}>
       <section className="rounded-2xl border border-[#242830] bg-[#121418] p-6">
-        <h2 className="text-xl font-semibold text-[#F4F1EA]">
+        <h2 className="font-display text-xl font-medium tracking-[-0.01em] text-[#F4F1EA] sm:text-2xl">
           V1 Historical Reference vs. V2 Full Multi-Omics (D)
         </h2>
         <p className="mt-1 text-xs text-[#A3A8B3]">
