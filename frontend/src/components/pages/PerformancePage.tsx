@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Info } from 'lucide-react';
 import { V1_BASELINE_METRICS, V2_BENCHMARK_METRICS } from '../../data/benchmarks';
 import { DataMethodNote } from '../DataMethodNote';
+import { RevealSection } from '../MotionPrimitives';
 
 type MetricKey = 'r2Mean' | 'maeMean' | 'rmseMean' | 'pearsonMean' | 'perDrugPearsonMean';
 
@@ -98,8 +99,9 @@ export const PerformancePage: React.FC = () => {
               <button
                 key={k}
                 type="button"
+                aria-pressed={metric === k}
                 onClick={() => setMetric(k)}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA758]/70 ${
                   metric === k
                     ? 'bg-[#D4AF37] text-[#0A0B0D]'
                     : 'border border-[#242830] bg-[#171A20] text-[#A3A8B3] hover:text-[#F4F1EA]'
@@ -147,7 +149,7 @@ export const PerformancePage: React.FC = () => {
                         </div>
                         <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#0A0B0D]">
                           <div
-                            className="h-full rounded-full transition-all duration-300"
+                            className="h-full rounded-full transition-all duration-500 ease-out"
                             style={{
                               width: `${pct}%`,
                               backgroundColor: modelColors[row.model],
@@ -172,6 +174,7 @@ export const PerformancePage: React.FC = () => {
       </section>
 
       {/* V1 vs V2 Summary Table */}
+      <RevealSection delayMs={100}>
       <section className="rounded-2xl border border-[#242830] bg-[#121418] p-6">
         <h2 className="text-xl font-semibold text-[#F4F1EA]">
           V1 Historical Reference vs. V2 Full Multi-Omics (D)
@@ -186,12 +189,12 @@ export const PerformancePage: React.FC = () => {
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-[#242830] text-[11px] uppercase tracking-[0.12em] text-[#6E7480]">
-                <th className="py-3 pr-4">Model / Version</th>
-                <th className="py-3 px-3 text-right">MAE ↓</th>
-                <th className="py-3 px-3 text-right">RMSE ↓</th>
-                <th className="py-3 px-3 text-right">R² ↑</th>
-                <th className="py-3 px-3 text-right">Global r ↑</th>
-                <th className="py-3 pl-3 text-right">Per-Drug r ↑</th>
+                <th scope="col" className="py-3 pr-4">Model / Version</th>
+                <th scope="col" className="py-3 px-3 text-right">MAE ↓</th>
+                <th scope="col" className="py-3 px-3 text-right">RMSE ↓</th>
+                <th scope="col" className="py-3 px-3 text-right">R² ↑</th>
+                <th scope="col" className="py-3 px-3 text-right">Global r ↑</th>
+                <th scope="col" className="py-3 pl-3 text-right">Per-Drug r ↑</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#242830]/60">
@@ -228,6 +231,7 @@ export const PerformancePage: React.FC = () => {
           </table>
         </div>
       </section>
+      </RevealSection>
     </div>
   );
 };

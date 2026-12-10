@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Atom, ChevronDown, ChevronUp, Maximize2, Search, X } from 'lucide-react';
 import type { DrugInfo } from '../../types/oncopredict';
 import { DataMethodNote } from '../DataMethodNote';
+import { ModalDialog } from '../ModalDialog';
 
 interface DrugExplorerPageProps {
   apiBase: string;
@@ -79,10 +80,10 @@ export const DrugExplorerPage: React.FC<DrugExplorerPageProps> = ({
                     setSelected(drug);
                     setSvgFailed(false);
                   }}
-                  className={`w-full rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/60 ${
+                  className={`w-full rounded-xl border p-4 text-left transition-all duration-200 hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA758]/70 ${
                     isActive
-                      ? 'border-[#D4AF37]/60 bg-[#171A20]'
-                      : 'border-[#242830] bg-[#121418] hover:border-[#343A46]'
+                      ? 'border-[#CFA758]/60 bg-[#171A20] shadow-sm'
+                      : 'border-[#242830] bg-[#121418] hover:border-[#CFA758]/35'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -105,7 +106,7 @@ export const DrugExplorerPage: React.FC<DrugExplorerPageProps> = ({
           {/* Selected Compound Detail */}
           <div className="rounded-2xl border border-[#242830] bg-[#121418] p-6 lg:col-span-7">
             {activeDrug ? (
-              <div className="space-y-5">
+              <div key={activeDrug.name} className="onco-result-reveal space-y-5">
                 <div className="flex items-start justify-between border-b border-[#242830] pb-4">
                   <div>
                     <div className="text-xs font-medium uppercase tracking-wider text-[#D4AF37]">
@@ -223,24 +224,22 @@ export const DrugExplorerPage: React.FC<DrugExplorerPageProps> = ({
         </div>
       )}
 
-      {expandedSvg && activeDrug && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
-          onClick={() => setExpandedSvg(false)}
-        >
-          <div
-            className="w-full max-w-lg rounded-2xl border border-[#242830] bg-[#121418] p-6"
-            onClick={(e) => e.stopPropagation()}
-          >
+      <ModalDialog
+        open={Boolean(expandedSvg && activeDrug)}
+        onClose={() => setExpandedSvg(false)}
+        labelledBy="explorer-mol-dialog-title"
+      >
+        {activeDrug && (
+          <>
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-[#F4F1EA]">{activeDrug.name}</h3>
+              <h1 id="explorer-mol-dialog-title" className="text-lg font-semibold text-[#F4F1EA]">
+                {activeDrug.name}
+              </h1>
               <button
                 type="button"
                 aria-label="Close structure preview"
                 onClick={() => setExpandedSvg(false)}
-                className="rounded-md p-1.5 text-[#A3A8B3] hover:bg-[#171A20] hover:text-[#F4F1EA]"
+                className="rounded-md p-1.5 text-[#A3A8B3] hover:bg-[#171A20] hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA758]/70"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -252,9 +251,9 @@ export const DrugExplorerPage: React.FC<DrugExplorerPageProps> = ({
                 className="max-h-72 object-contain"
               />
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </ModalDialog>
     </div>
   );
 };

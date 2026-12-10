@@ -11,6 +11,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { DataMethodNote } from '../DataMethodNote';
+import { AnimatedNumber, RevealSection } from '../MotionPrimitives';
 import {
   FEATURE_BREAKDOWN,
   PROVENANCE_SOURCES,
@@ -80,36 +81,36 @@ export const SourcesPage: React.FC = () => {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-[#242830] bg-[#121418] p-5">
+          <div className="rounded-xl border border-[#242830] bg-[#121418] p-5 transition-colors hover:border-[#CFA758]/40">
             <div className="font-mono text-2xl font-semibold text-[#F4F1EA]">
-              {V2_HEADLINE_COUNTS.matchedCellLines.toLocaleString()}
+              <AnimatedNumber value={V2_HEADLINE_COUNTS.matchedCellLines} useGrouping />
             </div>
             <div className="mt-1 text-xs font-medium text-[#E5C97B]">Matched Cancer Cell Lines</div>
             <p className="mt-1.5 text-xs text-[#A39E95]">
               660 train · 142 validation · 142 held-out test cell lines
             </p>
           </div>
-          <div className="rounded-xl border border-[#242830] bg-[#121418] p-5">
+          <div className="rounded-xl border border-[#242830] bg-[#121418] p-5 transition-colors hover:border-[#CFA758]/40">
             <div className="font-mono text-2xl font-semibold text-[#F4F1EA]">
-              {V2_HEADLINE_COUNTS.supportedDrugs}
+              <AnimatedNumber value={V2_HEADLINE_COUNTS.supportedDrugs} />
             </div>
             <div className="mt-1 text-xs font-medium text-[#E5C97B]">Supported GDSC2 Compounds</div>
             <p className="mt-1.5 text-xs text-[#A39E95]">
               Out of 286 GDSC2 drugs, 234 have verified SMILES structures
             </p>
           </div>
-          <div className="rounded-xl border border-[#242830] bg-[#121418] p-5">
+          <div className="rounded-xl border border-[#242830] bg-[#121418] p-5 transition-colors hover:border-[#CFA758]/40">
             <div className="font-mono text-2xl font-semibold text-[#F4F1EA]">
-              {V2_HEADLINE_COUNTS.totalInputFeatures.toLocaleString()}
+              <AnimatedNumber value={V2_HEADLINE_COUNTS.totalInputFeatures} useGrouping />
             </div>
             <div className="mt-1 text-xs font-medium text-[#E5C97B]">Total Model Input Features</div>
             <p className="mt-1.5 text-xs text-[#A39E95]">
               Combined RNA, mutation, CNV, and drug fingerprint features
             </p>
           </div>
-          <div className="rounded-xl border border-[#242830] bg-[#121418] p-5">
+          <div className="rounded-xl border border-[#242830] bg-[#121418] p-5 transition-colors hover:border-[#CFA758]/40">
             <div className="font-mono text-2xl font-semibold text-[#F4F1EA]">
-              {V2_HEADLINE_COUNTS.keggPathways}
+              <AnimatedNumber value={V2_HEADLINE_COUNTS.keggPathways} />
             </div>
             <div className="mt-1 text-xs font-medium text-[#E5C97B]">KEGG Pathway Representations</div>
             <p className="mt-1.5 text-xs text-[#A39E95]">
@@ -133,9 +134,9 @@ export const SourcesPage: React.FC = () => {
             <table className="w-full text-left text-sm">
               <thead className="border-b border-[#242830] bg-[#0E0F12] text-xs uppercase tracking-wider text-[#7E7A72]">
                 <tr>
-                  <th className="px-5 py-3 font-medium">Input</th>
-                  <th className="px-5 py-3 text-right font-medium">Feature count</th>
-                  <th className="px-5 py-3 font-medium">Simple explanation</th>
+                  <th scope="col" className="px-5 py-3 font-medium">Input</th>
+                  <th scope="col" className="px-5 py-3 text-right font-medium">Feature count</th>
+                  <th scope="col" className="px-5 py-3 font-medium">Simple explanation</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#242830] text-xs sm:text-sm">
@@ -241,6 +242,7 @@ export const SourcesPage: React.FC = () => {
       </section>
 
       {/* Where Our Data Comes From */}
+      <RevealSection delayMs={60}>
       <section className="space-y-4">
         <div className="flex items-center gap-2">
           <FlaskConical className="h-4 w-4 text-[#CFA758]" />
@@ -358,6 +360,7 @@ export const SourcesPage: React.FC = () => {
           </div>
         </div>
       </section>
+      </RevealSection>
 
       {/* How OncoPredict Works */}
       <section className="space-y-5">
@@ -491,9 +494,9 @@ export const SourcesPage: React.FC = () => {
             <table className="w-full text-left text-sm">
               <thead className="border-b border-[#242830] bg-[#0E0F12] text-xs uppercase tracking-wider text-[#7E7A72]">
                 <tr>
-                  <th className="px-5 py-3 font-medium">Metric</th>
-                  <th className="px-5 py-3 text-right font-medium">V2 D-BINN</th>
-                  <th className="px-5 py-3 font-medium">Simple explanation</th>
+                  <th scope="col" className="px-5 py-3 font-medium">Metric</th>
+                  <th scope="col" className="px-5 py-3 text-right font-medium">V2 D-BINN</th>
+                  <th scope="col" className="px-5 py-3 font-medium">Simple explanation</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#242830] text-xs sm:text-sm">

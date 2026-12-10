@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { DisclaimerFooter } from './components/DisclaimerFooter';
+import { PageTransition } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
 import { DrugExplorerPage } from './components/pages/DrugExplorerPage';
 import { MethodologyPage } from './components/pages/MethodologyPage';
@@ -63,21 +64,23 @@ export function App() {
       )}
 
       <main className="mx-auto w-full max-w-[1380px] flex-1 px-6 py-10 lg:px-10">
-        {activePage === 'overview' && <OverviewPage onNavigate={setActivePage} />}
-        {activePage === 'predict' && (
-          <PredictPage
-            apiBase={API_BASE}
-            cellLines={cellLines}
-            drugs={drugs}
-            apiOnline={apiOnline}
-          />
-        )}
-        {activePage === 'explorer' && (
-          <DrugExplorerPage apiBase={API_BASE} drugs={drugs} apiOnline={apiOnline} />
-        )}
-        {activePage === 'methodology' && <MethodologyPage />}
-        {activePage === 'performance' && <PerformancePage />}
-        {activePage === 'sources' && <SourcesPage />}
+        <PageTransition pageKey={activePage}>
+          {activePage === 'overview' && <OverviewPage onNavigate={setActivePage} />}
+          {activePage === 'predict' && (
+            <PredictPage
+              apiBase={API_BASE}
+              cellLines={cellLines}
+              drugs={drugs}
+              apiOnline={apiOnline}
+            />
+          )}
+          {activePage === 'explorer' && (
+            <DrugExplorerPage apiBase={API_BASE} drugs={drugs} apiOnline={apiOnline} />
+          )}
+          {activePage === 'methodology' && <MethodologyPage />}
+          {activePage === 'performance' && <PerformancePage />}
+          {activePage === 'sources' && <SourcesPage />}
+        </PageTransition>
       </main>
 
       <DisclaimerFooter />

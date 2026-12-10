@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Dna, Info, Menu, X } from 'lucide-react';
 import type { PageId } from '../types/oncopredict';
+import { ModalDialog } from './ModalDialog';
 
 interface NavbarProps {
   activePage: PageId;
@@ -17,7 +18,7 @@ const NAV_ITEMS: { id: PageId; label: string }[] = [
   { id: 'sources', label: 'Sources & Data' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
+export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, apiOnline }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
 
@@ -54,6 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
                 <button
                   key={item.id}
                   type="button"
+                  aria-current={active ? 'page' : undefined}
                   onClick={() => handleNav(item.id)}
                   className={`relative py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:text-[#E5C97B] ${
                     active ? 'text-[#F4F1EA]' : 'text-[#A39E95] hover:text-[#F4F1EA]'
@@ -70,9 +72,19 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
             <button
               type="button"
               onClick={() => setAboutOpen(true)}
-              className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-[#A39E95] transition-colors hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:text-[#E5C97B]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#CFA758]/25 bg-[#14120E]/80 px-3 py-1.5 text-xs font-medium text-[#A39E95] transition-all hover:border-[#CFA758]/55 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA758]/70"
             >
-              <Info className="h-4 w-4" />
+              <span
+                aria-hidden="true"
+                className={`h-1.5 w-1.5 rounded-full ${
+                  apiOnline === true
+                    ? 'bg-emerald-400'
+                    : apiOnline === false
+                      ? 'bg-amber-500'
+                      : 'bg-[#6E7480]'
+                }`}
+              />
+              <Info className="h-3.5 w-3.5 text-[#CFA758]" />
               <span>About</span>
             </button>
           </nav>
@@ -98,6 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
                   <button
                     key={item.id}
                     type="button"
+                    aria-current={active ? 'page' : undefined}
                     onClick={() => handleNav(item.id)}
                     className={`rounded-md px-3 py-2.5 text-left text-sm font-medium ${
                       active
@@ -125,51 +138,46 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
       </header>
 
       {/* About Modal */}
-      {aboutOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
-          onClick={() => setAboutOpen(false)}
-        >
-          <div
-            className="w-full max-w-md rounded-2xl border border-[#242830] bg-[#121418] p-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-3 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Dna className="h-5 w-5 text-[#CFA758]" />
-                <h2 className="text-lg font-medium text-[#F4F1EA]">About OncoPredict</h2>
-              </div>
-              <button
-                type="button"
-                aria-label="Close about dialog"
-                onClick={() => setAboutOpen(false)}
-                className="rounded-md p-1 text-[#A3A8B3] hover:bg-[#171A20] hover:text-[#F4F1EA]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="space-y-2.5 text-xs leading-relaxed text-[#A3A8B3]">
-              <p>
-                OncoPredict is a preclinical research platform predicting{' '}
-                <code className="font-mono text-[#E5C97B]">LN_IC50</code> drug sensitivity in cancer
-                cell lines using GDSC2 pharmacological screens and Cell Model Passports multi-omics
-                data.
-              </p>
-              <p>
-                The V2 engine uses a 3-seed Cross-Attention Biologically-Informed Neural Network (
-                <code className="font-mono">D_rna_mut_cnv_drug</code>) constrained by 24 KEGG
-                signaling pathways.
-              </p>
-              <p className="rounded-lg border border-[#242830] bg-[#171A20] p-3 text-[#E5C97B]">
-                Preclinical &amp; educational research only — not validated for clinical decision
-                making.
-              </p>
-            </div>
+      <ModalDialog
+        open={aboutOpen}
+        onClose={() => setAboutOpen(false)}
+        labelledBy="about-dialog-title"
+        maxWidthClass="max-w-md"
+      >
+        <div className="mb-3 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Dna className="h-5 w-5 text-[#CFA758]" />
+            <h1 id="about-dialog-title" className="text-lg font-medium text-[#F4F1EA]">
+              About OncoPredict
+            </h1>
           </div>
+          <button
+            type="button"
+            aria-label="Close about dialog"
+            onClick={() => setAboutOpen(false)}
+            className="rounded-md p-1 text-[#A3A8B3] hover:bg-[#171A20] hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA758]/70"
+          >
+            <X className="h-4 w-4" />
+          </button>
         </div>
-      )}
+        <div className="space-y-2.5 text-xs leading-relaxed text-[#A3A8B3]">
+          <p>
+            OncoPredict is a preclinical research platform predicting{' '}
+            <code className="font-mono text-[#E5C97B]">LN_IC50</code> drug sensitivity in cancer
+            cell lines using GDSC2 pharmacological screens and Cell Model Passports multi-omics
+            data.
+          </p>
+          <p>
+            The V2 engine uses a 3-seed Cross-Attention Biologically-Informed Neural Network (
+            <code className="font-mono">D_rna_mut_cnv_drug</code>) constrained by 24 KEGG
+            signaling pathways.
+          </p>
+          <p className="rounded-lg border border-[#242830] bg-[#171A20] p-3 text-[#E5C97B]">
+            Preclinical &amp; educational research only — not validated for clinical decision
+            making.
+          </p>
+        </div>
+      </ModalDialog>
     </>
   );
 };

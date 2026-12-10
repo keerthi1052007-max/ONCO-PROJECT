@@ -1,8 +1,42 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Database, GitBranch, Layers, ShieldCheck } from 'lucide-react';
 import { DataMethodNote } from '../DataMethodNote';
+import { RevealSection } from '../MotionPrimitives';
+
+const PIPELINE_STAGES = [
+  {
+    id: 'rna',
+    label: '1. KEGG PathwayLayer',
+    dims: '800 RNA → 24 Pathways (1,595 edges)',
+    detail:
+      'Maps 800 high-variance KEGG genes strictly to their 24 biological pathways via a masked weight matrix with zero cross-pathway leakage.',
+  },
+  {
+    id: 'drug',
+    label: '2. Drug Encoder',
+    dims: '512-bit Morgan FP (radius 2)',
+    detail:
+      'Encodes the canonical SMILES chemical fingerprint of any of the 234 supported GDSC2 compounds into a dense 256-d query vector.',
+  },
+  {
+    id: 'attention',
+    label: '3. Cross-Attention + Omics',
+    dims: '4-Head Attention + 506 Omics',
+    detail:
+      'Drug embeddings query the 24 pathway tokens via 4-head cross-attention, then fuse with 305 mutation and 201 CNV features.',
+  },
+  {
+    id: 'output',
+    label: '4. 3-Seed Ensemble Head',
+    dims: 'Seeds 42, 43, 44 → LN_IC50',
+    detail:
+      'Three independently initialized BINN checkpoints run in eval mode and average their predictions into the final LN_IC50 estimate.',
+  },
+] as const;
 
 export const MethodologyPage: React.FC = () => {
+  const [activeStage, setActiveStage] = useState<string>('rna');
+  const stageInfo = PIPELINE_STAGES.find((s) => s.id === activeStage) || PIPELINE_STAGES[0];
   return (
     <div className="space-y-12">
       <div className="space-y-2">
@@ -57,14 +91,45 @@ export const MethodologyPage: React.FC = () => {
       </section>
 
       {/* Clean Model Architecture Flow Diagram */}
-      <section className="rounded-2xl border border-[#242830] bg-[#121418] p-6 sm:p-8">
-        <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#D4AF37]">
-          <Layers className="h-4 w-4" />
-          <span>Model Architecture Flow</span>
-        </div>
-        <h2 className="mt-2 text-2xl font-semibold text-[#F4F1EA]">
-          How the Biologically-Informed Neural Network Connects Inputs
-        </h2>
+      <RevealSection delayMs={80}>
+        <section className="rounded-2xl border border-[#242830] bg-[#121418] p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#D4AF37]">
+                <Layers className="h-4 w-4" />
+                <span>Interactive Architecture Explorer</span>
+              </div>
+              <h2 className="mt-2 text-2xl font-semibold text-[#F4F1EA]">
+                How the Biologically-Informed Neural Network Connects Inputs
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {PIPELINE_STAGES.map((stage) => (
+                <button
+                  key={stage.id}
+                  type="button"
+                  aria-pressed={activeStage === stage.id}
+                  onClick={() => setActiveStage(stage.id)}
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA758]/70 ${
+                    activeStage === stage.id
+                      ? 'bg-[#CFA758] text-[#0A0B0D]'
+                      : 'border border-[#242830] bg-[#171A20] text-[#A3A8B3] hover:border-[#CFA758]/40 hover:text-[#F4F1EA]'
+                  }`}
+                >
+                  {stage.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            key={stageInfo.id}
+            className="onco-result-reveal mt-4 rounded-xl border border-[#CFA758]/30 bg-[#0E0F12] px-4 py-3 text-xs"
+          >
+            <span className="font-mono font-medium text-[#E5C97B]">{stageInfo.dims}</span>
+            <span className="mx-2 text-[#6E7480]">·</span>
+            <span className="text-[#A3A8B3]">{stageInfo.detail}</span>
+          </div>
 
         <div className="mt-6 grid grid-cols-1 items-center gap-4 lg:grid-cols-11">
           {/* Left Column: 3 Input Branches */}
@@ -150,6 +215,7 @@ export const MethodologyPage: React.FC = () => {
           version="V2 D_rna_mut_cnv_drug"
         />
       </section>
+      </RevealSection>
 
       {/* Four Clues */}
       <section className="space-y-4">

@@ -14,6 +14,8 @@ import {
 import { RESEARCH_PRESETS } from '../../data/benchmarks';
 import type { DrugInfo, PredictionResult } from '../../types/oncopredict';
 import { DataMethodNote } from '../DataMethodNote';
+import { ModalDialog } from '../ModalDialog';
+import { AnimatedNumber } from '../MotionPrimitives';
 import { SearchableSelect } from '../SearchableSelect';
 import type { SelectOption } from '../SearchableSelect';
 
@@ -137,20 +139,27 @@ export const PredictPage: React.FC<PredictPageProps> = ({
       {/* Presets */}
       <div className="flex flex-wrap items-center gap-2">
         <span className="mr-1 text-xs font-medium text-[#6E7480]">Presets:</span>
-        {RESEARCH_PRESETS.map((p) => (
-          <button
-            key={`${p.cell}-${p.drug}`}
-            type="button"
-            onClick={() => {
-              setSelectedCell(p.cell);
-              setSelectedDrug(p.drug);
-              runPrediction(p.cell, p.drug);
-            }}
-            className="rounded-full border border-[#242830] bg-[#121418] px-3 py-1.5 text-xs font-medium text-[#A3A8B3] transition-colors hover:border-[#D4AF37]/50 hover:text-[#F4F1EA] active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/60"
-          >
-            <span className="text-[#E5C97B]">{p.cell}</span> × {p.drug}
-          </button>
-        ))}
+        {RESEARCH_PRESETS.map((p) => {
+          const isActive = selectedCell === p.cell && selectedDrug === p.drug;
+          return (
+            <button
+              key={`${p.cell}-${p.drug}`}
+              type="button"
+              onClick={() => {
+                setSelectedCell(p.cell);
+                setSelectedDrug(p.drug);
+                runPrediction(p.cell, p.drug);
+              }}
+              className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-200 hover:-translate-y-px active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA758]/70 ${
+                isActive
+                  ? 'border-[#CFA758]/60 bg-[#CFA758]/10 text-[#F4F1EA]'
+                  : 'border-[#242830] bg-[#121418] text-[#A3A8B3] hover:border-[#CFA758]/40 hover:text-[#F4F1EA]'
+              }`}
+            >
+              <span className="text-[#E5C97B]">{p.cell}</span> × {p.drug}
+            </button>
+          );
+        })}
       </div>
 
       {/* Selector Panel */}
@@ -237,7 +246,10 @@ export const PredictPage: React.FC<PredictPageProps> = ({
 
       {/* Result Section */}
       {result ? (
-        <div className="space-y-6">
+        <div
+          key={`${result.cell_line}-${result.drug}-${result.predicted_ic50}`}
+          className="onco-result-reveal space-y-6"
+        >
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* A. Primary Prediction Result + Compact Seed Comparison */}
             <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#121418] p-6 lg:col-span-8">
@@ -262,8 +274,8 @@ export const PredictPage: React.FC<PredictPageProps> = ({
                   <div className="text-xs font-medium uppercase tracking-wider text-[#A3A8B3]">
                     Predicted LN_IC50
                   </div>
-                  <div className="mt-1 font-mono text-4xl font-semibold text-[#E5C97B]">
-                    {result.predicted_ic50.toFixed(4)}
+                  <div className="mt-1 font-mono text-4xl font-semibold tracking-tight text-[#E5C97B]">
+                    <AnimatedNumber value={result.predicted_ic50} decimals={4} durationMs={650} />
                   </div>
                   {typeof result.ensemble_std === 'number' && (
                     <div className="mt-1 font-mono text-xs text-[#6E7480]">
@@ -295,7 +307,7 @@ export const PredictPage: React.FC<PredictPageProps> = ({
                           <span className="w-16 shrink-0 font-mono text-[#6E7480]">Seed {seed}</span>
                           <div className="relative h-2 flex-1 rounded-full bg-[#0A0B0D]">
                             <div
-                              className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#0A0B0D] bg-[#D4AF37]"
+                              className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#0A0B0D] bg-[#D4AF37] transition-all duration-500 ease-out"
                               style={{ left: `${pct}%` }}
                             />
                           </div>
@@ -344,12 +356,12 @@ export const PredictPage: React.FC<PredictPageProps> = ({
                 </div>
 
                 {!svgFailed ? (
-                  <div className="flex justify-center rounded-lg bg-[#F4F1EA] p-2.5">
+                  <div className="group flex justify-center overflow-hidden rounded-lg bg-[#F4F1EA] p-2.5">
                     <img
                       src={`${apiBase}/molecule/${encodeURIComponent(result.drug)}`}
                       alt={`2D structure of ${result.drug}`}
                       onError={() => setSvgFailed(true)}
-                      className="h-32 object-contain"
+                      className="h-32 object-contain transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
                 ) : (
@@ -512,7 +524,7 @@ export const PredictPage: React.FC<PredictPageProps> = ({
 
             {displayedPathways.length > 0 ? (
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {displayedPathways.map((pw) => {
+                {displayedPathways.map((pw, idx) => {
                   const pct = Math.max(4, (pw.attention / maxAttn) * 100);
                   return (
                     <div key={pw.name} className="space-y-1">
@@ -524,8 +536,11 @@ export const PredictPage: React.FC<PredictPageProps> = ({
                       </div>
                       <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#0A0B0D]">
                         <div
-                          className="h-full rounded-full bg-[#D4AF37]"
-                          style={{ width: `${pct}%` }}
+                          className="onco-bar-grow h-full rounded-full bg-gradient-to-r from-[#C29B46] to-[#E5C97B]"
+                          style={{
+                            width: `${pct}%`,
+                            animationDelay: `${Math.min(idx * 40, 280)}ms`,
+                          }}
                         />
                       </div>
                     </div>
@@ -557,29 +572,27 @@ export const PredictPage: React.FC<PredictPageProps> = ({
       )}
 
       {/* Expandable 2D Structure Modal */}
-      {moleculeExpanded && result && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
-          onClick={() => setMoleculeExpanded(false)}
-        >
-          <div
-            className="w-full max-w-lg rounded-2xl border border-[#242830] bg-[#121418] p-6"
-            onClick={(e) => e.stopPropagation()}
-          >
+      <ModalDialog
+        open={Boolean(moleculeExpanded && result)}
+        onClose={() => setMoleculeExpanded(false)}
+        labelledBy="predict-mol-dialog-title"
+      >
+        {result && (
+          <>
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <div className="text-xs uppercase tracking-wider text-[#D4AF37]">
                   2D Molecular Structure
                 </div>
-                <h3 className="text-lg font-semibold text-[#F4F1EA]">{result.drug}</h3>
+                <h1 id="predict-mol-dialog-title" className="text-lg font-semibold text-[#F4F1EA]">
+                  {result.drug}
+                </h1>
               </div>
               <button
                 type="button"
                 aria-label="Close structure preview"
                 onClick={() => setMoleculeExpanded(false)}
-                className="rounded-md p-1.5 text-[#A3A8B3] hover:bg-[#171A20] hover:text-[#F4F1EA]"
+                className="rounded-md p-1.5 text-[#A3A8B3] hover:bg-[#171A20] hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA758]/70"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -596,9 +609,9 @@ export const PredictPage: React.FC<PredictPageProps> = ({
                 {result.smiles}
               </div>
             )}
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </ModalDialog>
     </div>
   );
 };
