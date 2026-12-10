@@ -1,0 +1,31 @@
+services:
+  v2-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.v2.backend
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: "8000"
+      ONCOPREDICT_V2_BUNDLE_DIR: "/app/artifacts/v2_inference_bundle"
+      ONCOPREDICT_CORS_ORIGINS: "${ONCOPREDICT_CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  v2-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      args:
+        VITE_API_URL: "${VITE_API_URL:-http://localhost:8000}"
+    ports:
+      - "5173:80"
+    depends_on:
+      v2-backend:
+        condition: service_healthy
+    restart: unless-stopped

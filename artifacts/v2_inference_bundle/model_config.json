@@ -1,0 +1,20 @@
+{
+  "model_id": "v2_D_rna_mut_cnv_drug_binn_ensemble",
+  "modality": "D_rna_mut_cnv_drug",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "gene_dim": 800,
+  "mut_dim": 305,
+  "cnv_dim": 201,
+  "omics_dim": 506,
+  "drug_dim": 512,
+  "total_input_dim": 1818,
+  "num_pathways": 24,
+  "hidden_dim": 256,
+  "num_heads": 4,
+  "dropout": 0.2,
+  "morgan_radius": 2
+}

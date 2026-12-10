@@ -1,0 +1,94 @@
+{
+  "created_at": "2026-12-09T00:30:12.104398",
+  "source_v2_run": "experiments/v2/runs/v2_20261206_215714",
+  "model_config": {
+    "model_id": "v2_D_rna_mut_cnv_drug_binn_ensemble",
+    "modality": "D_rna_mut_cnv_drug",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "gene_dim": 800,
+    "mut_dim": 305,
+    "cnv_dim": 201,
+    "omics_dim": 506,
+    "drug_dim": 512,
+    "total_input_dim": 1818,
+    "num_pathways": 24,
+    "hidden_dim": 256,
+    "num_heads": 4,
+    "dropout": 0.2,
+    "morgan_radius": 2
+  },
+  "file_count": 13,
+  "total_bytes": 10180110,
+  "total_mb": 9.71,
+  "files": [
+    {
+      "relative_path": "cell_features_raw.parquet",
+      "size_bytes": 3761590,
+      "sha256": "484ca3b5d8b1f9b4ffaff3d9cd227e76550281defd03d51b11318788c7ce05bd"
+    },
+    {
+      "relative_path": "cnv_cols.json",
+      "size_bytes": 3191,
+      "sha256": "c368117f51318b92aced2c763cd875b64c191c85a6d9fbd9412772cc0ae32284"
+    },
+    {
+      "relative_path": "drug_metadata.json",
+      "size_bytes": 99576,
+      "sha256": "fa5ba9b590e0c5eff3413c32dd6b68b634fc216dd333914c84259965b40ed378"
+    },
+    {
+      "relative_path": "gene_cols.json",
+      "size_bytes": 9599,
+      "sha256": "1401b379307af4eae5fe3bf4f857f76243560f10a071b077abdff09012c2e1fc"
+    },
+    {
+      "relative_path": "kegg_pathways.json",
+      "size_bytes": 51508,
+      "sha256": "60bcbfbbe494d6e4b24eaa9a3da23ce124c95b95c6891cfce41650b0b4ff95fc"
+    },
+    {
+      "relative_path": "model_config.json",
+      "size_bytes": 373,
+      "sha256": "a3cefef21286d2a95963410b37bf26b562cc10370d83ae9393eeadb4b2f26d88"
+    },
+    {
+      "relative_path": "mut_cols.json",
+      "size_bytes": 6036,
+      "sha256": "7d550fac5f6acc4ef91af80c80df6ce99215fae5ba30f320e7d8a6e3434292fd"
+    },
+    {
+      "relative_path": "pathway_mask.pt",
+      "size_bytes": 78412,
+      "sha256": "a5b050924e73b94ba6f84d5af3c751f25233d8bae68c0a6fcd273ae723a944bd"
+    },
+    {
+      "relative_path": "scaler_params.npz",
+      "size_bytes": 9568,
+      "sha256": "fc1e739e61c46d8b555705eae8d6552189f76f67bd27dc47d46cd2e5ef8e071a"
+    },
+    {
+      "relative_path": "splits.json",
+      "size_bytes": 17064,
+      "sha256": "fe72f7b99b66489f8636913a256e5b746623b5771dd53f64ae449553031b0b80"
+    },
+    {
+      "relative_path": "checkpoints/binn_seed_42.pt",
+      "size_bytes": 2047731,
+      "sha256": "d0de7422e62297285a0d3436ea1aa45da83248aa39ac9d7103c6d7d3c2b16e00"
+    },
+    {
+      "relative_path": "checkpoints/binn_seed_43.pt",
+      "size_bytes": 2047731,
+      "sha256": "a630492932767b2beb63a319fc24a80dbfa310d0ea32ae61b1ce7d7160e6bbbc"
+    },
+    {
+      "relative_path": "checkpoints/binn_seed_44.pt",
+      "size_bytes": 2047731,
+      "sha256": "a430424da161e54e2ae5ab63981c841a9bf8496219cdd85ed714df5f52a284e5"
+    }
+  ]
+}
