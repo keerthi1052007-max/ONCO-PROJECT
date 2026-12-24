@@ -29,4 +29,21 @@ calibration:
   min_cal_per_drug_mondrian: 20
   drug_scale_shrinkage_k: 10.0
 
+replicate_policy: "exclude_ambiguous_9"
+
+model:
+  hidden_dim: 256
+  num_attention_heads: 4
+  dropout: 0.2
+
+training:
+  seeds: [42, 43, 44]
+  epochs: 20
+  batch_size: 512
+  learning_rate: 0.0015
+  weight_decay: 0.0001
+  patience: 5
+  ranking_loss_weight: 0.5
+  ranknet_sigma: 1.0
+
 output_root: "experiments/v3/runs"

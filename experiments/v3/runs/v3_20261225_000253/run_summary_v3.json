@@ -1,0 +1,93 @@
+{
+  "run_dir": "experiments/v3/runs\\v3_20261225_000253",
+  "benchmark": "cold_drug",
+  "device": "cpu",
+  "gpu_name": "cpu",
+  "elapsed_sec": 189.367,
+  "replicate_policy": {
+    "policy": "exclude_ambiguous_9",
+    "excluded_drugs": [
+      "Acetalax",
+      "Dactinomycin",
+      "Docetaxel",
+      "Fulvestrant",
+      "GSK343",
+      "Oxaliplatin",
+      "Selumetinib",
+      "Ulixertinib",
+      "Uprosertib"
+    ],
+    "rows_before": 242036,
+    "rows_after": 227310
+  },
+  "counts": {
+    "train_pairs": 112171,
+    "val_pairs": 25064,
+    "cal_pairs": 19818,
+    "test_pairs": 27632,
+    "gene_dim": 800,
+    "omics_dim": 506,
+    "drug_dim": 512
+  },
+  "ensemble_test_overall": {
+    "MAE": 1.7462,
+    "RMSE": 2.2269,
+    "R2": -0.0155,
+    "Pearson": 0.2889,
+    "Spearman": 0.3091,
+    "mean_per_drug_pearson": 0.6075,
+    "median_per_drug_pearson": 0.6174,
+    "mean_per_drug_spearman": 0.5932,
+    "median_per_drug_spearman": 0.6074,
+    "num_evaluated_drugs": 34
+  },
+  "seeds": {
+    "42": {
+      "train_stats": {
+        "best_val_mse": 9.988563,
+        "epochs_run": 3
+      },
+      "test_overall": {
+        "MAE": 1.7462,
+        "RMSE": 2.2269,
+        "R2": -0.0155,
+        "Pearson": 0.2889,
+        "Spearman": 0.3091,
+        "mean_per_drug_pearson": 0.6075,
+        "median_per_drug_pearson": 0.6174,
+        "mean_per_drug_spearman": 0.5932,
+        "median_per_drug_spearman": 0.6074,
+        "num_evaluated_drugs": 34
+      },
+      "conformal": {
+        "cluster_weighted": {
+          "method": "cluster_weighted_split_conformal",
+          "benchmark": "cold_drug",
+          "calibration_unit": "DRUG_NAME",
+          "nonconformity_score": "abs_residual_weighted_by_inv_cluster_size",
+          "alpha": 0.1,
+          "target_coverage": 0.9,
+          "quantile": 6.522149562835693,
+          "n_cal_pairs": 19818,
+          "n_cal_clusters": 24,
+          "n_cal_cells": 943,
+          "n_cal_drugs": 24,
+          "formal_guarantee_claimed": false,
+          "coverage_label": "empirical"
+        },
+        "empirical_coverage": {
+          "coverage_label": "empirical",
+          "formal_guarantee_claimed": false,
+          "pair_level_empirical_coverage": 0.9903,
+          "cell_line_conditional_expected_coverage": 0.9903,
+          "cell_line_simultaneous_empirical_coverage": 0.7476,
+          "drug_level_median_empirical_coverage": 1.0,
+          "mean_interval_width": 13.0443,
+          "n_test_pairs": 27632,
+          "n_test_cells": 943,
+          "n_test_drugs": 34
+        }
+      }
+    }
+  }
+}

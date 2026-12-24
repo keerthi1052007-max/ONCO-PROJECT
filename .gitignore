@@ -70,3 +70,8 @@ experiments/v2/runs/v2_20261206_215714/**/*.joblib
 
 # Local duplicate V2 backup
 research/v2_final_audit/backup/
+
+# OncoPredict V3 generated binary artifacts
+experiments/v3/runs/**/*.pt
+experiments/v3/runs/**/*.parquet
+experiments/v3/runs/**/*.npz
